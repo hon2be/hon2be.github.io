@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>현가람 · 이력서</title>
+<meta name="description" content="웹 디자이너로 출발해 13년, 지금은 교육 콘텐츠를 만드는 사람들의 도구를 만드는 프론트엔드 개발자입니다." />
+<link rel="canonical" href="https://hon2be.github.io/about/" />
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="현가람 · 이력서" />
+<meta property="og:description" content="웹 디자이너로 출발해 13년, 지금은 교육 콘텐츠를 만드는 사람들의 도구를 만드는 프론트엔드 개발자입니다." />
+<meta property="og:url" content="https://hon2be.github.io/about/" />
+<link rel="stylesheet" href="./style.css?v=a5c42e27" />
+</head>
+<body>
+<main>
+  <header>
+    <h1 class="headline">디자인에서 출발해, 지금은 <mark>교육 콘텐츠를 만드는 사람들의 도구</mark>를 만듭니다</h1>
+    <div class="intro"><p>2011년 웹 디자이너로 시작해 퍼블리싱과 프론트엔드를 거쳤습니다. 경력 13년 8개월 중 최근 6년은 비상교육에서 디지털 교육 서비스를 만들고 있습니다.</p><p>화면을 그리는 일보다, 콘텐츠를 만드는 사람이 같은 작업을 두 번 하지 않게 만드는 일에 시간을 더 씁니다. 조작형 학습 콘텐츠를 손으로 하나씩 만들던 자리에서 출발해, 지금은 그것을 스펙 문서로 생성하는 파이프라인을 만들고 있습니다.</p></div>
+    <ul class="links"><li><a href="https://github.com/hon2be">GitHub</a></li><li>Blog</li><li><a href="https://hon2be.github.io/tv/">YouTube</a></li><li><a href="mailto:hone2be@gmail.com">hone2be@gmail.com</a></li></ul>
+  </header>
+
+  <hr />
+
+<section class="section"><h2>Work Experience</h2>
+    <article class="entry">
+      <h3><a href="https://www.visang.com">비상교육</a> <span class="team">에듀테크개발센터</span></h3>
+      <p class="entry-meta">2020.09 ~ 재직 중 (6년 1개월) · CP</p>
+      <p class="entry-summary">TypeScript · React 로 디지털 교육 서비스를 개발합니다. AllviA 글로벌 학습 솔루션 콘텐츠 개발로 시작해, AI 디지털교과서(AIDT) 공통 라이브러리를 거쳐, 현재는 디지털교과서 CMS 리팩토링과 LLM 기반 콘텐츠 생성 파이프라인을 맡고 있습니다.</p>
+      
+      <div class="project">
+        <h4>디지털교과서 CMS 코어 리팩토링</h4>
+        <p class="project-meta">2026.04 ~ 진행 중</p>
+        <p class="project-desc">3년 가까이 여러 손을 거치며 화면 단위로 뒤엉킨 CMS 어드민을 FSD(Feature-Sliced Design) 7계층 구조로 재설계했습니다. 화면을 새로 그리는 게 아니라, 돌아가는 서비스를 멈추지 않고 계층을 갈아끼우는 방식으로 진행했습니다.</p>
+        <ul class="points"><li>화면 27개 · 기능 슬라이스 28개 · 도메인 엔티티 34개 규모(TypeScript 1,677 파일)를 FSD 계층으로 재배치</li><li>운영 중인 서비스를 멈추지 않기 위해 기능 단위 '섬'으로 잘라 순차 이관, 이관분만 검증하는 회귀 테스트를 함께 구축</li><li>브랜드·환경별 메뉴 노출 규칙을 leftMenuVisibility 한 곳으로 응집해 산재한 분기 로직 제거</li><li>PDF 기반 문항·세트지 검색을 목업에서 실 API 어댑터로 대치하며 조회의 출발점을 재설계</li><li>이관·결함 대응으로 CBS 티켓 109건 처리 (커밋 1,948건)</li></ul>
+        <p class="stack">React 19 · TypeScript · Vite · Zustand · TanStack Query · MUI</p>
+      </div>
+      <div class="project">
+        <h4>조작형 콘텐츠 생성 에이전트</h4>
+        <p class="project-meta">2026.04 ~ 진행 중</p>
+        <p class="project-desc">기획 문서(스펙)를 넣으면 학습자가 직접 조작하는 인터랙티브 콘텐츠(React 앱)가 나오는 파이프라인입니다. 현재 개발 중입니다. LLM 에 자유롭게 만들게 두면 매번 다른 모양이 나오기 때문에, 생성물의 형태를 규약(JSON 스키마)으로 먼저 고정하고 그 규약을 지켰는지 기계가 검증하는 구조를 택했습니다.</p>
+        <ul class="points"><li>콘텐츠 데이터의 정본을 JSON 스키마로 정의하고, LLM 이 그 규약에 맞는 JSON 만 생성하도록 강제</li><li>생성된 JSON 이 규약을 어기면 소비자 코드가 아니라 스키마·템플릿 쪽을 고치도록 수리(repair) 규칙을 설계</li><li>AST 기반 하드 게이트로 필수 prop·액션·셀렉터를 정적 검증하고, 실패 시 재생성으로 되돌리는 retry 전략 구성</li><li>잉글리시캔버스 템플릿 12종을 동일한 생성 계약으로 정렬해 템플릿이 늘어도 파이프라인은 그대로 유지</li><li>원문에서 계산 가능한 값은 LLM 에 맡기지 않고 결정론적으로 산출해 생성 편차 축소</li></ul>
+        <p class="stack">TypeScript · Node.js · Python · LLM 파이프라인 · 잉글리시캔버스 연동</p>
+      </div>
+      <div class="project">
+        <h4>Jira QA 자동 판정 봇</h4>
+        <p class="project-meta">2026.08 ~ 진행 중</p>
+        <p class="project-desc">리팩토링 과정에서 올라오는 QA 티켓이 '리팩토링이 만든 회귀'인지 '원래 있던 결함'인지 사람이 매번 판별해야 했습니다. 티켓을 읽고 두 브랜치를 실제로 재현해 판정한 뒤 Jira 에 코멘트를 다는 봇을 만들었습니다.</p>
+        <ul class="points"><li>티켓 분석 → 재현 → 판정 → 코멘트 게시를 Celery 비동기 작업 큐로 파이프라인화 (파이썬 모듈 29개 · 테스트 19개)</li><li>리팩토링 브랜치와 기존 운영 브랜치를 각각 띄워 Playwright 로 재현해 회귀/기존결함을 구분</li><li>임베딩 기반 유사도 검색(semantic_search)과 dedup 모듈로 중복 티켓을 사전 병합</li><li>Claude · Codex 두 실행기를 래핑해 분석 단계를 교체 가능하게 구성</li></ul>
+        <p class="stack">Python · FastAPI · Celery + Redis · Playwright · MCP · Jira REST API</p>
+      </div>
+      <div class="project">
+        <h4>바이브코더용 CMS 제작 사이트</h4>
+        <p class="project-meta">2026.04 ~ 진행 중</p>
+        <p class="project-desc">기획자가 개발자를 거치지 않고 직접 CMS 화면을 만들 수 있게 한 사내 도구. 운영 중인 CBS 를 복제해 안전하게 실험할 수 있는 라인으로 운영하며, 본 서비스의 리팩토링 구조를 이쪽에 먼저 맞춰보는 역할도 합니다.</p>
+        <ul class="points"><li>화면 37개 · 기능 슬라이스 27개 · 엔티티 32개 규모로 운영</li><li>본 CMS 와 구조를 동기화하는 라인(core-sync)을 유지해, 리팩토링 결과를 운영 반영 전에 먼저 검증</li><li>CBS 티켓 23건 처리 (커밋 154건)</li></ul>
+        <p class="stack">React 19 · TypeScript · Vite · Zustand · Vitest</p>
+      </div>
+      <div class="project">
+        <h4>CBS OCR 문항 저작 도구</h4>
+        <p class="project-meta">2026.06 ~ 2026.08</p>
+        <p class="project-desc">PDF 시험지를 OCR 로 읽어 문항 단위로 박싱하고, 저작툴로 넘겨 세트지를 만드는 화면입니다. 스캔 원본의 상태가 제각각이라 실제 현장에서 깨지는 경우를 잡는 작업이 많았습니다.</p>
+        <ul class="points"><li>고해상도 PDF 에서 박싱 화면이 과확대되며 에러 나던 문제를 fit-to-viewport + 하이레조 캔버스 캡으로 해결</li><li>가로 PDF 자동 회전 · 페이지 걸친 문항 병합 유지 등 스캔 원본 예외 처리</li><li>fileOriginKey · pdfSetId · ocrIdx 식별자를 URL · 스토어 · 저작툴까지 일관 전달하도록 정리</li><li>S3 파일 fetch 의 credentials 제거로 CORS 실패 대응</li></ul>
+        <p class="stack">React 18 · TypeScript · Vite · Zustand · Canvas</p>
+      </div>
+      <div class="project">
+        <h4>V-Sight · AI 코드/콘텐츠 검색 플랫폼</h4>
+        <p class="project-meta">2026.01 ~ 2026.03</p>
+        <p class="project-desc">대규모 코드베이스와 교육 콘텐츠를 함께 검색·분석하는 사내 AI 플랫폼. 브라우저 자동화를 에이전트가 직접 쓸 수 있게 하는 Playwright MCP 서버 파트를 맡았습니다.</p>
+        <ul class="points"><li>태스크별 상태 키 · 탭 단위 실행 등 에이전트가 실제 업무 흐름을 재현할 수 있는 실행 모델 구현</li></ul>
+        <p class="stack">Python · MCP · Playwright · FastAPI</p>
+      </div>
+      <div class="project">
+        <h4>사내 에이전트 스킬 허브 (V-Skill)</h4>
+        <p class="project-meta">2026.04</p>
+        <p class="project-desc">비상교육 구성원이 업무에 쓸 에이전트 스킬을 찾아 쓸 수 있게 모은 사내 저장소. 조작형 콘텐츠 생성, CBS 디자인 시스템, 브라우저 제어 등의 스킬과 설치 경로를 정리했습니다.</p>
+        <ul class="points"><li>스킬별 미리보기(preview) 를 붙여 비개발 직군도 결과를 먼저 보고 고르게 구성</li></ul>
+        <p class="stack">Claude Agent Skills · Node.js</p>
+      </div>
+      <div class="project">
+        <h4>AIDT 수학 조작 콘텐츠 — iOS 캡처 대응</h4>
+        <p class="project-meta">2025.09 ~ 2026.08</p>
+        <p class="project-desc">학생이 조작한 수학 콘텐츠 화면을 이미지로 캡처해 제출·저장하는 기능이 iOS 에서 동작하지 않았습니다. 브라우저에서 직접 캡처하는 방식을 고집하지 않고, 되는 환경과 안 되는 환경을 나눠 안 되는 쪽은 서버에서 대신 렌더하도록 경로를 새로 만들었습니다. 현재는 iOS 에서도 정상 동작합니다.</p>
+        <ul class="points"><li>iOS·저사양 기기는 클라이언트 캡처 대신 헤드리스 렌더 서버(Puppeteer)로 우회하는 경로를 신설해 캡처 실패 해소</li><li>Safari 전용 이미지 변환 로직을 추가하고, 버전 분기(safari version check)에 의존하던 처리를 걷어내 기기별 예외 축소</li><li>주석·head style 이 섞여 캡처가 깨지던 문제, 이미지 로딩 전 캡처되던 문제(대기 처리), 중복 전송 문제를 순차 해결</li><li>SVG 래스터라이징 대신 페이지를 직접 캡처하도록 서버 측을 바꾸고 캐시·경량화·폰트 적용으로 재렌더 비용 제거</li><li>아이패드 터치 미동작·전체화면 표시 등 실기기 환경 이슈 대응 (AIDTISS-6195 외)</li><li>LoaderMixin 에 AbortController 인프라를 도입하고 118개 컴포넌트에 signal 시그니처 일괄 적용 (AIDTISS-7984)</li></ul>
+        <p class="stack">TypeScript · dom-to-image · Node.js · Express · Puppeteer · Docker</p>
+      </div>
+      <div class="project">
+        <h4>AI 디지털교과서(AIDT) 공통 문항 라이브러리</h4>
+        <p class="project-meta">2024.01 ~ 2026.03</p>
+        <p class="project-desc">AI 디지털교과서의 영어·수학 과목이 함께 쓰는 문항 뷰어·플레이어 공통 라이브러리. 초·중·고 전 학교급의 세부 교과가 모두 이 라이브러리 위에서 돌아가기 때문에, 한 번 고치면 전 교과에 반영되고 한 번 잘못 고치면 전 교과가 멈추는 자리였습니다.</p>
+        <ul class="points"><li>영어·수학 과목의 초·중·고 전 세부 교과가 공유하는 공통 계층 — 교과별 중복 구현 제거</li><li>문항 API 계층(kapi)과 채점·인식 모듈 공통화, 컴퍼스·각도기·자 등 수학 조작 도구와 영어 문장 학습 요소를 공통 자산으로 관리</li><li>KERIS(교육부 디지털교과서 표준) 연계 API 연동</li><li>dom-to-image 기반 문항 캡처를 iOS 저사양 기기에서 서버 렌더로 우회시켜 캡처 실패 해소</li><li>미디어 플레이어·효과음 등 학습 인터랙션 공통 모듈 구현</li><li>QR 뷰어 주관식 입력 차단·문항 정렬 이슈 등 현장 결함 대응 (AIDTISS 티켓 30여 건 · 커밋 388건)</li></ul>
+        <p class="stack">TypeScript · SCSS · Svelte 기반 에디터 연동</p>
+      </div>
+      <div class="project">
+        <h4><a href="https://www.allviaedu.com/kr/solutions/elif">AllviA 글로벌 학습 솔루션 — 콘텐츠 · 실행기 · 배포</a></h4>
+        <p class="project-meta">2020.09 ~ 2023.12</p>
+        <p class="project-desc">전자칠판과 태블릿으로 교사·학생이 같은 화면을 보며 수업하는 초·중등 학습 솔루션 4종을 담당했습니다. 콘텐츠 개발에만 머물지 않고, 그 콘텐츠를 띄우는 실행기와 배포까지 함께 맡아 만드는 쪽과 나가는 쪽을 모두 봤습니다.</p>
+        <ul class="points"><li>Oxford Discover — 콘텐츠 개발 총괄. 옥스퍼드 교재·워크북의 디지털화, More Activities, 학습 게임 6종</li><li>Math Alive — 초등·중등 콘텐츠 개발·유지보수. 디지털 조작 도구 기반 수학 활동 (US Common Core 기준)</li><li>ELiF — 중등 콘텐츠 개발·유지보수. Pre/In/Post Class 흐름, AI 발음평가 연동</li><li>KLaSS — 한국어 학습 솔루션 추가개발·유지보수 (전 직장에서 초기 담당한 제품을 이어서)</li><li>콘텐츠 실행기와 배포 파이프라인 유지보수 — 전 직장에서 KLaSS 용으로 만든 실행기가 AllviA 솔루션 전반의 공통 실행기가 되면서, 그 유지보수를 이어서 담당</li></ul>
+        <p class="stack">TypeScript · JavaScript · React</p>
+      </div>
+    </article>
+    <article class="entry">
+      <h3>이노뎁</h3>
+      <p class="entry-meta">2019.11 ~ 2020.08 (10개월) · 혁신플랫폼부문 주임연구원</p>
+      <p class="entry-summary">AngularJS 로 영상관제 플랫폼과 외부 플랫폼 간 연동 기능을 개발했습니다.</p>
+      
+    </article>
+    <article class="entry">
+      <h3>클비시스템</h3>
+      <p class="entry-meta">2017.08 ~ 2019.09 (2년 2개월) · 개발 대리 · 팀장</p>
+      <p class="entry-summary">TypeScript · React 로 웹 애플리케이션을 개발했습니다. 비상교육 한국어 교육 솔루션 KLaSS(마스터케이 스마트 콘텐츠)를 초기부터 담당했고, 이때 만든 콘텐츠 실행기가 이후 AllviA 솔루션 전반에 쓰이면서 비상교육에서 같은 계보의 일을 이어서 맡게 됐습니다.</p>
+      
+      <div class="project">
+        <h4><a href="https://www.masterk1.com/about/biz/intro#smart-content">KLaSS · 마스터케이 스마트 콘텐츠 — 초기 담당</a></h4>
+        <p class="project-meta">2019.03 ~ 2019.09</p>
+        <p class="project-desc">한국어 교육 플랫폼 마스터케이의 스마트러닝솔루션. 자음·모음, 어휘, 문법, 말하기, 읽기·쓰기 영역의 양방향 학습 콘텐츠를 초기부터 만들었고, 그 콘텐츠를 교실 기기에서 띄우는 실행기(런처)도 함께 맡았습니다.</p>
+        <ul class="points"><li>TypeScript · 클래스형 React · MobX 로 양방향 학습 콘텐츠의 초기 구조를 구축</li><li>콘텐츠 실행기(런처)를 개발·유지보수 — 이 실행기가 이후 비상교육 AllviA 솔루션 전반에서 그대로 쓰임</li></ul>
+        <p class="stack">TypeScript · React (클래스형) · MobX</p>
+      </div>
+    </article>
+    <article class="entry">
+      <h3>디자인허브</h3>
+      <p class="entry-meta">2016.05 ~ 2016.12 (8개월) · 디자인팀 주임</p>
+      <p class="entry-summary">웹디자인.</p>
+      
+    </article>
+    <article class="entry">
+      <h3>홈페이지제작 오아시스</h3>
+      <p class="entry-meta">2014.12 ~ 2016.05 (1년 6개월) · 기술부 주임</p>
+      <p class="entry-summary">웹표준 정책에 따른 HTML 코딩, 반응형 웹사이트 제작(워드프레스 · 부트스트랩 · 하드코딩), 쇼핑몰 디자인 및 퍼블리싱(카페24 · 고도몰), 제로보드 XE 커스텀 스킨 제작.</p>
+      
+    </article>
+    <article class="entry">
+      <h3>아이티핑거</h3>
+      <p class="entry-meta">2013.01 ~ 2013.12 (1년) · 사원</p>
+      <p class="entry-summary">회사 홈페이지 및 사내 플랫폼 제작.</p>
+      
+    </article>
+    <article class="entry">
+      <h3>티컴즈</h3>
+      <p class="entry-meta">2011.08 ~ 2012.12 (1년 5개월) · 사원</p>
+      <p class="entry-summary">웹디자인, 자회사 브랜드 홈페이지 및 상세페이지 제작.</p>
+      
+    </article></section>
+
+<section class="section"><h2>Side Experience</h2>
+    <article class="entry">
+      <h3><a href="https://hon2be.github.io/tv/">AI독학꿀벌 (구 허니비TV)</a></h3>
+      <p class="entry-meta">2026.07 ~ 운영 중 · 기획 · 제작 · 운영</p>
+      <p class="entry-summary">AI와 컴퓨터를 처음 접하는 왕초보·시니어를 위한 IT 교육 유튜브 채널. 회사에서 만드는 교육 콘텐츠와 같은 문제를 개인 규모로 다시 풀어보는 실험이기도 합니다. 기획·촬영·편집·배포를 혼자 하기 위해 제작 과정을 코드로 옮겼습니다.</p>
+      <ul class="points"><li>나레이션 TTS · 자막 · 앱 UI 목업을 코드로 조립하는 Remotion 렌더 파이프라인을 직접 구축</li><li>실제 앱 화면을 계층까지 재현한 시연용 컴포넌트 킷(k-novice-ui-kit)을 오픈소스로 분리</li><li>회사 업무의 조작형 콘텐츠 자동 생성과 같은 접근 — 손으로 만들던 것을 데이터와 템플릿으로 옮기는 연습</li></ul>
+    </article>
+    <article class="entry">
+      <h3><a href="https://github.com/hon2be/k-novice-ui-kit">k-novice-ui-kit</a></h3>
+      <p class="entry-meta">2026.07 ~ · 개인 오픈소스</p>
+      <p class="entry-summary">왕초보·시니어 대상 강의 영상에서 쓰는 앱 UI 재현 컴포넌트 킷. 실제 화면 계층을 보존한 목업을 Remotion 영상에 그대로 쓸 수 있게 만들었습니다.</p>
+      <ul class="points"><li>React + Remotion · 다국어(i18n) 지원 · 목업 카탈로그 문서화</li></ul>
+    </article>
+    <article class="entry">
+      <h3><a href="https://github.com/hon2be/k-skill">k-skill</a></h3>
+      <p class="entry-meta">2026.04 · 오픈소스 기여</p>
+      <p class="entry-summary">한국 실생활 데이터(공공 API 등)를 다루는 Claude 에이전트 스킬 모음. 스킬 추가와 프록시 패키지·설치 문서를 기여했습니다.</p>
+      
+    </article></section>
+
+<section class="section"><h2>Skills</h2><dl class="skills"><div><dt>Frontend</dt><dd>React 19 · TypeScript · Vite · Zustand · TanStack Query · MUI · Svelte</dd></div><div><dt>아키텍처</dt><dd>Feature-Sliced Design · 레거시 점진 이관 · 회귀 테스트 설계</dd></div><div><dt>Backend · 자동화</dt><dd>Node.js · Express · Python · FastAPI · Celery · Puppeteer · Playwright · Docker</dd></div><div><dt>AI</dt><dd>LLM 생성 파이프라인 설계 · 스키마/계약 기반 생성 · MCP 서버 구현 · 임베딩 검색</dd></div><div><dt>영상 · 콘텐츠</dt><dd>Remotion · 헤드리스 렌더링</dd></div></dl></section>
+
+<section class="section"><h2>Education</h2>
+    <article class="entry">
+      <h3>한국방송통신대학교 컴퓨터과학과</h3>
+      <p class="entry-meta">2019.03 ~ 2022.03 (졸업)</p>
+      <p class="entry-summary">웹 디자인·퍼블리싱에서 개발로 방향을 옮기며 재직 중 학업을 병행했습니다.</p>
+    </article>
+    <article class="entry">
+      <h3>한국폴리텍여자대학 영상그래픽과</h3>
+      <p class="entry-meta">2009.02 ~ 2011.02 (졸업)</p>
+      
+    </article></section>
+
+  <footer>
+    <p class="closing"><em>감사합니다.</em></p>
+    <p class="updated">최종 수정 2026-09-08</p>
+  </footer>
+</main>
+</body>
+</html>

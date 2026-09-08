@@ -1,0 +1,221 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
+
+:root {
+  --fg: #17171a;
+  --fg-muted: #6b6b73;
+  --fg-faint: #9a9aa2;
+  --bg: #fdfdfc;
+  --rule: #e6e6e3;
+  --accent: #17171a;
+  --marker: #ddf24d;
+  --measure: 43rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #e8e8e6;
+    --fg-muted: #9d9d9a;
+    --fg-faint: #6e6e6c;
+    --bg: #131314;
+    --rule: #2a2a2c;
+    --accent: #e8e8e6;
+  --marker: rgba(221, 242, 77, 0.26);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 5rem 1.5rem 7rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: -0.011em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+main { max-width: var(--measure); margin: 0 auto; }
+
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-color: var(--fg-faint); }
+a:hover { text-decoration-color: var(--fg); }
+
+/* ── header ───────────────────────────────────────────── */
+.headline {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+  margin: 0 0 1.25rem;
+}
+
+/* 헤드라인은 아직 안 채웠어도 흐려지지 않는다 */
+.headline .todo { color: var(--fg); }
+
+/* 형광펜 마커 — 글자 아래쪽 45%만 덮어 글자와 겹치게 */
+mark {
+  color: inherit;
+  background: transparent;
+  background-image: linear-gradient(transparent 52%, var(--marker) 52%, var(--marker) 94%, transparent 94%);
+  padding: 0 0.1em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.intro { color: var(--fg-muted); margin: 0 0 1.25rem; }
+.intro p { margin: 0 0 0.5rem; }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  color: var(--fg-muted);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2.75rem 0;
+}
+
+/* ── sections ─────────────────────────────────────────── */
+.section { margin: 0 0 3.5rem; }
+
+.section > h2 {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  margin: 0 0 1.75rem;
+}
+
+.entry { margin: 0 0 2.75rem; }
+.entry:last-child { margin-bottom: 0; }
+
+.entry > h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.15rem;
+  line-height: 1.45;
+}
+
+.entry .team { font-weight: 500; color: var(--fg-muted); }
+
+.entry-meta {
+  color: var(--fg-muted);
+  font-size: 0.9375rem;
+  margin: 0 0 0.75rem;
+}
+
+.entry-summary { margin: 0 0 1.5rem; color: var(--fg-muted); }
+
+/* ── projects ─────────────────────────────────────────── */
+.project {
+  margin: 1.5rem 0 0;
+  padding: 0 0 0 1.125rem;
+  border-left: 1px solid var(--rule);
+}
+
+.project > h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.project-meta {
+  color: var(--fg-faint);
+  font-size: 0.875rem;
+  margin: 0 0 0.5rem;
+}
+
+.project-desc { margin: 0 0 0.6rem; color: var(--fg-muted); }
+
+.stack {
+  font-size: 0.875rem;
+  color: var(--fg-faint);
+  margin: 0.6rem 0 0;
+}
+
+/* 성과 목록 — 하이픈·불릿 없이 색과 여백으로만 위계를 만든다.
+   설명문(.project-desc)은 흐린 회색, 성과는 본문색이라 눈에 먼저 들어온다. */
+ul.points {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul.points > li {
+  color: var(--fg);
+  margin: 0 0 0.3rem;
+}
+
+ul.points > li:last-child { margin-bottom: 0; }
+
+/* ── skills ───────────────────────────────────────────── */
+.skills { margin: 0; }
+.skills > div {
+  display: flex;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--rule);
+}
+.skills > div:first-child { border-top: 0; padding-top: 0; }
+.skills dt {
+  flex: 0 0 7rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--fg-muted);
+}
+.skills dd { margin: 0; flex: 1; }
+
+/* ── footer ───────────────────────────────────────────── */
+.closing { color: var(--fg-muted); margin: 0 0 0.5rem; }
+.updated { color: var(--fg-faint); font-size: 0.875rem; margin: 0; }
+
+/* ── responsive ───────────────────────────────────────── */
+@media (max-width: 480px) {
+  body { padding: 3rem 1.25rem 4.5rem; font-size: 15.5px; }
+  .headline { font-size: 1.3125rem; }
+  .skills > div { flex-direction: column; gap: 0.1rem; }
+  .skills dt { flex: none; }
+}
+
+/* ── print (PDF 출력) ──────────────────────────────────── */
+@media print {
+  :root {
+    --fg: #000;
+    --fg-muted: #333;
+    --fg-faint: #666;
+    --bg: #fff;
+    --rule: #ccc;
+    --marker: #e8e8e8;
+  }
+  body { padding: 0; font-size: 10.5pt; line-height: 1.6; }
+  a { text-decoration: none; }
+  .entry, .project { break-inside: avoid; }
+  .section > h2 { break-after: avoid; }
+}
+
+/* ── 아직 안 채운 자리 (TODO) ──────────────────────────── */
+/* 색으로 튀게 하지 않는다. 옅은 점선만으로 "빈 칸"임을 표시. */
+.todo {
+  color: var(--fg-faint);
+  border-bottom: 1px dotted var(--rule);
+}
+@media print { .todo { border-bottom: 0; } }
