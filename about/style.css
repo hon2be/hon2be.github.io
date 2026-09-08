@@ -260,17 +260,20 @@ ul.points > li:last-child { margin-bottom: 0; }
   /* 섹션 라벨도 같은 왼쪽 축에서 시작한다 */
   .section > h2 { margin-bottom: 2.25rem; }
 
-  /* 경력 한 칸 */
+  /* 경력 한 칸 — 기본값은 내용 열, 기간만 왼쪽 기둥으로 끌어낸다.
+     (사이드 경력·학력처럼 .project 없이 목록이 바로 붙는 경우까지 포함) */
   .entry { margin-bottom: 3.5rem; }
-  .entry > h3 { grid-column: 2; grid-row: 1; }
-  .entry-meta {
+  .entry > * { grid-column: 2; }
+  .entry > h3 { grid-row: 1; }
+  .entry > .entry-meta {
     grid-column: 1;
     grid-row: 1;
     margin: 0;
     padding-top: 0.4rem;
     line-height: 1.6;
   }
-  .entry-summary { grid-column: 2; margin-top: 0.75rem; }
+  .entry > .entry-summary { margin-top: 0.75rem; }
+  .entry > ul.points { margin-top: 1rem; }
 
   /* 프로젝트 — 두 열을 다시 걸쳐서 같은 축을 쓴다 */
   .project {
@@ -279,17 +282,15 @@ ul.points > li:last-child { margin-bottom: 0; }
     padding-left: 0;
     margin-top: 2rem;
   }
-  .project > h4 { grid-column: 2; grid-row: 1; }
-  .project-meta {
+  .project > * { grid-column: 2; }
+  .project > h4 { grid-row: 1; }
+  .project > .project-meta {
     grid-column: 1;
     grid-row: 1;
     margin: 0;
     padding-top: 0.3rem;
   }
-  .project-desc,
-  .project ul.points,
-  .project .stack { grid-column: 2; }
-  .project-desc { margin-top: 0.5rem; }
+  .project > .project-desc { margin-top: 0.5rem; }
 
   /* 스킬 — 분류는 기둥, 항목은 내용 열 */
   .skills > div { display: contents; }
