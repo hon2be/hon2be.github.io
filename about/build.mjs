@@ -107,6 +107,7 @@ const p = data.profile ?? {};
 
 const body = [
   `  <header>
+    ${has(p.name) ? `<p class="name">${t(p.name)}</p>` : ""}
     <h1 class="headline">${t(p.headline || p.name)}</h1>
     ${
       arr(p.intro).length

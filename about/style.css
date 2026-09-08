@@ -219,3 +219,89 @@ ul.points > li:last-child { margin-bottom: 0; }
   border-bottom: 1px dotted var(--rule);
 }
 @media print { .todo { border-bottom: 0; } }
+
+/* ══════════════════════════════════════════════════════════
+   2열 그리드 — 왼쪽 기둥에 기간·구분, 오른쪽에 내용.
+   좁은 화면에서는 위 규칙 그대로 한 줄로 쌓인다.
+   왼쪽 열 폭을 고정값(--c1)으로 두어 중첩된 그리드끼리
+   subgrid 없이도 같은 축에 정렬된다.
+   ══════════════════════════════════════════════════════════ */
+.name {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.6rem;
+}
+
+@media screen and (min-width: 62rem) {
+  :root {
+    --c1: 12rem;   /* 왼쪽 기둥 */
+    --g: 3.5rem;   /* 열 사이 여백 */
+  }
+
+  body { padding: 7rem 3rem 9rem; }
+  main { max-width: 58rem; }
+
+  header,
+  .entry,
+  .project,
+  .skills {
+    display: grid;
+    grid-template-columns: var(--c1) minmax(0, 1fr);
+    column-gap: var(--g);
+    align-items: start;
+  }
+
+  /* 헤더 — 이름은 기둥에, 문장은 내용 열에 */
+  .name { grid-column: 1; grid-row: 1; padding-top: 0.45rem; color: var(--fg-muted); }
+  .headline, .intro, .links { grid-column: 2; }
+
+  hr { margin: 3.5rem 0; }
+
+  /* 섹션 라벨도 같은 왼쪽 축에서 시작한다 */
+  .section > h2 { margin-bottom: 2.25rem; }
+
+  /* 경력 한 칸 */
+  .entry { margin-bottom: 3.5rem; }
+  .entry > h3 { grid-column: 2; grid-row: 1; }
+  .entry-meta {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    padding-top: 0.4rem;
+    line-height: 1.6;
+  }
+  .entry-summary { grid-column: 2; margin-top: 0.75rem; }
+
+  /* 프로젝트 — 두 열을 다시 걸쳐서 같은 축을 쓴다 */
+  .project {
+    grid-column: 1 / -1;
+    border-left: 0;
+    padding-left: 0;
+    margin-top: 2rem;
+  }
+  .project > h4 { grid-column: 2; grid-row: 1; }
+  .project-meta {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    padding-top: 0.3rem;
+  }
+  .project-desc,
+  .project ul.points,
+  .project .stack { grid-column: 2; }
+  .project-desc { margin-top: 0.5rem; }
+
+  /* 스킬 — 분류는 기둥, 항목은 내용 열 */
+  .skills > div { display: contents; }
+  .skills dt,
+  .skills dd {
+    border-top: 1px solid var(--rule);
+    padding: 0.55rem 0;
+  }
+  .skills dt { grid-column: 1; }
+  .skills dd { grid-column: 2; }
+  .skills > div:first-child dt,
+  .skills > div:first-child dd { border-top: 0; padding-top: 0; }
+
+  footer { padding-left: calc(var(--c1) + var(--g)); }
+}
