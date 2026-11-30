@@ -15,6 +15,10 @@
     ],
     "links": [
       {
+        "label": "Portfolio",
+        "url": "https://hon2be.github.io/portfolio/"
+      },
+      {
         "label": "GitHub",
         "url": "https://github.com/hon2be"
       },
