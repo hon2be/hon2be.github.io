@@ -218,8 +218,7 @@
           "description": "AI 디지털교과서의 영어·수학 과목이 함께 쓰는 문항 뷰어·플레이어 공통 라이브러리. 초·중·고 전 학교급의 세부 교과가 모두 이 라이브러리 위에서 돌아가기 때문에, 한 번 고치면 전 교과에 반영되고 한 번 잘못 고치면 전 교과가 멈추는 자리였습니다.",
           "stack": [
             "TypeScript",
-            "SCSS",
-            "Svelte 기반 에디터 연동"
+            "SCSS"
           ],
           "highlights": [
             "영어·수학 과목의 초·중·고 전 세부 교과가 공유하는 공통 계층 — 교과별 중복 구현 제거",
@@ -352,9 +351,7 @@
         "TypeScript",
         "Vite",
         "Zustand",
-        "TanStack Query",
-        "MUI",
-        "Svelte"
+        "TanStack Query"
       ]
     },
     {
