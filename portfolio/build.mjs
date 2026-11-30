@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// portfolio.json → index.html
+// portfolio.json → index.html (구조도는 SVG 로 직접 그려서 넣는다)
 // 사용법: node portfolio/build.mjs   (저장소 어디서 실행해도 됨)
 
 import { readFileSync, writeFileSync } from "node:fs";
@@ -29,39 +29,244 @@ const t = (s) => esc(s).replace(/==(.+?)==/g, "<mark>$1</mark>");
 
 const has = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(String(v ?? "").trim()));
 const arr = (v) => (Array.isArray(v) ? v.filter(has) : []);
-
 const link = (url, label) => (has(url) ? `<a href="${esc(url)}">${label}</a>` : label);
-
-const points = (list) =>
-  arr(list).length
-    ? `<ul class="points">${arr(list).map((p) => `<li>${t(p)}</li>`).join("")}</ul>`
-    : "";
-
 const section = (title, body) =>
   has(body) ? `<section class="section"><h2>${esc(title)}</h2>${body}</section>` : "";
 
-/* ── 블록 ──────────────────────────────────────────────── */
-// 문제 · 접근 · 결과 한 칸
-const facet = (label, body) =>
-  has(body) ? `<div class="facet"><h4>${esc(label)}</h4>${body}</div>` : "";
+/* ── 구조도 (SVG) ──────────────────────────────────────── */
+// 칸 크기와 여백. 열 사이 64 는 간선 라벨이 들어갈 자리라는 뜻
+const W = 170, H = 84, GX = 64, GY = 52, PX = 24, PT = 44, PB = 24, LOOP = 28;
 
-const caseStudy = (c) => `
-    <article class="entry case">
-      <h3>${t(c.name)} <span class="team">${t(c.role)}</span></h3>
-      <p class="entry-meta">${t(c.period)}</p>
-      ${has(c.lead) ? `<p class="entry-summary">${t(c.lead)}</p>` : ""}
-      ${facet("문제", has(c.problem) ? `<p>${t(c.problem)}</p>` : "")}
-      ${facet("접근", points(c.approach))}
-      ${facet("결과", points(c.result))}
+// 24x24 선 아이콘. 획만 쓰고 채우지 않는다
+const ICONS = {
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+  doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  browser: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/>',
+  code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/>',
+  db: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+  terminal: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/>',
+  spark: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+  plug: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/>',
+  tree: '<circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v4M6 17v-3h12v3"/>',
+  branch: '<circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="9" r="2"/><path d="M7 8v8M17 11c0 4-6 3-9 6"/>',
+  list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  server: '<rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/>',
+};
+
+// 글자 폭 어림값. 마커 밑줄 길이를 잡는 데만 쓴다는 뜻
+const textW = (s, size) =>
+  [...s].reduce(
+    (a, ch) => a + (/[ㄱ-힝一-鿿]/.test(ch) ? 1 : ch === " " ? 0.3 : /[A-Z0-9]/.test(ch) ? 0.65 : 0.55),
+    0
+  ) * size;
+
+const diagram = (d, id) => {
+  const nodes = new Map(
+    d.nodes.map((n) => [n.id, { ...n, x: PX + n.c * (W + GX), y: PT + n.r * (H + GY) }])
+  );
+  const list = [...nodes.values()];
+  const cols = Math.max(...list.map((n) => n.c)) + 1;
+  const rows = Math.max(...list.map((n) => n.r)) + 1;
+  const width = PX * 2 + cols * W + (cols - 1) * GX;
+  const height = PT + PB + rows * H + (rows - 1) * GY;
+
+  const cx = (n) => n.x + W / 2;
+  const cy = (n) => n.y + H / 2;
+
+  // 간선 경로. 같은 행/열은 직선, 아니면 꺾은선 (hv: 가로 먼저, vh: 세로 먼저)
+  const route = (e) => {
+    const a = nodes.get(e.from), b = nodes.get(e.to);
+    if (e.route === "top")
+      return [[cx(a), a.y], [cx(a), a.y - LOOP], [cx(b), a.y - LOOP], [cx(b), b.y]];
+    if (a.r === b.r) {
+      const right = b.c > a.c;
+      return [[right ? a.x + W : a.x, cy(a)], [right ? b.x : b.x + W, cy(b)]];
+    }
+    if (a.c === b.c) {
+      const down = b.r > a.r;
+      return [[cx(a), down ? a.y + H : a.y], [cx(b), down ? b.y : b.y + H]];
+    }
+    const right = b.c > a.c, down = b.r > a.r;
+    if (e.route === "vh")
+      return [[cx(a), down ? a.y + H : a.y], [cx(a), cy(b)], [right ? b.x : b.x + W, cy(b)]];
+    return [[right ? a.x + W : a.x, cy(a)], [cx(b), cy(a)], [cx(b), down ? b.y : b.y + H]];
+  };
+
+  const edgeSvg = (e) => {
+    const pts = route(e);
+    const path = pts.map((p, i) => `${i ? "L" : "M"}${p[0]},${p[1]}`).join(" ");
+    let out = `<path class="d-edge${e.dash ? " dash" : ""}" d="${path}" marker-end="url(#ah-${id})"${
+      e.bi ? ` marker-start="url(#ah-${id})"` : ""
+    }/>`;
+    if (has(e.label)) {
+      // 라벨은 가장 긴 구간에 얹는다. seg 로 가로/세로를 지정할 수도 있다
+      const segs = pts.slice(1).map((p, i) => {
+        const q = pts[i];
+        return { horiz: q[1] === p[1], mx: (p[0] + q[0]) / 2, my: (p[1] + q[1]) / 2, len: Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) };
+      });
+      const want = e.seg === "v" ? segs.filter((s) => !s.horiz) : e.seg === "h" ? segs.filter((s) => s.horiz) : segs;
+      const s = [...want].sort((x, y) => y.len - x.len)[0];
+      out += s.horiz
+        ? `<text class="d-elabel" x="${s.mx}" y="${s.my - 7}" text-anchor="middle">${esc(e.label)}</text>`
+        : `<text class="d-elabel" x="${s.mx + 8}" y="${s.my + 4}">${esc(e.label)}</text>`;
+    }
+    return out;
+  };
+
+  const groupSvg = (g) => {
+    const ns = g.nodes.map((i) => nodes.get(i));
+    const x1 = Math.min(...ns.map((n) => n.x)) - 14;
+    const y1 = Math.min(...ns.map((n) => n.y)) - 34;
+    const x2 = Math.max(...ns.map((n) => n.x + W)) + 14;
+    const y2 = Math.max(...ns.map((n) => n.y + H)) + 14;
+    return `<rect class="d-group" x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" rx="12"/>
+      <text class="d-glabel" x="${x1 + 12}" y="${y1 + 19}">${esc(g.label)}</text>`;
+  };
+
+  const nodeSvg = (n) => {
+    const lines = String(n.sub ?? "").split("\n").filter(Boolean);
+    const mark = n.hl
+      ? `<rect class="d-mark" x="${n.x + 12}" y="${n.y + 23}" width="${Math.min(W - 52, textW(n.label, 14.5) + 6)}" height="10" rx="2"/>`
+      : "";
+    return `<g>
+      <rect class="d-node${n.hl ? " hl" : ""}${n.kind === "store" ? " store" : ""}" x="${n.x}" y="${n.y}" width="${W}" height="${H}" rx="10"/>
+      ${mark}
+      <g class="d-icon" transform="translate(${n.x + W - 30} ${n.y + 11}) scale(0.75)">${ICONS[n.icon] ?? ""}</g>
+      <text class="d-label" x="${n.x + 14}" y="${n.y + 32}">${esc(n.label)}</text>
+      ${lines.map((l, i) => `<text class="d-sub" x="${n.x + 14}" y="${n.y + 54 + i * 16}">${esc(l)}</text>`).join("")}
+    </g>`;
+  };
+
+  return `<svg class="diagram-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(d.title)}">
+    <defs><marker id="ah-${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    ${arr(d.groups).map(groupSvg).join("")}
+    ${arr(d.edges).map(edgeSvg).join("")}
+    ${list.map(nodeSvg).join("")}
+  </svg>`;
+};
+
+
+/* ── 시퀀스 다이어그램 (SVG) ───────────────────────────── */
+// 참여자는 위에 상자, 아래로 점선 생명선. 메시지는 위에서 아래로 한 줄씩이라는 뜻
+const SEQ = { width: 920, top: 16, boxH: 40, boxW: 150, first: 76, step: 46, bottom: 28 };
+
+const sequence = (s, id) => {
+  const n = s.participants.length;
+  const colW = (SEQ.width - PX * 2) / n;
+  const px = (i) => PX + colW * (i + 0.5);
+  const ry = (r) => SEQ.top + SEQ.boxH + SEQ.first - 40 + r * SEQ.step;
+  const rows = s.messages.length;
+  const height = ry(rows - 1) + SEQ.bottom + 10;
+
+  const frames = arr(s.frames).map(
+    (f) => `<rect class="d-group" x="${PX}" y="${ry(f.from) - 40}" width="${SEQ.width - PX * 2}" height="${ry(f.to) - ry(f.from) + 54}" rx="10"/>
+      <text class="d-glabel" x="${PX + 12}" y="${ry(f.from) - 25}">${esc(f.label)}</text>`
+  );
+
+  const heads = s.participants.map(
+    (name, i) => `<rect class="d-node" x="${px(i) - SEQ.boxW / 2}" y="${SEQ.top}" width="${SEQ.boxW}" height="${SEQ.boxH}" rx="10"/>
+      <text class="d-label" x="${px(i)}" y="${SEQ.top + 25}" text-anchor="middle">${esc(name)}</text>
+      <line class="d-life" x1="${px(i)}" y1="${SEQ.top + SEQ.boxH}" x2="${px(i)}" y2="${height - 8}"/>`
+  );
+
+  const msgs = s.messages.map((m, r) => {
+    const y = ry(r), x1 = px(m.from), x2 = px(m.to);
+    const cls = `d-edge${m.dash ? " dash" : ""}${m.hl ? " strong" : ""}`;
+    if (m.self) {
+      const w = 44;
+      return `<path class="${cls}" d="M${x1},${y} L${x1 + w},${y} L${x1 + w},${y + 16} L${x1},${y + 16}" marker-end="url(#ah-${id})"/>
+        ${m.hl ? `<rect class="d-mark" x="${x1 + w + 6}" y="${y + 4}" width="${textW(m.label, 12) + 4}" height="7" rx="2"/>` : ""}
+        <text class="d-elabel${m.hl ? " nohalo" : ""}" x="${x1 + w + 8}" y="${y + 12}">${esc(m.label)}</text>`;
+    }
+    const mid = (x1 + x2) / 2;
+    return `<path class="${cls}" d="M${x1},${y} L${x2},${y}" marker-end="url(#ah-${id})"${m.bi ? ` marker-start="url(#ah-${id})"` : ""}/>
+      ${m.hl ? `<rect class="d-mark" x="${mid - textW(m.label, 12) / 2 - 2}" y="${y - 12}" width="${textW(m.label, 12) + 4}" height="7" rx="2"/>` : ""}
+      <text class="d-elabel${m.hl ? " nohalo" : ""}" x="${mid}" y="${y - 7}" text-anchor="middle">${esc(m.label)}</text>`;
+  });
+
+  return `<svg class="diagram-svg" viewBox="0 0 ${SEQ.width} ${height}" role="img" aria-label="${esc(s.title)}">
+    <defs><marker id="ah-${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    ${heads.join("")}${frames.join("")}${msgs.join("")}
+  </svg>`;
+};
+
+/* ── 의사 코드 ─────────────────────────────────────────── */
+const KEYWORDS = /\b(function|if|else|for|in|repeat|break|return|not|and|or|retry|while)\b/g;
+
+// 줄 앞 ">> " 는 핵심 줄(형광펜), "//" 뒤는 주석이라는 뜻
+const codeLine = (raw) => {
+  const hl = raw.startsWith(">> ");
+  const line = hl ? raw.slice(3) : raw;
+  const i = line.indexOf("//");
+  const code = esc(i < 0 ? line : line.slice(0, i)).replace(KEYWORDS, '<span class="kw">$1</span>');
+  const note = i < 0 ? "" : `<span class="cm">${esc(line.slice(i))}</span>`;
+  const body = hl ? `<mark>${code.trimEnd()}</mark>${code.slice(code.trimEnd().length)}` : code;
+  return `<span class="line">${body}${note}</span>`;
+};
+
+const pseudo = (p) => `<pre class="code"><code>${arr(p.lines).map(codeLine).join("")}</code></pre>`;
+
+/* ── 블록 ──────────────────────────────────────────────── */
+const num = (i) => String(i + 1).padStart(2, "0");
+
+// 맨 위 개요 칸. 누르면 해당 사례로 간다
+const overview = (cases) => `<ul class="cells cells-3">${cases
+  .map(
+    (c, i) => `
+    <li><a class="cell link" href="#case-${i + 1}">
+      <span class="cell-num">${num(i)}</span>
+      <span class="cell-name">${t(c.name)}</span>
+      <span class="cell-desc">${t(c.tag)}</span>
+    </a></li>`
+  )
+  .join("")}</ul>`;
+
+const stats = (list) =>
+  arr(list).length
+    ? `<dl class="stats">${arr(list)
+        .map((s) => `<div><dt>${t(s.k)}</dt><dd>${t(s.v)}</dd></div>`)
+        .join("")}</dl>`
+    : "";
+
+const work = (c, i) => `
+    <article class="work" id="case-${i + 1}">
+      <div class="work-head">
+        <span class="num">${num(i)}</span>
+        <h3>${t(c.name)}</h3>
+        <p class="work-meta">${t(c.role)} · ${t(c.period)}</p>
+      </div>
+      <p class="work-lead">${t(c.lead)}</p>
+      <div class="sheet">
+        <div class="diagram">${diagram(c.diagram, i + 1)}</div>
+        <p class="scroll-hint">좌우로 밀어서 볼 수 있어요</p>
+        ${
+          c.sequence
+            ? `<div class="detail"><h4>시퀀스 · ${t(c.sequence.title)}</h4><div class="detail-body">${sequence(c.sequence, `${i + 1}s`)}</div></div>`
+            : ""
+        }
+        ${
+          c.pseudo
+            ? `<div class="detail"><h4>의사 코드 · ${t(c.pseudo.title)} <small>실제 코드가 아니라 동작 규칙을 옮긴 것</small></h4>${pseudo(c.pseudo)}</div>`
+            : ""
+        }
+        ${stats(c.stats)}
+      </div>
       ${arr(c.stack).length ? `<p class="stack">${arr(c.stack).map(t).join(" · ")}</p>` : ""}
     </article>`;
 
-const brief = (e) => `
-    <article class="entry">
-      <h3>${link(e.url, t(e.name))}</h3>
-      <p class="entry-meta">${t([e.period, e.role].filter(has).join(" · "))}</p>
-      ${has(e.description) ? `<p class="entry-summary">${t(e.description)}</p>` : ""}
-    </article>`;
+const plain = (list) => `<ul class="cells cells-3">${arr(list)
+  .map(
+    (e) => `
+    <li><div class="cell">
+      <span class="cell-meta">${t([e.period, e.role].filter(has).join(" · "))}</span>
+      <span class="cell-name">${link(e.url, t(e.name))}</span>
+      ${has(e.description) ? `<span class="cell-desc">${t(e.description)}</span>` : ""}
+    </div></li>`
+  )
+  .join("")}</ul>`;
 
 /* ── 문서 ──────────────────────────────────────────────── */
 const meta = data.meta ?? {};
@@ -86,9 +291,10 @@ const body = [
   </header>
 
   <hr />`,
-  section("Selected Work", arr(data.cases).map(caseStudy).join("")),
-  section("More", arr(data.more).map(brief).join("")),
-  section("Side Projects", arr(resume.sideExperiences).map(brief).join("")),
+  section("Overview", overview(arr(data.cases))),
+  section("Selected Work", arr(data.cases).map(work).join("")),
+  section("More", plain(data.more)),
+  section("Side Projects", plain(resume.sideExperiences)),
   `  <footer>
     ${has(data.closing) ? `<p class="closing"><em>${t(data.closing)}</em></p>` : ""}
     ${has(meta.updated) ? `<p class="updated">최종 수정 ${esc(meta.updated)}</p>` : ""}

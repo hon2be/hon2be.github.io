@@ -1,20 +1,154 @@
 /* 바탕은 ../about/style.css 를 그대로 쓴다. 이력서와 톤이 어긋나지 않게 하려는 자리.
-   여기에는 포트폴리오에만 있는 문제·접근·결과 칸만 얹는다. */
+   여기에는 구조도 · 칸 격자처럼 포트폴리오에만 있는 것만 얹는다. */
 
-.facet { margin: 1.25rem 0 0; }
+:root { --measure: 58rem; }   /* 구조도가 읽히려면 본문 폭이 넉넉해야 한다는 뜻 */
 
-/* 라벨은 섹션 제목과 같은 결의 작고 옅은 대문자 */
-.facet > h4 {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--fg-faint);
-  margin: 0 0 0.35rem;
+.headline, .intro { max-width: 43rem; }
+
+/* ── 칸 격자 — 1px 선으로만 나눈다 (개요 · More · Side) ─── */
+.cells {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.cells-3 { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  height: 100%;
+  padding: 1.1rem 1.2rem 1.25rem;
+  background: var(--bg);
+  text-decoration: none;
+}
+a.cell:hover { background: color-mix(in srgb, var(--rule) 35%, var(--bg)); }
+.cell-num, .cell-meta { font-size: 0.8125rem; color: var(--fg-faint); }
+.cell-name { font-weight: 700; letter-spacing: -0.02em; line-height: 1.45; }
+.cell-desc { font-size: 0.9375rem; color: var(--fg-muted); line-height: 1.6; }
+
+/* ── 사례 한 칸 ───────────────────────────────────────── */
+.work { margin: 0 0 4rem; scroll-margin-top: 2rem; }
+.work:last-child { margin-bottom: 0; }
+
+.work-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.9rem;
+  align-items: baseline;
+}
+.num { grid-row: 1 / span 2; font-size: 0.9375rem; font-weight: 700; color: var(--fg-faint); }
+.work-head h3 { margin: 0; font-size: 1.1875rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.45; }
+.work-meta { grid-column: 2; margin: 0; font-size: 0.9375rem; color: var(--fg-muted); }
+.work-lead { margin: 0.6rem 0 1.1rem; padding-left: calc(0.9375rem * 1.2 + 0.9rem); color: var(--fg-muted); }
+
+/* 구조도 + 수치 칸을 한 장의 시트로 묶는다 */
+.sheet {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
 }
 
-.facet > p { margin: 0; color: var(--fg); }
+/* 점 격자 바탕 — 설계도 느낌만 내고 색은 쓰지 않는다 */
+.diagram {
+  overflow-x: auto;
+  padding: 0.5rem 0.75rem;
+  background-image: radial-gradient(var(--rule) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 10px 10px;
+}
+.diagram-svg { display: block; width: 100%; min-width: 40rem; height: auto; }
 
-/* 접근·결과 항목 사이를 조금 더 벌려 문장 단위로 읽히게 */
-.facet ul.points > li { margin-bottom: 0.45rem; }
+.scroll-hint { display: none; margin: 0; padding: 0.4rem 0.9rem; font-size: 0.8125rem; color: var(--fg-faint); border-top: 1px solid var(--rule); }
 
-.case .stack { margin-top: 1.25rem; }
+/* 결과 수치 칸 — 이것도 1px 선 격자 */
+.stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border-top: 1px solid var(--rule);
+}
+.stats > div { background: var(--bg); padding: 0.9rem 1.1rem 1rem; }
+.stats dt { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.35; }
+.stats dd { margin: 0.15rem 0 0; font-size: 0.875rem; color: var(--fg-muted); line-height: 1.55; }
+
+.work > .stack { margin: 0.9rem 0 0; }
+
+/* ── SVG 안쪽 선 · 글자. 색은 전부 토큰이라 다크모드가 따라온다 ── */
+.d-node { fill: var(--bg); stroke: var(--fg); stroke-width: 1.25; }
+.d-node.store { stroke-dasharray: 4 3; }
+.d-node.hl { stroke-width: 2; }
+.d-mark { fill: var(--marker); }
+.d-label { fill: var(--fg); font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; }
+.d-sub { fill: var(--fg-muted); font-size: 12px; }
+.d-icon { fill: none; stroke: var(--fg-faint); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.d-edge { fill: none; stroke: var(--fg-muted); stroke-width: 1.25; stroke-linejoin: round; }
+.d-edge.dash { stroke-dasharray: 4 3; }
+.d-arrow { fill: none; stroke: var(--fg-muted); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.d-elabel { fill: var(--fg-muted); font-size: 11px; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.d-group { fill: none; stroke: var(--fg-faint); stroke-width: 1; stroke-dasharray: 2 4; }
+.d-glabel { fill: var(--fg-faint); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+
+@media (max-width: 40rem) {
+  .scroll-hint { display: block; }
+  .work-lead { padding-left: 0; }
+}
+
+@media print {
+  .diagram { background-image: none; overflow: visible; }
+  .diagram-svg { min-width: 0; }
+  .scroll-hint { display: none; }
+  .work { break-inside: avoid; }
+}
+
+/* ── 시퀀스 · 의사 코드 칸 ────────────────────────────── */
+.detail { border-top: 1px solid var(--rule); }
+.detail > h4 {
+  margin: 0;
+  padding: 0.85rem 1.1rem 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--fg-muted);
+}
+.detail > h4 small { margin-left: 0.5rem; font-weight: 500; color: var(--fg-faint); }
+.detail-body { overflow-x: auto; padding: 0.25rem 0.75rem 0.75rem; }
+
+.d-life { stroke: var(--fg-faint); stroke-width: 1; stroke-dasharray: 3 4; }
+.d-edge.strong { stroke: var(--fg); stroke-width: 1.75; }
+
+/* 의사 코드 — 색 없이 굵기와 흐림으로만 구분한다 */
+.code {
+  margin: 0;
+  padding: 0.6rem 1.1rem 1.1rem;
+  overflow-x: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Pretendard Variable", Pretendard, monospace;
+  font-size: 0.875rem;
+  line-height: 1.85;
+  word-break: normal;
+  tab-size: 2;
+  counter-reset: ln;
+}
+.code .line { display: block; white-space: pre; counter-increment: ln; }
+.code .line::before {
+  content: counter(ln);
+  display: inline-block;
+  width: 1.6rem;
+  margin-right: 0.9rem;
+  text-align: right;
+  color: var(--fg-faint);
+  opacity: 0.6;
+}
+.code .kw { font-weight: 700; }
+.code .cm { color: var(--fg-faint); }
+
+@media print { .detail-body, .code { overflow: visible; } .code { white-space: pre-wrap; } }
+.d-elabel.nohalo { stroke: none; fill: var(--fg); }
