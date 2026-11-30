@@ -18,7 +18,7 @@
   <header>
     <p class="name">현가람</p>
     <h1 class="headline">만드는 사람이 <mark>같은 일을 두 번 하지 않도록</mark>, 도구와 규칙을 만듭니다</h1>
-    <div class="intro"><p>이력서에 한 줄로 들어간 작업 여섯 가지를 구조도와 수치로 정리했습니다.</p><p>사내 서비스라 화면은 싣지 않았습니다.</p></div>
+    <div class="intro"><p>이력서에 한 줄로 들어간 작업 여섯 가지와 개인 오픈소스 하나를 구조도와 수치로 정리했습니다.</p><p>사내 서비스라 화면은 싣지 않았고, 오픈소스는 저장소 링크를 달았습니다.</p></div>
     <ul class="links"><li><a href="https://hon2be.github.io/about/">이력서</a></li><li><a href="https://github.com/hon2be">GitHub</a></li><li><a href="mailto:hone2be@gmail.com">hone2be@gmail.com</a></li></ul>
   </header>
 
@@ -37,21 +37,26 @@
     </a></li>
     <li><a class="cell link" href="#case-3">
       <span class="cell-num">03</span>
-      <span class="cell-name">영어 지문 분석 자료 생성 (구문 분석기)</span>
-      <span class="cell-desc">규칙이 뼈대를 세우고, 모델은 빈틈만 채운다</span>
+      <span class="cell-name">webmcp-gate</span>
+      <span class="cell-desc">로그인한 탭을 에이전트에 안전하게 빌려주는 중계기</span>
     </a></li>
     <li><a class="cell link" href="#case-4">
       <span class="cell-num">04</span>
-      <span class="cell-name">조작형 콘텐츠 생성 에이전트</span>
-      <span class="cell-desc">스펙에서 스키마, 게이트를 거쳐 React 앱까지</span>
+      <span class="cell-name">영어 지문 분석 자료 생성 (구문 분석기)</span>
+      <span class="cell-desc">규칙이 뼈대를 세우고, 모델은 빈틈만 채운다</span>
     </a></li>
     <li><a class="cell link" href="#case-5">
       <span class="cell-num">05</span>
-      <span class="cell-name">Jira QA 자동 판정 봇</span>
-      <span class="cell-desc">두 브랜치를 재현해 회귀를 가려내는 봇</span>
+      <span class="cell-name">조작형 콘텐츠 생성 에이전트</span>
+      <span class="cell-desc">스펙에서 스키마, 게이트를 거쳐 React 앱까지</span>
     </a></li>
     <li><a class="cell link" href="#case-6">
       <span class="cell-num">06</span>
+      <span class="cell-name">Jira QA 자동 판정 봇</span>
+      <span class="cell-desc">두 브랜치를 재현해 회귀를 가려내는 봇</span>
+    </a></li>
+    <li><a class="cell link" href="#case-7">
+      <span class="cell-num">07</span>
       <span class="cell-name">디지털교과서 CMS 코어 리팩토링</span>
       <span class="cell-desc">운영을 멈추지 않는 점진 이관</span>
     </a></li></ul></section>
@@ -232,16 +237,101 @@
     <article class="work" id="case-3">
       <div class="work-head">
         <span class="num">03</span>
+        <h3>webmcp-gate</h3>
+        <p class="work-meta">개인 오픈소스 · 설계 · 구현 · 2026.11 ~ · <a href="https://github.com/hon2be/webmcp-gate">저장소</a></p>
+      </div>
+      <p class="work-lead">로그인한 웹앱 탭의 도구를 Claude Code · Codex 같은 MCP 에이전트가 쓰게 합니다. 위험한 작업은 에이전트가 아니라 사람이 페이지에서 승인하고, 브라우저 확장은 필요 없습니다. 특정 서비스에 묶이지 않는 범용 구현으로 다시 설계했습니다.</p>
+      <div class="sheet">
+        <div class="diagram"><svg class="diagram-svg" viewBox="0 0 686 288" role="img" aria-label="에이전트가 로컬 중계기와 웹소켓을 거쳐 로그인한 탭의 도구를 쓰는 구조">
+    <defs><marker id="ah-3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <rect class="d-group" x="10" y="10" width="432" height="268" rx="12"/>
+      <text class="d-glabel" x="22" y="29">내 PC</text><rect class="d-group" x="478" y="10" width="198" height="268" rx="12"/>
+      <text class="d-glabel" x="490" y="29">브라우저</text>
+    <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-3)"/><text class="d-elabel" x="226" y="79" text-anchor="middle">MCP · stdio</text><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-3)" marker-start="url(#ah-3)"/><text class="d-elabel" x="460" y="79" text-anchor="middle">WebSocket</text><path class="d-edge dash" d="M343,180 L343,128" marker-end="url(#ah-3)"/><path class="d-edge dash" d="M577,128 L577,180" marker-end="url(#ah-3)"/>
+    <g>
+      <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(164 55) scale(0.75)"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
+      <text class="d-label" x="38" y="76">MCP 에이전트</text>
+      <text class="d-sub" x="38" y="98">Claude Code · Codex</text><text class="d-sub" x="38" y="114">아무 MCP 클라이언트</text>
+    </g><g>
+      <rect class="d-node" x="258" y="44" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(398 55) scale(0.75)"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/></g>
+      <text class="d-label" x="272" y="76">로컬 중계기</text>
+      <text class="d-sub" x="272" y="98">127.0.0.1 만 열고</text><text class="d-sub" x="272" y="114">stdio 로 MCP 응답</text>
+    </g><g>
+      <rect class="d-node" x="492" y="44" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(632 55) scale(0.75)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></g>
+      <text class="d-label" x="506" y="76">로그인한 탭</text>
+      <text class="d-sub" x="506" y="98">클라이언트로</text><text class="d-sub" x="506" y="114">도구 등록</text>
+    </g><g>
+      <rect class="d-node hl" x="258" y="180" width="170" height="84" rx="10"/>
+      <rect class="d-mark" x="270" y="203" width="68.35" height="10" rx="2"/>
+      <g class="d-icon" transform="translate(398 191) scale(0.75)"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
+      <text class="d-label" x="272" y="212">연결 코드</text>
+      <text class="d-sub" x="272" y="234">보내지 않고</text><text class="d-sub" x="272" y="250">양쪽이 아는지만 증명</text>
+    </g><g>
+      <rect class="d-node" x="492" y="180" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(632 191) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></g>
+      <text class="d-label" x="506" y="212">사람 승인</text>
+      <text class="d-sub" x="506" y="234">위험한 호출은</text><text class="d-sub" x="506" y="250">페이지에서 승인</text>
+    </g>
+  </svg></div>
+        <p class="scroll-hint">좌우로 밀어서 볼 수 있어요</p>
+        <div class="detail"><h4>시퀀스 · 에이전트가 탭의 도구를 실행하는 순서</h4><div class="detail-body"><svg class="diagram-svg" viewBox="0 0 920 544" role="img" aria-label="에이전트가 탭의 도구를 실행하는 순서">
+    <defs><marker id="ah-3s" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <rect class="d-node" x="58" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="133" y="41" text-anchor="middle">에이전트</text>
+      <line class="d-life" x1="133" y1="56" x2="133" y2="536"/><rect class="d-node" x="276" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="351" y="41" text-anchor="middle">중계기</text>
+      <line class="d-life" x1="351" y1="56" x2="351" y2="536"/><rect class="d-node" x="494" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="569" y="41" text-anchor="middle">탭</text>
+      <line class="d-life" x1="569" y1="56" x2="569" y2="536"/><rect class="d-node" x="712" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="787" y="41" text-anchor="middle">사람</text>
+      <line class="d-life" x1="787" y1="56" x2="787" y2="536"/><rect class="d-group" x="24" y="374" width="872" height="100" rx="10"/>
+      <text class="d-glabel" x="36" y="389">위험한 호출만</text><path class="d-edge" d="M133,92 L351,92" marker-end="url(#ah-3s)"/>
+      
+      <text class="d-elabel" x="242" y="85" text-anchor="middle">status 호출</text><path class="d-edge dash" d="M351,138 L133,138" marker-end="url(#ah-3s)"/>
+      
+      <text class="d-elabel" x="242" y="131" text-anchor="middle">연결 문자열</text><path class="d-edge" d="M787,184 L569,184" marker-end="url(#ah-3s)"/>
+      
+      <text class="d-elabel" x="678" y="177" text-anchor="middle">문자열 붙여넣기 · Connect</text><path class="d-edge" d="M569,230 L351,230" marker-end="url(#ah-3s)"/>
+      
+      <text class="d-elabel" x="460" y="223" text-anchor="middle">연결 + 증명</text><path class="d-edge dash strong" d="M351,276 L569,276" marker-end="url(#ah-3s)"/>
+      <rect class="d-mark" x="384.2" y="264" width="151.60000000000002" height="7" rx="2"/>
+      <text class="d-elabel nohalo" x="460" y="269" text-anchor="middle">상호 증명 (코드는 안 보냄)</text><path class="d-edge" d="M133,322 L351,322" marker-end="url(#ah-3s)"/>
+      
+      <text class="d-elabel" x="242" y="315" text-anchor="middle">call (삭제 등)</text><path class="d-edge" d="M351,368 L569,368" marker-end="url(#ah-3s)"/>
+      
+      <text class="d-elabel" x="460" y="361" text-anchor="middle">도구 실행 요청</text><path class="d-edge" d="M569,414 L787,414" marker-end="url(#ah-3s)"/>
+      
+      <text class="d-elabel" x="678" y="407" text-anchor="middle">사람 승인 요청</text><path class="d-edge dash" d="M787,460 L569,460" marker-end="url(#ah-3s)"/>
+      
+      <text class="d-elabel" x="678" y="453" text-anchor="middle">승인</text><path class="d-edge dash strong" d="M569,506 L351,506" marker-end="url(#ah-3s)"/>
+      <rect class="d-mark" x="378.8" y="494" width="162.4" height="7" rx="2"/>
+      <text class="d-elabel nohalo" x="460" y="499" text-anchor="middle">아직 유효한지 재확인 후 결과</text>
+  </svg></div></div>
+        
+        <dl class="stats"><div><dt>3개</dt><dd>npm 패키지 (protocol · client · server)</dd></div><div><dt>164개</dt><dd>테스트. CI 는 Node 20 · 22 · 24</dd></div><div><dt>코드 미전송</dt><dd>연결 코드를 보내지 않고 양쪽이 아는지만 상호 증명</dd></div><div><dt>개별 허용</dt><dd>origin 은 하나씩 적고, 와일드카드와 끄는 스위치는 없음</dd></div><div><dt>A</dt><dd>Glama 도구 정의 품질 평가 (3.6/5.0)</dd></div></dl>
+      </div>
+      <p class="stack">TypeScript · Node.js · WebSocket · MCP · HMAC-SHA256</p>
+    </article>
+    <article class="work" id="case-4">
+      <div class="work-head">
+        <span class="num">04</span>
         <h3>영어 지문 분석 자료 생성 (구문 분석기)</h3>
         <p class="work-meta">비상교육 · 결과물 정확성 · 기획자 협업 · 2026.09 ~ 진행 중</p>
       </div>
       <p class="work-lead">교사가 지문을 등록하면 수업 자료 12종을 자동으로 만드는 서비스에서, 고객에게 가는 결과물의 정확성을 맡았습니다.</p>
       <div class="sheet">
         <div class="diagram"><svg class="diagram-svg" viewBox="0 0 920 288" role="img" aria-label="지문이 파서, LLM, 스키마 검증을 거쳐 수업 자료 12종이 되는 파이프라인과 기획자 협업 흐름">
-    <defs><marker id="ah-3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <defs><marker id="ah-4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
     <rect class="d-group" x="10" y="146" width="666" height="132" rx="12"/>
       <text class="d-glabel" x="22" y="165">기획자 협업</text>
-    <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-3)"/><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-3)"/><path class="d-edge" d="M662,86 L726,86" marker-end="url(#ah-3)"/><path class="d-edge" d="M811,128 L811,180" marker-end="url(#ah-3)"/><text class="d-elabel" x="819" y="158">통과</text><path class="d-edge" d="M811,44 L811,16 L577,16 L577,44" marker-end="url(#ah-3)"/><text class="d-elabel" x="694" y="9" text-anchor="middle">재생성</text><path class="d-edge" d="M194,222 L258,222" marker-end="url(#ah-3)"/><path class="d-edge" d="M428,222 L492,222" marker-end="url(#ah-3)"/>
+    <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-4)"/><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-4)"/><path class="d-edge" d="M662,86 L726,86" marker-end="url(#ah-4)"/><path class="d-edge" d="M811,128 L811,180" marker-end="url(#ah-4)"/><text class="d-elabel" x="819" y="158">통과</text><path class="d-edge" d="M811,44 L811,16 L577,16 L577,44" marker-end="url(#ah-4)"/><text class="d-elabel" x="694" y="9" text-anchor="middle">재생성</text><path class="d-edge" d="M194,222 L258,222" marker-end="url(#ah-4)"/><path class="d-edge" d="M428,222 L492,222" marker-end="url(#ah-4)"/>
     <g>
       <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
       
@@ -299,18 +389,18 @@
       </div>
       <p class="stack">Python · TypeScript · LLM 생성 파이프라인</p>
     </article>
-    <article class="work" id="case-4">
+    <article class="work" id="case-5">
       <div class="work-head">
-        <span class="num">04</span>
+        <span class="num">05</span>
         <h3>조작형 콘텐츠 생성 에이전트</h3>
         <p class="work-meta">비상교육 · 파이프라인 개발 · 2026.04 ~ 진행 중</p>
       </div>
       <p class="work-lead">기획 문서(스펙)를 넣으면 학습자가 직접 조작하는 인터랙티브 콘텐츠(React 앱)가 나오는 파이프라인입니다.</p>
       <div class="sheet">
         <div class="diagram"><svg class="diagram-svg" viewBox="0 0 920 288" role="img" aria-label="스펙이 LLM 과 AST 게이트를 거쳐 React 앱이 되는 파이프라인">
-    <defs><marker id="ah-4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <defs><marker id="ah-5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
     
-    <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-4)"/><path class="d-edge" d="M343,180 L343,128" marker-end="url(#ah-4)"/><text class="d-elabel" x="351" y="158">규약 강제</text><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-4)"/><path class="d-edge" d="M662,86 L726,86" marker-end="url(#ah-4)"/><text class="d-elabel" x="694" y="79" text-anchor="middle">통과</text><path class="d-edge" d="M577,44 L577,16 L343,16 L343,44" marker-end="url(#ah-4)"/><text class="d-elabel" x="460" y="9" text-anchor="middle">실패 시 재생성</text>
+    <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-5)"/><path class="d-edge" d="M343,180 L343,128" marker-end="url(#ah-5)"/><text class="d-elabel" x="351" y="158">규약 강제</text><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-5)"/><path class="d-edge" d="M662,86 L726,86" marker-end="url(#ah-5)"/><text class="d-elabel" x="694" y="79" text-anchor="middle">통과</text><path class="d-edge" d="M577,44 L577,16 L343,16 L343,44" marker-end="url(#ah-5)"/><text class="d-elabel" x="460" y="9" text-anchor="middle">실패 시 재생성</text>
     <g>
       <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
       
@@ -350,19 +440,19 @@
       </div>
       <p class="stack">TypeScript · Node.js · Python · LLM 파이프라인 · 잉글리시캔버스 연동</p>
     </article>
-    <article class="work" id="case-5">
+    <article class="work" id="case-6">
       <div class="work-head">
-        <span class="num">05</span>
+        <span class="num">06</span>
         <h3>Jira QA 자동 판정 봇</h3>
         <p class="work-meta">비상교육 · 설계 · 구현 · 2026.08 ~ 진행 중</p>
       </div>
       <p class="work-lead">QA 티켓이 리팩토링이 만든 회귀인지 원래 있던 결함인지 가리는 일을 봇이 대신합니다.</p>
       <div class="sheet">
         <div class="diagram"><svg class="diagram-svg" viewBox="0 0 920 288" role="img" aria-label="Jira 티켓이 작업 큐를 거쳐 분석, 재현, 판정되고 코멘트로 돌아오는 파이프라인">
-    <defs><marker id="ah-5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <defs><marker id="ah-6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
     <rect class="d-group" x="244" y="10" width="666" height="132" rx="12"/>
       <text class="d-glabel" x="256" y="29">Celery 작업 큐</text>
-    <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-5)"/><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-5)"/><path class="d-edge" d="M662,86 L726,86" marker-end="url(#ah-5)"/><path class="d-edge" d="M577,128 L577,180" marker-end="url(#ah-5)"/><path class="d-edge" d="M811,128 L811,180" marker-end="url(#ah-5)"/>
+    <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-6)"/><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-6)"/><path class="d-edge" d="M662,86 L726,86" marker-end="url(#ah-6)"/><path class="d-edge" d="M577,128 L577,180" marker-end="url(#ah-6)"/><path class="d-edge" d="M811,128 L811,180" marker-end="url(#ah-6)"/>
     <g>
       <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
       
@@ -403,7 +493,7 @@
   </svg></div>
         <p class="scroll-hint">좌우로 밀어서 볼 수 있어요</p>
         <div class="detail"><h4>시퀀스 · QA 티켓이 판정되어 코멘트로 돌아오는 순서</h4><div class="detail-body"><svg class="diagram-svg" viewBox="0 0 920 452" role="img" aria-label="QA 티켓이 판정되어 코멘트로 돌아오는 순서">
-    <defs><marker id="ah-5s" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <defs><marker id="ah-6s" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
     <rect class="d-node" x="58" y="16" width="150" height="40" rx="10"/>
       <text class="d-label" x="133" y="41" text-anchor="middle">Jira</text>
       <line class="d-life" x1="133" y1="56" x2="133" y2="444"/><rect class="d-node" x="276" y="16" width="150" height="40" rx="10"/>
@@ -412,21 +502,21 @@
       <text class="d-label" x="569" y="41" text-anchor="middle">기존 브랜치</text>
       <line class="d-life" x1="569" y1="56" x2="569" y2="444"/><rect class="d-node" x="712" y="16" width="150" height="40" rx="10"/>
       <text class="d-label" x="787" y="41" text-anchor="middle">리팩토링 브랜치</text>
-      <line class="d-life" x1="787" y1="56" x2="787" y2="444"/><path class="d-edge" d="M133,92 L351,92" marker-end="url(#ah-5s)"/>
+      <line class="d-life" x1="787" y1="56" x2="787" y2="444"/><path class="d-edge" d="M133,92 L351,92" marker-end="url(#ah-6s)"/>
       
-      <text class="d-elabel" x="242" y="85" text-anchor="middle">QA 티켓</text><path class="d-edge" d="M351,138 L395,138 L395,154 L351,154" marker-end="url(#ah-5s)"/>
+      <text class="d-elabel" x="242" y="85" text-anchor="middle">QA 티켓</text><path class="d-edge" d="M351,138 L395,138 L395,154 L351,154" marker-end="url(#ah-6s)"/>
         
-        <text class="d-elabel" x="403" y="150">분석</text><path class="d-edge" d="M351,184 L569,184" marker-end="url(#ah-5s)"/>
+        <text class="d-elabel" x="403" y="150">분석</text><path class="d-edge" d="M351,184 L569,184" marker-end="url(#ah-6s)"/>
       
-      <text class="d-elabel" x="460" y="177" text-anchor="middle">Playwright 재현</text><path class="d-edge dash" d="M569,230 L351,230" marker-end="url(#ah-5s)"/>
+      <text class="d-elabel" x="460" y="177" text-anchor="middle">Playwright 재현</text><path class="d-edge dash" d="M569,230 L351,230" marker-end="url(#ah-6s)"/>
       
-      <text class="d-elabel" x="460" y="223" text-anchor="middle">결과</text><path class="d-edge" d="M351,276 L787,276" marker-end="url(#ah-5s)"/>
+      <text class="d-elabel" x="460" y="223" text-anchor="middle">결과</text><path class="d-edge" d="M351,276 L787,276" marker-end="url(#ah-6s)"/>
       
-      <text class="d-elabel" x="569" y="269" text-anchor="middle">Playwright 재현</text><path class="d-edge dash" d="M787,322 L351,322" marker-end="url(#ah-5s)"/>
+      <text class="d-elabel" x="569" y="269" text-anchor="middle">Playwright 재현</text><path class="d-edge dash" d="M787,322 L351,322" marker-end="url(#ah-6s)"/>
       
-      <text class="d-elabel" x="569" y="315" text-anchor="middle">결과</text><path class="d-edge strong" d="M351,368 L395,368 L395,384 L351,384" marker-end="url(#ah-5s)"/>
+      <text class="d-elabel" x="569" y="315" text-anchor="middle">결과</text><path class="d-edge strong" d="M351,368 L395,368 L395,384 L351,384" marker-end="url(#ah-6s)"/>
         <rect class="d-mark" x="401" y="372" width="28" height="7" rx="2"/>
-        <text class="d-elabel nohalo" x="403" y="380">판정</text><path class="d-edge" d="M351,414 L133,414" marker-end="url(#ah-5s)"/>
+        <text class="d-elabel nohalo" x="403" y="380">판정</text><path class="d-edge" d="M351,414 L133,414" marker-end="url(#ah-6s)"/>
       
       <text class="d-elabel" x="242" y="407" text-anchor="middle">코멘트 게시</text>
   </svg></div></div>
@@ -435,18 +525,18 @@
       </div>
       <p class="stack">Python · FastAPI · Celery + Redis · Playwright · MCP · Jira REST API</p>
     </article>
-    <article class="work" id="case-6">
+    <article class="work" id="case-7">
       <div class="work-head">
-        <span class="num">06</span>
+        <span class="num">07</span>
         <h3>디지털교과서 CMS 코어 리팩토링</h3>
         <p class="work-meta">비상교육 · 구조 설계 · 부분 이관 · 2026.04 ~ 진행 중</p>
       </div>
       <p class="work-lead">여러 손을 거치며 화면 단위로 뒤엉킨 CMS 어드민을, 운영을 멈추지 않고 FSD 7계층 구조로 옮기고 있습니다.</p>
       <div class="sheet">
         <div class="diagram"><svg class="diagram-svg" viewBox="0 0 920 424" role="img" aria-label="선택 트리가 모듈, 화면, 함수마다 리팩토링 본과 레거시 중 하나를 고르는 구조">
-    <defs><marker id="ah-6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <defs><marker id="ah-7" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
     
-    <path class="d-edge" d="M343,128 L343,180" marker-end="url(#ah-6)"/><text class="d-elabel" x="351" y="158">선택마다 근거</text><path class="d-edge" d="M194,222 L258,222" marker-end="url(#ah-6)"/><path class="d-edge" d="M428,222 L577,222 L577,128" marker-end="url(#ah-6)"/><text class="d-elabel" x="585" y="179">on</text><path class="d-edge" d="M428,222 L577,222 L577,316" marker-end="url(#ah-6)"/><text class="d-elabel" x="585" y="273">off</text><path class="d-edge" d="M662,86 L811,86 L811,180" marker-end="url(#ah-6)"/><path class="d-edge" d="M662,358 L811,358 L811,264" marker-end="url(#ah-6)"/>
+    <path class="d-edge" d="M343,128 L343,180" marker-end="url(#ah-7)"/><text class="d-elabel" x="351" y="158">선택마다 근거</text><path class="d-edge" d="M194,222 L258,222" marker-end="url(#ah-7)"/><path class="d-edge" d="M428,222 L577,222 L577,128" marker-end="url(#ah-7)"/><text class="d-elabel" x="585" y="179">on</text><path class="d-edge" d="M428,222 L577,222 L577,316" marker-end="url(#ah-7)"/><text class="d-elabel" x="585" y="273">off</text><path class="d-edge" d="M662,86 L811,86 L811,180" marker-end="url(#ah-7)"/><path class="d-edge" d="M662,358 L811,358 L811,264" marker-end="url(#ah-7)"/>
     <g>
       <rect class="d-node" x="258" y="44" width="170" height="84" rx="10"/>
       

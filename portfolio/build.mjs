@@ -236,7 +236,7 @@ const work = (c, i) => `
       <div class="work-head">
         <span class="num">${num(i)}</span>
         <h3>${t(c.name)}</h3>
-        <p class="work-meta">${t(c.role)} · ${t(c.period)}</p>
+        <p class="work-meta">${t(c.role)} · ${t(c.period)}${has(c.url) ? ` · ${link(c.url, "저장소")}` : ""}</p>
       </div>
       <p class="work-lead">${t(c.lead)}</p>
       <div class="sheet">
@@ -294,7 +294,8 @@ const body = [
   section("Overview", overview(arr(data.cases))),
   section("Selected Work", arr(data.cases).map(work).join("")),
   section("More", plain(data.more)),
-  section("Side Projects", plain(resume.sideExperiences)),
+  // 위에 사례로 이미 풀어 쓴 프로젝트는 여기서 뺀다는 뜻 (두 번 나오지 않게)
+  section("Side Projects", plain(arr(resume.sideExperiences).filter((e) => !arr(data.cases).some((c) => c.name === e.name)))),
   `  <footer>
     ${has(data.closing) ? `<p class="closing"><em>${t(data.closing)}</em></p>` : ""}
     ${has(meta.updated) ? `<p class="updated">최종 수정 ${esc(meta.updated)}</p>` : ""}
