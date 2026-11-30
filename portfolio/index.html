@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>현가람 · 포트폴리오</title>
+<meta name="description" content="교육 콘텐츠를 만드는 사람들이 같은 일을 두 번 하지 않도록 도구와 규칙을 만든 작업을 문제, 접근, 결과로 정리했습니다." />
+<link rel="canonical" href="https://hon2be.github.io/portfolio/" />
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="현가람 · 포트폴리오" />
+<meta property="og:description" content="교육 콘텐츠를 만드는 사람들이 같은 일을 두 번 하지 않도록 도구와 규칙을 만든 작업을 문제, 접근, 결과로 정리했습니다." />
+<meta property="og:url" content="https://hon2be.github.io/portfolio/" />
+<link rel="stylesheet" href="../about/style.css?v=3a77bf55" />
+<link rel="stylesheet" href="./style.css?v=2b715fd0" />
+</head>
+<body>
+<main>
+  <header>
+    <p class="name">현가람</p>
+    <h1 class="headline">만드는 사람이 <mark>같은 일을 두 번 하지 않도록</mark>, 도구와 규칙을 만듭니다</h1>
+    <div class="intro"><p>이력서에 한 줄로 들어간 작업 중 설명이 더 필요한 여섯 가지를 골라 문제, 접근, 결과 순서로 적었습니다.</p><p>사내 서비스라 화면은 싣지 않고, 어떤 판단으로 어떻게 풀었는지를 적었습니다.</p></div>
+    <ul class="links"><li><a href="https://hon2be.github.io/about/">이력서</a></li><li><a href="https://github.com/hon2be">GitHub</a></li><li><a href="mailto:hone2be@gmail.com">hone2be@gmail.com</a></li></ul>
+  </header>
+
+  <hr />
+
+<section class="section"><h2>Selected Work</h2>
+    <article class="entry case">
+      <h3>비개발 직군 에이전트 협업 하네스 <span class="team">비상교육 · 설계 · 구축 · 교육</span></h3>
+      <p class="entry-meta">2026.09 ~ 진행 중</p>
+      <p class="entry-summary">설치부터 막히던 현업 기획자 4명이 자기 일을 에이전트로 끝까지 하게 만든 작업 환경입니다.</p>
+      <div class="facet"><h4>문제</h4><p>기획자가 에이전트를 써서 학습 콘텐츠를 만들려 해도 설치에서 막혔고, 만든 결과를 개발자에게 넘길 때 규약이 지켜지는지는 사람이 기억해야 했습니다.</p></div>
+      <div class="facet"><h4>접근</h4><ul class="points"><li>맥과 윈도우에서 같게 도는 준비 점검과 단계별 명령(시작, 검사, 커밋, MR, 알림, 팀 동기화, 배포)을 구성</li><li>쉬운 말로 답하고 막혔을 때 안내하는 기획자용 도우미 플러그인, 비개발자도 읽는 형식으로 고정한 MR</li><li>규약을 바꾸는 쓰기는 직접 경로를 막고, 바꾸는 이유가 사용자 답에 글자 그대로 있을 때만 통과. 올리기 직전 누가 먼저 올렸는지 확인해 덮어쓰기 방지</li><li>사람이 내릴 결정은 묻고 에이전트가 내릴 판단은 묻지 않도록 분리해, 과한 질문으로 게이트가 형식이 되지 않게 함</li></ul></div>
+      <div class="facet"><h4>결과</h4><ul class="points"><li>교육, 1:1 지원, 시연 순으로 소통한 결과 최근 티켓 100건 중 89건이 종료·검수 단계까지 진행</li><li>윈도우에서 실행 권한이 빠져 훅이 멈춘 사고 뒤 권한 검사를 추가하고, 훅마다 못 보는 것과 빠져나갈 문을 명시</li></ul></div>
+      <p class="stack">Claude Code · Git hooks · Python · Node.js · 서브에이전트</p>
+    </article>
+    <article class="entry case">
+      <h3>CMS 에이전트 도구화 (MCP) <span class="team">비상교육 · 설계 · 구현</span></h3>
+      <p class="entry-meta">2026.11 ~ 진행 중</p>
+      <p class="entry-summary">콘텐츠 관리 화면에 로그인한 사용자가 자기 에이전트를 붙여 메뉴 이동, 화면 읽기, 조회, 등록을 자연어로 시키게 합니다.</p>
+      <div class="facet"><h4>문제</h4><p>CMS 는 화면이 많아 처음 쓰는 사람이 메뉴를 찾는 데만 시간을 쓰고, 에이전트에게 맡기려 해도 화면 안에서 안전하게 일을 시킬 통로가 없었습니다.</p></div>
+      <div class="facet"><h4>접근</h4><ul class="points"><li>CMS 탭과 에이전트 플러그인을 웹소켓으로 연결하고, 화면에서 등록한 도구를 에이전트가 실행. 연결 코드와 상호 증명으로 인증</li><li>화면 조작 도구 약 2,700개, API 도구 약 300개를 기존 로직 수정 없이 선언만 끼워 구성</li></ul></div>
+      <div class="facet"><h4>결과</h4><ul class="points"><li>쓰기·삭제·배포·파일 전송은 사람 승인 필수, 운영 빌드에서는 연결 버튼 숨김</li><li>같은 PC 의 다른 프로그램이 연결 코드를 우회할 수 있던 결함을 찾아, 상호 증명 후에만 연결하도록 수정</li></ul></div>
+      <p class="stack">React 19 · TypeScript · MCP · WebSocket</p>
+    </article>
+    <article class="entry case">
+      <h3>영어 지문 분석 자료 생성 (구문 분석기) <span class="team">비상교육 · 결과물 정확성 · 기획자 협업</span></h3>
+      <p class="entry-meta">2026.09 ~ 진행 중</p>
+      <p class="entry-summary">교사가 지문을 등록하면 수업 자료 12종을 자동으로 만들어 주는 서비스에서, 고객에게 가는 결과물의 정확성을 맡았습니다.</p>
+      <div class="facet"><h4>문제</h4><p>모델에게 문장 전체를 맡기면 문장 성분이 흔들려서, 고객에게 나가는 자료로는 정확성을 보장하기 어려웠습니다.</p></div>
+      <div class="facet"><h4>접근</h4><ul class="points"><li>문장 성분은 파서가 규칙으로 세우고, 모델은 덮이지 않은 부분만 보완</li><li>결과가 규약(JSON 스키마)을 어기면 재생성</li><li>기획자 티켓에서 개발서버, 운영서버 검수 순으로 반영하고, 어느 쪽도 틀리지 않은 표기 선택은 예시를 붙인 확인 요청 문서로 기획자가 고르게 함</li></ul></div>
+      <div class="facet"><h4>결과</h4><ul class="points"><li>지문 하나에서 지문 분석, 직독직해, 도식, 어휘 카드, 평가 문항, 인쇄물까지 12종 생성. 32문장 예시 지문 기준 약 2분, 비용 200원 이내</li><li>핵심 문법 정밀도 94.2%, 재현율 87.4%(정답지 499문장). 미달 항목은 문서로 공유</li></ul></div>
+      <p class="stack">Python · TypeScript · LLM 생성 파이프라인</p>
+    </article>
+    <article class="entry case">
+      <h3>조작형 콘텐츠 생성 에이전트 <span class="team">비상교육 · 파이프라인 개발</span></h3>
+      <p class="entry-meta">2026.04 ~ 진행 중</p>
+      <p class="entry-summary">기획 문서(스펙)를 넣으면 학습자가 직접 조작하는 인터랙티브 콘텐츠(React 앱)가 나오는 파이프라인입니다.</p>
+      <div class="facet"><h4>문제</h4><p>조작형 학습 콘텐츠를 개발자가 하나씩 손으로 만들고 있었고, 생성형 모델에게 맡기면 결과가 매번 달라 쓸 수 없었습니다.</p></div>
+      <div class="facet"><h4>접근</h4><ul class="points"><li>콘텐츠 데이터의 정본을 JSON 스키마로 정의하고, LLM 이 그 규약에 맞는 JSON 만 생성하도록 강제</li><li>AST 기반 하드 게이트로 필수 prop · 액션 · 셀렉터를 정적 검증</li></ul></div>
+      <div class="facet"><h4>결과</h4><ul class="points"><li>검증에 실패하면 재생성으로 되돌리는 retry 전략을 구성해, 규약을 지킨 결과만 다음 단계로 넘어감</li></ul></div>
+      <p class="stack">TypeScript · Node.js · Python · LLM 파이프라인 · 잉글리시캔버스 연동</p>
+    </article>
+    <article class="entry case">
+      <h3>Jira QA 자동 판정 봇 <span class="team">비상교육 · 설계 · 구현</span></h3>
+      <p class="entry-meta">2026.08 ~ 진행 중</p>
+      <p class="entry-summary">QA 티켓이 리팩토링이 만든 회귀인지 원래 있던 결함인지 가리는 일을 봇이 대신합니다.</p>
+      <div class="facet"><h4>문제</h4><p>리팩토링 뒤 들어오는 QA 티켓마다 회귀인지 기존 결함인지를 사람이 매번 직접 재현해서 가려야 했습니다.</p></div>
+      <div class="facet"><h4>접근</h4><ul class="points"><li>티켓 분석, 재현, 판정, 코멘트 게시를 Celery 작업 큐로 파이프라인화</li><li>두 브랜치를 Playwright 로 각각 재현해 회귀와 기존 결함을 구분</li><li>Claude 와 Codex 두 실행기를 교체 가능하게 래핑</li></ul></div>
+      <div class="facet"><h4>결과</h4><ul class="points"><li>판정 결과를 Jira 코멘트까지 자동으로 게시</li></ul></div>
+      <p class="stack">Python · FastAPI · Celery + Redis · Playwright · MCP · Jira REST API</p>
+    </article>
+    <article class="entry case">
+      <h3>디지털교과서 CMS 코어 리팩토링 <span class="team">비상교육 · 구조 설계 · 부분 이관</span></h3>
+      <p class="entry-meta">2026.04 ~ 진행 중</p>
+      <p class="entry-summary">여러 손을 거치며 화면 단위로 뒤엉킨 CMS 어드민을, 운영을 멈추지 않고 FSD 7계층 구조로 옮기고 있습니다.</p>
+      <div class="facet"><h4>문제</h4><p>운영 중인 서비스라 한 번에 갈아엎을 수 없었고, 고친 코드가 기존 동작과 같다는 근거도 필요했습니다.</p></div>
+      <div class="facet"><h4>접근</h4><ul class="points"><li>레거시와 리팩토링 본을 on/off 로 전환하며 부분 이관</li><li>모듈, 화면, 함수 단위로 무엇을 쓸지 고르는 선택 트리를 두고, 선택마다 브라우저 A/B 비교와 입출력 동등성 테스트로 근거를 남김</li></ul></div>
+      <div class="facet"><h4>결과</h4><ul class="points"><li>리팩토링 본이 꺼진 환경과 메뉴는 레거시로 그대로 동작해, 운영 중인 서비스를 멈추지 않고 이관</li></ul></div>
+      <p class="stack">React 19 · TypeScript · Vite · Zustand · TanStack Query</p>
+    </article></section>
+
+<section class="section"><h2>More</h2>
+    <article class="entry">
+      <h3>AIDT 수학 조작 콘텐츠 iOS 캡처 대응</h3>
+      <p class="entry-meta">2025.09 ~ 2026.08</p>
+      <p class="entry-summary">iOS 에서 동작하지 않던 화면 캡처 제출을, iOS 와 저사양 기기는 헤드리스 렌더 서버(Puppeteer)로 우회하는 경로를 만들어 해소했습니다.</p>
+    </article>
+    <article class="entry">
+      <h3>AI 디지털교과서(AIDT) 공통 문항 라이브러리</h3>
+      <p class="entry-meta">2024.01 ~ 2026.03</p>
+      <p class="entry-summary">영어·수학 과목의 초·중·고 전 세부 교과가 공유하는 문항 뷰어·플레이어 계층. 한 번 잘못 고치면 전 교과가 멈추는 자리였습니다.</p>
+    </article>
+    <article class="entry">
+      <h3>AllviA 글로벌 학습 솔루션</h3>
+      <p class="entry-meta">2020.09 ~ 2023.12</p>
+      <p class="entry-summary">Oxford Discover 콘텐츠 개발 총괄, Math Alive 개발·유지보수. 콘텐츠를 띄우는 실행기와 배포까지 함께 맡았습니다.</p>
+    </article></section>
+
+<section class="section"><h2>Side Projects</h2>
+    <article class="entry">
+      <h3><a href="https://hon2be.github.io/tv/">AI독학꿀벌 (구 허니비TV)</a></h3>
+      <p class="entry-meta">2026.07 ~ 운영 중 · 기획 · 제작 · 운영</p>
+      <p class="entry-summary">AI와 컴퓨터를 처음 접하는 왕초보·시니어를 위한 IT 교육 유튜브 채널. 회사에서 만드는 교육 콘텐츠와 같은 문제를 개인 규모로 다시 풀어보는 실험이기도 합니다.</p>
+    </article>
+    <article class="entry">
+      <h3><a href="https://github.com/hon2be/k-novice-ui-kit">k-novice-ui-kit</a></h3>
+      <p class="entry-meta">2026.07 ~ · 개인 오픈소스</p>
+      <p class="entry-summary">왕초보·시니어 대상 강의 영상에서 쓰는 앱 UI 재현 컴포넌트 킷. 실제 화면 계층을 보존한 목업을 Remotion 영상에 그대로 쓸 수 있게 만들었습니다.</p>
+    </article>
+    <article class="entry">
+      <h3><a href="https://github.com/hon2be/k-skill">k-skill</a></h3>
+      <p class="entry-meta">2026.04 · 오픈소스 기여</p>
+      <p class="entry-summary">한국 실생활 데이터(공공 API 등)를 다루는 Claude 에이전트 스킬 모음. 스킬 추가와 프록시 패키지·설치 문서를 기여했습니다.</p>
+    </article></section>
+
+  <footer>
+    <p class="closing"><em>더 자세한 경력은 이력서에 있습니다.</em></p>
+    <p class="updated">최종 수정 2026-12-01</p>
+  </footer>
+</main>
+</body>
+</html>

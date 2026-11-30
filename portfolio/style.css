@@ -1,0 +1,20 @@
+/* 바탕은 ../about/style.css 를 그대로 쓴다. 이력서와 톤이 어긋나지 않게 하려는 자리.
+   여기에는 포트폴리오에만 있는 문제·접근·결과 칸만 얹는다. */
+
+.facet { margin: 1.25rem 0 0; }
+
+/* 라벨은 섹션 제목과 같은 결의 작고 옅은 대문자 */
+.facet > h4 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--fg-faint);
+  margin: 0 0 0.35rem;
+}
+
+.facet > p { margin: 0; color: var(--fg); }
+
+/* 접근·결과 항목 사이를 조금 더 벌려 문장 단위로 읽히게 */
+.facet ul.points > li { margin-bottom: 0.45rem; }
+
+.case .stack { margin-top: 1.25rem; }
