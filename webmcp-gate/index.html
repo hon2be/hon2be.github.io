@@ -21,7 +21,7 @@
     <h1 class="headline">Let your own agent use the web app <mark>you are already logged in to</mark></h1>
     <div class="intro">
       <p>A local relay connects a logged-in web app tab to Claude Code, Codex or any MCP client. A person approves risky actions in the page, not the agent. Nothing is installed in the user's browser.</p>
-      <p>Experimental alpha. Checked on macOS only.</p>
+      <p>Checked on macOS only.</p>
     </div>
     <ul class="links">
       <li><a href="https://github.com/hon2be/webmcp-gate">GitHub</a></li>
@@ -59,7 +59,7 @@
     <h3>Does it send my data anywhere?</h3>
     <p>The maintainer collects nothing and the relay makes no outbound network requests. What a page tool returns goes through the agent to the AI service that agent uses. See <a href="https://github.com/hon2be/webmcp-gate/blob/main/docs/privacy.md">privacy</a>.</p>
     <h3>Is it ready for production?</h3>
-    <p>No. It is an experimental alpha.</p>
+    <p>Not yet checked on a production app, and the API may still change.</p>
     <h3>How do I install it?</h3>
     <p>For Claude Code: <code>/plugin marketplace add hon2be/webmcp-gate</code> then <code>/plugin install webmcp-gate@webmcp-gate</code>. For Codex: <code>codex plugin marketplace add hon2be/webmcp-gate</code> then <code>codex plugin add webmcp-gate@webmcp-gate</code>. Or run <code>npx -y @webmcp-gate/server install claude</code> (<code>codex</code>, <code>all</code>). Node 20 or newer.</p>
     <h3>What is the license?</h3>

@@ -125,7 +125,7 @@ const body = [
 
   <hr />`,
   section("Work Experience", arr(data.experiences).map(experience).join("")),
-  section("Side Experience", arr(data.sideExperiences).map(side).join("")),
+  section("Personal Projects", arr(data.sideExperiences).map(side).join("")),
   section("Skills", skills(data.skills)),
   section("Education", arr(data.education).map(education).join("")),
   `  <footer>
