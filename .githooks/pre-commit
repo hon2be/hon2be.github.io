@@ -1,3 +1,4 @@
 #!/bin/sh
-# 이력서 · 포트폴리오 빌드 결과가 원본과 어긋난 채 커밋되지 않게 막는 자리
-exec node "$(git rev-parse --show-toplevel)/check-built.mjs"
+# 빌드 결과가 원본과 맞는지, 화면 · 인쇄에서 그림이 제대로 보이는지 커밋 전에 막는 자리
+top="$(git rev-parse --show-toplevel)"
+node "$top/check-built.mjs" && node "$top/check-visible.mjs"

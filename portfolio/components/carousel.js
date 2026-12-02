@@ -38,8 +38,13 @@
     let idx = 0, still = false, full = false, fsOn = false, wasNarrow = false, timer = 0, back = null, unlock = null;
 
     const at = () => Math.min(last, Math.max(0, Math.round(track.scrollLeft / track.clientWidth)));
-    // 일반 보기는 지금 보는 슬라이드 높이에 맞춘다는 뜻 (안 맞추면 제일 큰 슬라이드만큼 빈 칸이 남는다)
-    const fit = () => { track.style.height = full ? "" : slides[idx].offsetHeight + "px"; };
+    // 일반 보기는 슬라이드 중 제일 큰 높이로 모두 맞춘다는 뜻 (넘길 때 아래 내용이 흔들리지 않게. 작은 슬라이드는 css 가 세로 가운데로 둔다)
+    const fit = () => {
+      root.style.removeProperty("--car-h");
+      if (full) return;
+      const h = Math.max(...slides.map((s) => s.offsetHeight));
+      root.style.setProperty("--car-h", h + "px");
+    };
 
     // 전체 화면의 가상 화면은 남는 자리에 맞춰 키운다는 뜻 (글씨가 작게 남지 않게)
     const grow = () => {
@@ -139,5 +144,6 @@
 
     nav.hidden = false; // 스크립트가 붙었을 때만 점과 보기 방식을 보인다는 뜻
     mark();
+    document.fonts?.ready.then(mark); // 글꼴이 늦게 바뀌면 높이도 달라지니 한 번 더 잰다는 뜻
   });
 })();

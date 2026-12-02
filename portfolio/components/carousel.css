@@ -24,6 +24,12 @@
   .carousel:not(.is-full) .car-body.v-brief { display: none; }
 }
 
+/* 일반 보기는 슬라이드 높이를 제일 큰 것에 맞추고, 작은 그림은 제목 아래에서 세로 가운데로 둔다는 뜻 (--car-h 는 js 가 잰다) */
+@media screen {
+  .carousel:not(.is-full) .car-slide { display: flex; flex-direction: column; min-height: var(--car-h); }
+  .carousel:not(.is-full) .car-body { margin-block: auto; }
+}
+
 /* ── 아래 줄: 점 · 이전/다음 · 보기 방식 ── */
 .car-nav { position: relative; display: flex; justify-content: center; align-items: center; min-height: 2.9rem; padding: 0.4rem 0.75rem; border-top: 1px solid var(--rule); }
 .car-nav[hidden] { display: none; }
