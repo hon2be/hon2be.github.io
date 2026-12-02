@@ -65,8 +65,6 @@ a.cell:hover { background: color-mix(in srgb, var(--rule) 35%, var(--bg)); }
 }
 .diagram-svg { display: block; width: 100%; min-width: 40rem; height: auto; }
 
-.scroll-hint { display: none; margin: 0; padding: 0.4rem 0.9rem; font-size: 0.8125rem; color: var(--fg-faint); border-top: 1px solid var(--rule); }
-
 /* 결과 수치 칸 — 이것도 1px 선 격자 */
 .stats {
   margin: 0;
@@ -98,14 +96,12 @@ a.cell:hover { background: color-mix(in srgb, var(--rule) 35%, var(--bg)); }
 .d-glabel { fill: var(--fg-faint); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
 
 @media (max-width: 40rem) {
-  .scroll-hint { display: block; }
   .work-lead { padding-left: 0; }
 }
 
 @media print {
   .diagram { background-image: none; overflow: visible; }
   .diagram-svg { min-width: 0; }
-  .scroll-hint { display: none; }
   .work { break-inside: avoid; }
 }
 
@@ -211,3 +207,41 @@ a.cell:hover { background: color-mix(in srgb, var(--rule) 35%, var(--bg)); }
 .mock-legend .lg:first-child { margin-left: 0; }
 .mock-legend .lg.dash { border-top-style: dashed; }
 .mock-legend .lg.grey { display: none; }
+
+/* ── 일반 보기: 모바일에서도 읽히는 간략판 ─────────────────
+   구조도는 글자를 키우고 설명줄을 뺐고, 세로로 든 폰에는 가로 · 세로를 맞바꾼 그림을 보인다는 뜻 */
+.diagram-svg.brief { min-width: 0; margin: 0 auto; }
+.d-port { display: none; }
+@media (max-width: 40rem) {
+  .d-land { display: none; }
+  .d-port { display: block; }
+}
+.d-label.big { font-size: 16px; }
+.d-glabel.big { font-size: 13px; }
+
+/* 시퀀스는 단계 목록. 누가 → 누구에게, 그 아래에 무엇을 */
+.steps { margin: 0; padding: 0.5rem 0.25rem 0.5rem; list-style: none; display: grid; gap: 0.15rem; }
+.steps li { display: grid; grid-template-columns: 1.6rem 1fr; column-gap: 0.4rem; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--rule); }
+.steps li:last-child { border-bottom: 0; }
+.steps li.in { border-left: 2px solid var(--fg-faint); margin-left: 0.25rem; }
+.steps li.st-cap { display: block; padding: 0.5rem 0.5rem 0.1rem; border-bottom: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; color: var(--fg-faint); }
+.st-n { grid-row: 1 / span 2; font-size: 0.8125rem; font-weight: 700; color: var(--fg-faint); line-height: 1.7; }
+.st-who { font-size: 0.8125rem; color: var(--fg-muted); line-height: 1.6; }
+.st-who i { font-style: normal; color: var(--fg-faint); }
+.st-what { font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.55; }
+.steps li.back .st-what { font-weight: 500; }
+@media (min-width: 48rem) { .steps { display: block; columns: 2; column-gap: 2rem; } .steps li { break-inside: avoid; } }
+
+/* 일반 보기의 가상 화면은 설명 문단을 접고 글씨를 키운다. 전체 화면과 인쇄에는 다 보인다는 뜻 */
+.carousel:not(.is-full) .mock-legend,
+.carousel:not(.is-full) .mock-ko,
+.carousel:not(.is-full) .mock-note,
+.carousel:not(.is-full) .gram span { display: none; }
+@media (max-width: 40rem) {
+  .ck-t { font-size: 1rem; }
+  .ck-l { font-size: 0.75rem; }
+  .gram b, .rows li { font-size: 0.9375rem; }
+}
+@media print {
+  .mock-legend, .mock-ko, .mock-note, .gram span { display: revert !important; }
+}

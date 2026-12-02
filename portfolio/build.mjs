@@ -36,7 +36,7 @@ const section = (title, body) =>
 
 /* ── 구조도 (SVG) ──────────────────────────────────────── */
 // 칸 크기와 여백. 열 사이 64 는 간선 라벨이 들어갈 자리라는 뜻
-const W = 170, H = 84, GX = 64, GY = 52, PX = 24, PT = 44, PB = 24, LOOP = 28;
+const DW = 170, DH = 84, DGX = 64, DGY = 52, DPX = 24, DPT = 44, DPB = 24, DLOOP = 28;
 
 // 24x24 선 아이콘. 획만 쓰고 채우지 않는다
 const ICONS = {
@@ -64,14 +64,43 @@ const textW = (s, size) =>
     0
   ) * size;
 
-const diagram = (d, id) => {
+// 일반 보기용 간략 구조도 치수. 글자를 키우고 설명줄 · 간선 이름을 뺀다는 뜻
+// turn 은 가로 · 세로를 맞바꿔 세로로 든 폰 폭에 맞춘다는 뜻
+const briefMetrics = (d, turn) => {
+  const hasGroup = arr(d.groups).length > 0;
+  const loops = arr(d.edges).some((e) => e.route === "top");
+  return {
+    W: turn ? 120 : 140, H: 64, GX: turn ? (hasGroup ? 32 : 24) : 44, GY: hasGroup ? 60 : 40, LOOP: 26,
+    PX: 16 + (turn && loops ? 26 : 0), PT: (hasGroup ? 36 : 14) + (!turn && loops ? 26 : 0), PB: 16, PR: 16,
+  };
+};
+
+// 칸 안 글자가 넘치면 공백에서 두 줄로 나눈다는 뜻
+const wrapLabel = (s, max, size) => {
+  if (textW(s, size) <= max) return [s];
+  const w = s.split(" ");
+  let best = null;
+  for (let i = 1; i < w.length; i++) {
+    const a = w.slice(0, i).join(" "), b = w.slice(i).join(" ");
+    const m = Math.max(textW(a, size), textW(b, size));
+    if (!best || m < best.m) best = { m, l: [a, b] };
+  }
+  return best ? best.l : [s];
+};
+
+const diagram = (d, id, o = {}) => {
+  const { brief = false, turn = false } = o;
+  const { W, H, GX, GY, PX, PT, PB, LOOP, PR = PX } = brief ? briefMetrics(d, turn) : { W: DW, H: DH, GX: DGX, GY: DGY, PX: DPX, PT: DPT, PB: DPB, LOOP: DLOOP };
   const nodes = new Map(
-    d.nodes.map((n) => [n.id, { ...n, x: PX + n.c * (W + GX), y: PT + n.r * (H + GY) }])
+    d.nodes.map((n) => {
+      const c = turn ? n.r : n.c, r = turn ? n.c : n.r;
+      return [n.id, { ...n, c, r, x: PX + c * (W + GX), y: PT + r * (H + GY) }];
+    })
   );
   const list = [...nodes.values()];
   const cols = Math.max(...list.map((n) => n.c)) + 1;
   const rows = Math.max(...list.map((n) => n.r)) + 1;
-  const width = PX * 2 + cols * W + (cols - 1) * GX;
+  const width = PX + PR + cols * W + (cols - 1) * GX;
   const height = PT + PB + rows * H + (rows - 1) * GY;
 
   const cx = (n) => n.x + W / 2;
@@ -81,7 +110,9 @@ const diagram = (d, id) => {
   const route = (e) => {
     const a = nodes.get(e.from), b = nodes.get(e.to);
     if (e.route === "top")
-      return [[cx(a), a.y], [cx(a), a.y - LOOP], [cx(b), a.y - LOOP], [cx(b), b.y]];
+      return turn
+        ? [[a.x, cy(a)], [a.x - LOOP, cy(a)], [a.x - LOOP, cy(b)], [b.x, cy(b)]]
+        : [[cx(a), a.y], [cx(a), a.y - LOOP], [cx(b), a.y - LOOP], [cx(b), b.y]];
     if (a.r === b.r) {
       const right = b.c > a.c;
       return [[right ? a.x + W : a.x, cy(a)], [right ? b.x : b.x + W, cy(b)]];
@@ -91,7 +122,9 @@ const diagram = (d, id) => {
       return [[cx(a), down ? a.y + H : a.y], [cx(b), down ? b.y : b.y + H]];
     }
     const right = b.c > a.c, down = b.r > a.r;
-    if (e.route === "vh")
+    // 가로 · 세로를 맞바꾼 그림은 꺾는 순서도 맞바꾼다는 뜻
+    const vh = turn ? e.route !== "vh" : e.route === "vh";
+    if (vh)
       return [[cx(a), down ? a.y + H : a.y], [cx(a), cy(b)], [right ? b.x : b.x + W, cy(b)]];
     return [[right ? a.x + W : a.x, cy(a)], [cx(b), cy(a)], [cx(b), down ? b.y : b.y + H]];
   };
@@ -102,7 +135,7 @@ const diagram = (d, id) => {
     let out = `<path class="d-edge${e.dash ? " dash" : ""}" d="${path}" marker-end="url(#ah-${id})"${
       e.bi ? ` marker-start="url(#ah-${id})"` : ""
     }/>`;
-    if (has(e.label)) {
+    if (!brief && has(e.label)) {
       // 라벨은 가장 긴 구간에 얹는다. seg 로 가로/세로를 지정할 수도 있다
       const segs = pts.slice(1).map((p, i) => {
         const q = pts[i];
@@ -120,11 +153,26 @@ const diagram = (d, id) => {
   const groupSvg = (g) => {
     const ns = g.nodes.map((i) => nodes.get(i));
     const x1 = Math.min(...ns.map((n) => n.x)) - 14;
-    const y1 = Math.min(...ns.map((n) => n.y)) - 34;
+    const y1 = Math.min(...ns.map((n) => n.y)) - (brief ? 30 : 34);
     const x2 = Math.max(...ns.map((n) => n.x + W)) + 14;
     const y2 = Math.max(...ns.map((n) => n.y + H)) + 14;
     return `<rect class="d-group" x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" rx="12"/>
-      <text class="d-glabel" x="${x1 + 12}" y="${y1 + 19}">${esc(g.label)}</text>`;
+      <text class="d-glabel${brief ? " big" : ""}" x="${x1 + 12}" y="${y1 + (brief ? 18 : 19)}">${esc(g.label)}</text>`;
+  };
+
+  // 간략한 칸은 아이콘 · 설명줄 없이 이름만 가운데에 크게 둔다는 뜻
+  const briefNodeSvg = (n) => {
+    const lines = wrapLabel(n.label, W - 16, 16);
+    const mid = n.y + H / 2;
+    const ys = lines.length > 1 ? [mid - 3, mid + 17] : [mid + 6];
+    const mark = n.hl
+      ? `<rect class="d-mark" x="${n.x + W / 2 - textW(lines[lines.length - 1], 16) / 2 - 3}" y="${ys[ys.length - 1] - 9}" width="${textW(lines[lines.length - 1], 16) + 6}" height="11" rx="2"/>`
+      : "";
+    return `<g>
+      <rect class="d-node${n.hl ? " hl" : ""}${n.kind === "store" ? " store" : ""}" x="${n.x}" y="${n.y}" width="${W}" height="${H}" rx="10"/>
+      ${mark}
+      ${lines.map((l, i) => `<text class="d-label big" x="${n.x + W / 2}" y="${ys[i]}" text-anchor="middle">${esc(l)}</text>`).join("")}
+    </g>`;
   };
 
   const nodeSvg = (n) => {
@@ -141,30 +189,31 @@ const diagram = (d, id) => {
     </g>`;
   };
 
-  return `<svg class="diagram-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(d.title)}">
+  const cls = brief ? `diagram-svg brief ${turn ? "d-port" : "d-land"}` : "diagram-svg";
+  return `<svg class="${cls}"${brief ? ` style="max-width:${width}px"` : ""} viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(d.title)}">
     <defs><marker id="ah-${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
     ${arr(d.groups).map(groupSvg).join("")}
     ${arr(d.edges).map(edgeSvg).join("")}
-    ${list.map(nodeSvg).join("")}
+    ${list.map(brief ? briefNodeSvg : nodeSvg).join("")}
   </svg>`;
 };
 
 
 /* ── 시퀀스 다이어그램 (SVG) ───────────────────────────── */
 // 참여자는 위에 상자, 아래로 점선 생명선. 메시지는 위에서 아래로 한 줄씩이라는 뜻
-const SEQ = { width: 920, top: 16, boxH: 40, boxW: 150, first: 76, step: 46, bottom: 28 };
+const SEQ = { pad: 24, width: 920, top: 16, boxH: 40, boxW: 150, first: 76, step: 46, bottom: 28 };
 
 const sequence = (s, id) => {
   const n = s.participants.length;
-  const colW = (SEQ.width - PX * 2) / n;
-  const px = (i) => PX + colW * (i + 0.5);
+  const colW = (SEQ.width - SEQ.pad * 2) / n;
+  const px = (i) => SEQ.pad + colW * (i + 0.5);
   const ry = (r) => SEQ.top + SEQ.boxH + SEQ.first - 40 + r * SEQ.step;
   const rows = s.messages.length;
   const height = ry(rows - 1) + SEQ.bottom + 10;
 
   const frames = arr(s.frames).map(
-    (f) => `<rect class="d-group" x="${PX}" y="${ry(f.from) - 40}" width="${SEQ.width - PX * 2}" height="${ry(f.to) - ry(f.from) + 54}" rx="10"/>
-      <text class="d-glabel" x="${PX + 12}" y="${ry(f.from) - 25}">${esc(f.label)}</text>`
+    (f) => `<rect class="d-group" x="${SEQ.pad}" y="${ry(f.from) - 40}" width="${SEQ.width - SEQ.pad * 2}" height="${ry(f.to) - ry(f.from) + 54}" rx="10"/>
+      <text class="d-glabel" x="${SEQ.pad + 12}" y="${ry(f.from) - 25}">${esc(f.label)}</text>`
   );
 
   const heads = s.participants.map(
@@ -192,6 +241,21 @@ const sequence = (s, id) => {
     <defs><marker id="ah-${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
     ${heads.join("")}${frames.join("")}${msgs.join("")}
   </svg>`;
+};
+
+// 일반 보기용 시퀀스. 폭이 좁아도 읽히게 "누가 → 누구에게 / 무엇을" 단계 목록으로 푼다는 뜻
+const sequenceBrief = (s) => {
+  const caps = new Map(arr(s.frames).map((f) => [f.from, f]));
+  const inFrame = (k) => arr(s.frames).some((f) => k >= f.from && k <= f.to);
+  return `<ol class="steps" aria-label="${esc(s.title)}">${s.messages
+    .map((m, k) => {
+      const who = m.self
+        ? esc(s.participants[m.from])
+        : `${esc(s.participants[m.from])} <i aria-hidden="true">${m.dash ? "⇢" : "→"}</i> ${esc(s.participants[m.to])}`;
+      const cap = caps.has(k) ? `<li class="st-cap" aria-hidden="true">${esc(caps.get(k).label)}</li>` : "";
+      return `${cap}<li class="${[m.dash ? "back" : "", m.hl ? "hl" : "", inFrame(k) ? "in" : ""].filter(Boolean).join(" ")}"><span class="st-n">${k + 1}</span><span class="st-who">${who}</span><span class="st-what">${m.hl ? `<mark>${esc(m.label)}</mark>` : esc(m.label)}</span></li>`;
+    })
+    .join("")}</ol>`;
 };
 
 /* ── 의사 코드 ─────────────────────────────────────────── */
@@ -297,26 +361,34 @@ const stats = (list) =>
         .join("")}</dl>`
     : "";
 
-// 그림이 여러 장이면 캐러셀 컴포넌트로, 한 장이면 그냥 구조도만 둔다는 뜻
+// 구조도 · 시퀀스 · 가상 화면을 한 줄로 이어 캐러셀에 담는다는 뜻 (한 장뿐이어도 보기 방식 스위치는 쓴다)
+// brief = 일반 보기(모바일에서도 읽히게 간략), body = 전체 화면 · 인쇄(자세하게)
 const figures = (c, i) => {
-  const diagramHtml = `<div class="diagram">${diagram(c.diagram, i + 1)}</div>`;
-  const hint = "좌우로 밀어서 볼 수 있어요";
-  if (!arr(c.screens).length) return `${diagramHtml}\n        <p class="scroll-hint">${hint}</p>`;
-  return carousel(
+  const n = i + 1;
+  const slides = [
     {
-      id: `case-${i + 1}-figs`,
-      label: `${c.name} 그림`,
-      slides: [
-        { title: "파이프라인 구조도", body: diagramHtml, hint },
-        ...arr(c.screens).map((sc) => ({
-          title: sc.title,
-          note: "예시 문장으로 새로 그린 가상 화면",
-          body: `<div class="detail-body">${SCREENS[sc.kind]()}</div>`,
-        })),
-      ],
+      title: "구조도",
+      cap: c.diagram.title,
+      brief: `<div class="diagram">${diagram(c.diagram, `${n}l`, { brief: true })}${diagram(c.diagram, `${n}p`, { brief: true, turn: true })}</div>`,
+      body: `<div class="diagram">${diagram(c.diagram, n)}</div>`,
     },
-    esc
-  );
+    ...(c.sequence
+      ? [
+          {
+            title: "시퀀스",
+            note: c.sequence.title,
+            brief: `<div class="detail-body">${sequenceBrief(c.sequence)}</div>`,
+            body: `<div class="detail-body">${sequence(c.sequence, `${n}s`)}</div>`,
+          },
+        ]
+      : []),
+    ...arr(c.screens).map((sc) => ({
+      title: sc.title,
+      note: "예시 문장으로 새로 그린 가상 화면",
+      body: `<div class="detail-body">${SCREENS[sc.kind]()}</div>`,
+    })),
+  ];
+  return carousel({ id: `case-${n}-figs`, label: `${c.name} 그림`, slides }, esc);
 };
 
 const work = (c, i) => `
@@ -329,11 +401,6 @@ const work = (c, i) => `
       <p class="work-lead">${t(c.lead)}</p>
       <div class="sheet">
         ${figures(c, i)}
-        ${
-          c.sequence
-            ? `<div class="detail"><h4>시퀀스 · ${t(c.sequence.title)}</h4><div class="detail-body">${sequence(c.sequence, `${i + 1}s`)}</div></div>`
-            : ""
-        }
         ${
           c.pseudo
             ? `<div class="detail"><h4>의사 코드 · ${t(c.pseudo.title)} <small>실제 코드가 아니라 동작 규칙을 옮긴 것</small></h4>${pseudo(c.pseudo)}</div>`
