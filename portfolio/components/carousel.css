@@ -1,0 +1,36 @@
+/* 캐러셀 + 점 인디케이터. 색은 토큰만 써서 다크모드가 따라온다 */
+.carousel { position: relative; }
+.car-track {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.car-track::-webkit-scrollbar { display: none; }
+.car-track:focus-visible { outline: 2px solid var(--fg-muted); outline-offset: -2px; }
+.car-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.car-h { margin: 0; padding: 0.85rem 1.1rem 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.02em; color: var(--fg-muted); }
+.car-h small { margin-left: 0.5rem; font-weight: 500; color: var(--fg-faint); }
+.car-no { display: none; }   /* 번호는 인쇄에서만 보인다는 뜻 (웹은 점이 대신한다) */
+
+.car-nav { display: flex; justify-content: center; align-items: center; gap: 0.5rem; padding: 0.5rem 0 0.7rem; border-top: 1px solid var(--rule); }
+.car-nav[hidden] { display: none; }
+.car-dots { display: flex; gap: 0.1rem; }
+.car-dot, .car-btn { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; color: var(--fg-muted); }
+.car-dot { width: 1.5rem; height: 1.5rem; display: grid; place-items: center; }
+.car-dot::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; border: 1px solid var(--fg-faint); }
+.car-dot[aria-current="true"]::before { background: var(--fg); border-color: var(--fg); }
+.car-btn { width: 1.75rem; height: 1.75rem; display: grid; place-items: center; border-radius: 50%; }
+.car-btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.car-btn:hover, .car-dot:hover::before { color: var(--fg); border-color: var(--fg); }
+.car-dot:focus-visible, .car-btn:focus-visible { outline: 2px solid var(--fg-muted); outline-offset: 1px; border-radius: 50%; }
+
+/* 인쇄는 넘겨 볼 수 없으니 세로로 다 펼치고 번호를 붙인다 */
+@media print {
+  .car-track { display: block; height: auto !important; overflow: visible; scroll-snap-type: none; }
+  .car-slide { break-inside: avoid; }
+  .car-no { display: inline; }
+  .car-nav { display: none; }
+}

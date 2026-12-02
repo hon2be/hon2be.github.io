@@ -155,7 +155,6 @@ a.cell:hover { background: color-mix(in srgb, var(--rule) 35%, var(--bg)); }
 
 /* ── 가상 화면 (구문 분석 · 수기 마킹) ────────────────────
    무채색 토큰만 쓰고 강조는 형광 마커 한 곳. 좁은 화면에서는 옆으로 밀어 본다는 뜻 */
-.fig-h { margin: 0; padding: 0.85rem 1.1rem 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.02em; color: var(--fg-muted); }
 .mock { min-width: 38rem; margin: 0.5rem 0.25rem 0.25rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); overflow: hidden; }
 .mock-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--rule); font-size: 0.875rem; }
 .mock-tabs { display: flex; gap: 0.9rem; font-size: 0.8125rem; color: var(--fg-faint); }
@@ -198,7 +197,12 @@ a.cell:hover { background: color-mix(in srgb, var(--rule) 35%, var(--bg)); }
 .rows em { font-style: normal; font-size: 0.6875rem; color: var(--fg-faint); }
 .rows em.done { color: var(--fg); font-weight: 700; }
 
-@media (max-width: 40rem) { .mock { min-width: 36rem; } }
+@media (max-width: 40rem) {
+  .mock { min-width: 0; }
+  .mock-body, .mock-body:has(.list) { grid-template-columns: 1fr; }
+  .mock-side { border-left: 0; border-top: 1px solid var(--rule); }
+  .mock-side.list { grid-row: auto; border-right: 0; border-top: 0; border-bottom: 1px solid var(--rule); }
+}
 @media print { .mock { min-width: 0; } }
 
 /* 범례 — 선 모양이 무슨 뜻인지 한 줄로 */

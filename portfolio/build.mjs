@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join as pathJoin } from "node:path";
 import { fileURLToPath } from "node:url";
+import { carousel } from "./components/carousel.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const data = JSON.parse(readFileSync(pathJoin(here, "portfolio.json"), "utf8"));
@@ -296,6 +297,28 @@ const stats = (list) =>
         .join("")}</dl>`
     : "";
 
+// 그림이 여러 장이면 캐러셀 컴포넌트로, 한 장이면 그냥 구조도만 둔다는 뜻
+const figures = (c, i) => {
+  const diagramHtml = `<div class="diagram">${diagram(c.diagram, i + 1)}</div>`;
+  const hint = "좌우로 밀어서 볼 수 있어요";
+  if (!arr(c.screens).length) return `${diagramHtml}\n        <p class="scroll-hint">${hint}</p>`;
+  return carousel(
+    {
+      id: `case-${i + 1}-figs`,
+      label: `${c.name} 그림`,
+      slides: [
+        { title: "파이프라인 구조도", body: diagramHtml, hint },
+        ...arr(c.screens).map((sc) => ({
+          title: sc.title,
+          note: "예시 문장으로 새로 그린 가상 화면",
+          body: `<div class="detail-body">${SCREENS[sc.kind]()}</div>`,
+        })),
+      ],
+    },
+    esc
+  );
+};
+
 const work = (c, i) => `
     <article class="work" id="case-${i + 1}">
       <div class="work-head">
@@ -305,15 +328,7 @@ const work = (c, i) => `
       </div>
       <p class="work-lead">${t(c.lead)}</p>
       <div class="sheet">
-        ${arr(c.screens).length ? `<h4 class="fig-h">1 / ${arr(c.screens).length + 1} · 파이프라인 구조도</h4>` : ""}
-        <div class="diagram">${diagram(c.diagram, i + 1)}</div>
-        <p class="scroll-hint">좌우로 밀어서 볼 수 있어요</p>
-        ${arr(c.screens)
-          .map(
-            (sc, k) =>
-              `<div class="detail"><h4>${k + 2} / ${arr(c.screens).length + 1} · ${t(sc.title)} <small>예시 문장으로 새로 그린 가상 화면</small></h4><div class="detail-body">${SCREENS[sc.kind]()}</div><p class="scroll-hint">좌우로 밀어서 볼 수 있어요</p></div>`
-          )
-          .join("")}
+        ${figures(c, i)}
         ${
           c.sequence
             ? `<div class="detail"><h4>시퀀스 · ${t(c.sequence.title)}</h4><div class="detail-body">${sequence(c.sequence, `${i + 1}s`)}</div></div>`
@@ -390,6 +405,8 @@ ${meta.url ? `<link rel="canonical" href="${esc(meta.url)}" />` : ""}
 ${meta.url ? `<meta property="og:url" content="${esc(meta.url)}" />` : ""}
 <link rel="stylesheet" href="../about/style.css?v=${hash("../about/style.css")}" />
 <link rel="stylesheet" href="./style.css?v=${hash("style.css")}" />
+<link rel="stylesheet" href="./components/carousel.css?v=${hash("components/carousel.css")}" />
+<script src="./components/carousel.js?v=${hash("components/carousel.js")}" defer></script>
 </head>
 <body>
 <main>
