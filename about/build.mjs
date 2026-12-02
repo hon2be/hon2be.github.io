@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// resume.json → index.html
+// resume.json (화면용 자세한 판) + resume.print.json (인쇄 · PDF 용 2쪽 요약판) → index.html
 // 사용법: node about/build.mjs   (저장소 어디서 실행해도 됨)
 
 import { readFileSync, writeFileSync } from "node:fs";
@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const data = JSON.parse(readFileSync(pathJoin(here, "resume.json"), "utf8"));
+const printData = JSON.parse(readFileSync(pathJoin(here, "resume.print.json"), "utf8"));
 
 // style.css 내용 해시를 쿼리로 붙여 브라우저 캐시를 무력화한다
 const cssVersion = createHash("sha1")
@@ -105,18 +106,22 @@ const skills = (list) =>
 const meta = data.meta ?? {};
 const p = data.profile ?? {};
 
-const body = [
+// 한 판의 본문. 화면용과 인쇄용이 같은 틀을 쓴다는 뜻
+const render = (d) => {
+  const pr = d.profile ?? {};
+  const m = d.meta ?? {};
+  return [
   `  <header>
-    ${has(p.name) ? `<p class="name">${t(p.name)}</p>` : ""}
-    <h1 class="headline">${t(p.headline || p.name)}</h1>
+    ${has(pr.name) ? `<p class="name">${t(pr.name)}</p>` : ""}
+    <h1 class="headline">${t(pr.headline || pr.name)}</h1>
     ${
-      arr(p.intro).length
-        ? `<div class="intro">${arr(p.intro).map((x) => `<p>${t(x)}</p>`).join("")}</div>`
+      arr(pr.intro).length
+        ? `<div class="intro">${arr(pr.intro).map((x) => `<p>${t(x)}</p>`).join("")}</div>`
         : ""
     }
     ${
-      arr(p.links).length
-        ? `<ul class="links">${arr(p.links)
+      arr(pr.links).length
+        ? `<ul class="links">${arr(pr.links)
             .map((l) => `<li>${link(l.url, t(l.text || l.label))}</li>`)
             .join("")}</ul>`
         : ""
@@ -124,17 +129,22 @@ const body = [
   </header>
 
   <hr />`,
-  section("Work Experience", arr(data.experiences).map(experience).join("")),
-  section("Personal Projects", arr(data.sideExperiences).map(side).join("")),
-  section("Skills", skills(data.skills)),
-  section("Education", arr(data.education).map(education).join("")),
+  section("Work Experience", arr(d.experiences).map(experience).join("")),
+  section("Personal Projects", arr(d.sideExperiences).map(side).join("")),
+  section("Skills", skills(d.skills)),
+  section("Education", arr(d.education).map(education).join("")),
   `  <footer>
-    ${has(data.closing) ? `<p class="closing"><em>${t(data.closing)}</em></p>` : ""}
-    ${has(meta.updated) ? `<p class="updated">최종 수정 ${esc(meta.updated)}</p>` : ""}
+    ${has(d.closing) ? `<p class="closing"><em>${t(d.closing)}</em></p>` : ""}
+    ${has(m.updated) ? `<p class="updated">최종 수정 ${esc(m.updated)}</p>` : ""}
   </footer>`,
 ]
   .filter(has)
   .join("\n\n");
+};
+
+const printBody = render(printData);
+todoCount = 0; // 같은 TODO 를 두 번 세지 않게 화면판 기준으로만 센다는 뜻
+const body = render(data);
 
 const html = `<!DOCTYPE html>
 <html lang="${esc(meta.lang || "ko")}">
@@ -151,8 +161,12 @@ ${meta.url ? `<meta property="og:url" content="${esc(meta.url)}" />` : ""}
 <link rel="stylesheet" href="./style.css?v=${cssVersion}" />
 </head>
 <body>
-<main>
+<a class="pdf-btn" href="./resume.pdf" download="현가람_이력서.pdf">PDF 다운로드</a>
+<main class="web">
 ${body}
+</main>
+<main class="sheet" aria-hidden="true">
+${printBody}
 </main>
 </body>
 </html>

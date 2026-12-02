@@ -476,6 +476,7 @@ ${meta.url ? `<meta property="og:url" content="${esc(meta.url)}" />` : ""}
 <script src="./components/carousel.js?v=${hash("components/carousel.js")}" defer></script>
 </head>
 <body>
+<a class="pdf-btn" href="./portfolio.pdf" download="현가람_포트폴리오.pdf">PDF 다운로드</a>
 <main>
 ${body}
 </main>

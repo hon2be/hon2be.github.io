@@ -47,6 +47,25 @@ main { max-width: var(--measure); margin: 0 auto; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-color: var(--fg-faint); }
 a:hover { text-decoration-color: var(--fg); }
 
+/* ── PDF 내려받기: 오른쪽 위에 얹고, 스크롤하면 같이 올라간다는 뜻 ── */
+.pdf-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+  color: var(--fg-muted);
+  background: var(--bg);
+}
+.pdf-btn:hover, .pdf-btn:focus-visible { color: var(--fg); border-color: var(--fg); }
+.pdf-btn:focus-visible { outline: 2px solid var(--fg-muted); outline-offset: 2px; }
+@media (min-width: 62rem) { .pdf-btn { top: 2rem; right: 3rem; } }
+
 /* ── header ───────────────────────────────────────────── */
 .headline {
   font-size: 1.5rem;
@@ -204,10 +223,12 @@ ul.points > li:last-child { margin-bottom: 0; }
     --fg-faint: #666;
     --bg: #fff;
     --rule: #ccc;
-    --marker: #e8e8e8;
+    --marker: #ddf24d;   /* 컬러 인쇄에서는 형광펜 색을 그대로, 흑백 프린터에서는 옅은 회색으로 나온다는 뜻 */
   }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }   /* 배경(형광펜)도 빼지 말고 찍으라는 뜻 */
   body { padding: 0; font-size: 10.5pt; line-height: 1.6; }
   a { text-decoration: none; }
+  .pdf-btn { display: none; }
   /* 종이에서는 누를 수 없으니 "링크제목: 경로" 로 풀어 쓴다는 뜻. 메일 · 문서 안 이동 링크는 이미 글자가 주소라서 뺀다 */
   a[href^="http"]::after { content: ": " attr(href); color: var(--fg-muted); font-weight: 400; overflow-wrap: anywhere; word-break: break-all; }
   .project, .entry:not(:has(.project)) { break-inside: avoid; }
@@ -216,13 +237,16 @@ ul.points > li:last-child { margin-bottom: 0; }
   .entry > h3, .entry > .entry-meta, .entry > .entry-summary,
   .project > h4, .project > .project-meta, .project > .project-desc { break-after: avoid; }
   .section > h2 { break-after: avoid; }
+  /* 뒤에 이어질 게 없는 짧은 경력은 요약 뒤에서 끊어도 된다는 뜻 (안 그러면 avoid 가 줄줄이 이어져 작은 칸 여럿이 통째로 다음 장으로 밀린다) */
+  .entry:not(:has(.project, .points)) > .entry-summary { break-after: auto; }
+  .project > .project-desc:last-child { break-after: auto; }   /* 성과 없이 설명만 있는 프로젝트도 뒤 칸을 끌고 다니지 않게 */
   .points li { break-inside: avoid; }
   /* 브라우저가 break-inside 만으로는 표 끝 줄을 따로 떼어 놓아서, 기술 · 학력은 마지막 장 맨 위에서 시작하게 한다는 뜻 */
-  .section:has(.skills) { break-before: page; }
+  .section:has(.skills) { break-before: auto; }
 }
 
 /* 이력서는 A4 세로, 가장자리에 여유를 둔다는 뜻 */
-@page { size: A4 portrait; margin: 14mm 13mm; }
+@page { size: A4 portrait; margin: 15mm 18mm; }
 
 /* ── 아직 안 채운 자리 (TODO) ──────────────────────────── */
 /* 색으로 튀게 하지 않는다. 옅은 점선만으로 "빈 칸"임을 표시. */
@@ -317,4 +341,33 @@ ul.points > li:last-child { margin-bottom: 0; }
   .skills > div:first-child dd { border-top: 0; padding-top: 0; }
 
   footer { padding-left: calc(var(--c1) + var(--g)); }
+}
+
+/* ── 화면은 자세한 판(.web), 인쇄 · PDF 는 2쪽 요약판(.sheet) ── */
+.sheet { display: none; }
+@media print {
+  .web { display: none; }
+  .sheet { display: block; font-size: 9.8pt; line-height: 1.6; }
+  .sheet .headline { font-size: 16pt; margin-bottom: 0.7rem; }
+  .sheet .intro { margin-bottom: 0.7rem; }
+  .sheet hr { margin: 1.1rem 0; }
+  .sheet .section { margin-bottom: 1.3rem; }
+  .sheet .section > h2 { margin-bottom: 0.8rem; }
+  .sheet .entry { margin-bottom: 1.15rem; }
+  .sheet .entry-summary { margin-bottom: 0.5rem; }
+  .sheet .project { margin-top: 0.85rem; }
+  .sheet .project-desc { margin-bottom: 0.3rem; }
+  .sheet ul.points { margin-top: 0.3rem; }
+  .sheet ul.points > li { margin-bottom: 0.2rem; }
+  .sheet .entry > h3 { font-size: 11.5pt; }
+  .sheet .entry-meta { margin-bottom: 0.3rem; }
+  .sheet .project > h4 { font-size: 10pt; }
+  .sheet .project-meta { margin-bottom: 0.2rem; font-size: 8.5pt; }
+  .sheet .skills > div { padding: 0.3rem 0; }
+  .sheet .entry:last-child { margin-bottom: 0; }
+  .sheet .closing { margin-bottom: 0.3rem; }
+  /* 이름과 기간을 한 줄에 놓아 줄 수를 아낀다는 뜻 */
+  .sheet .entry > h3, .sheet .project > h4, .sheet .entry > .entry-meta, .sheet .project > .project-meta { display: inline; }
+  .sheet .entry > .entry-meta, .sheet .project > .project-meta { margin-left: 0.7rem; }
+  .sheet .entry > .entry-meta::after, .sheet .project > .project-meta::after { content: ""; display: block; margin-bottom: 0.3rem; }
 }

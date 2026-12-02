@@ -14,6 +14,17 @@
     if (e.key === "ArrowLeft") { e.preventDefault(); open.go(open.at() - 1); }
   });
 
+  // 전체 화면 동안 오버레이 밖은 누르지도 읽지도 못하게 잠근다는 뜻 (Tab 이 뒤 페이지로 새지 않게)
+  const lockOutside = (root) => {
+    const locked = [];
+    for (let el = root; el.parentElement; el = el.parentElement) {
+      for (const sib of el.parentElement.children) {
+        if (sib !== el && !sib.inert) { sib.inert = true; locked.push(sib); }
+      }
+    }
+    return () => locked.forEach((x) => { x.inert = false; });
+  };
+
   document.querySelectorAll("[data-carousel]").forEach((root) => {
     const track = root.querySelector(".car-track");
     const nav = root.querySelector(".car-nav");
@@ -24,7 +35,7 @@
     const modes = [...root.querySelectorAll(".car-m")];
     const last = slides.length - 1;
 
-    let idx = 0, still = false, full = false, fsOn = false, wasNarrow = false, timer = 0, back = null;
+    let idx = 0, still = false, full = false, fsOn = false, wasNarrow = false, timer = 0, back = null, unlock = null;
 
     const at = () => Math.min(last, Math.max(0, Math.round(track.scrollLeft / track.clientWidth)));
     // 일반 보기는 지금 보는 슬라이드 높이에 맞춘다는 뜻 (안 맞추면 제일 큰 슬라이드만큼 빈 칸이 남는다)
@@ -90,6 +101,7 @@
       if (on) {
         open = api;
         back = document.activeElement;
+        unlock = lockOutside(root);
         wasNarrow = false;
         try { await root.requestFullscreen?.(); } catch {}
         try { await screen.orientation?.lock?.("landscape"); } catch {} // 되는 기기(안드로이드)만 가로로 눕힌다는 뜻
@@ -97,6 +109,8 @@
         check();
       } else {
         open = null;
+        unlock?.();
+        unlock = null;
         hideToast();
         try { screen.orientation?.unlock?.(); } catch {}
         if (document.fullscreenElement === root) { try { await document.exitFullscreen(); } catch {} }
