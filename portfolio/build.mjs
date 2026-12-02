@@ -224,6 +224,71 @@ const overview = (cases) => `<ul class="cells cells-3">${cases
   )
   .join("")}</ul>`;
 
+
+/* ── 가상 화면 (HTML) ─────────────────────────────────────
+   실제 사내 화면이 아니라 예시 문장으로 새로 그린 것이라는 뜻. 글자 위치가 저절로 맞게 SVG 가 아니라 HTML 로 둔다. */
+const chunk = (text, label, cls = "") =>
+  `<span class="ck ${cls}"><span class="ck-t">${esc(text)}</span><span class="ck-l">${esc(label)}</span></span>`;
+
+const screenSyntax = () => `
+  <div class="mock" role="img" aria-label="예시 문장을 끊어 읽고 성분을 표시한 뒤 핵심 문법 3개를 뽑아 낸 분석 화면">
+    <div class="mock-bar"><b>구문 분석</b><span class="mock-tabs"><i class="on">분석</i><i>직독직해</i><i>도식</i><i>어휘</i></span></div>
+    <div class="mock-body">
+      <div class="mock-main">
+        <p class="mock-cap">문장 3</p>
+        <div class="chunks">
+          ${chunk("The students", "주어 S")}
+          ${chunk("who studied hard for the exam", "관계절 · The students 수식", "mod")}
+          ${chunk("were pleased", "동사 V")}
+          ${chunk("with the results", "전명구")}
+        </div>
+        <p class="mock-ko">시험을 위해 열심히 공부한 학생들은 결과에 만족했다.</p>
+        <p class="mock-legend"><span class="lg solid"></span>성분 <span class="lg dash"></span>앞말을 꾸미는 절 <br>규칙이 세운 뼈대에서 모델이 보완한 곳은 <mark>모델 보완</mark> 으로 표시</p>
+      </div>
+      <div class="mock-side">
+        <p class="mock-cap">핵심 문법 3</p>
+        <ol class="gram">
+          <li><b>주격 관계대명사 who</b><span>선행사 The students 를 꾸미는 절</span><em>규칙</em></li>
+          <li><b>be pleased with + 명사</b><span>감정 형용사 뒤에 전치사가 짝으로 온다</span><em>규칙</em></li>
+          <li><b>were pleased 는 수동태가 아니다</b><span>be + 형용사라서 행위자 by 가 오지 않는다</span><em class="ai"><mark>모델 보완</mark></em></li>
+        </ol>
+      </div>
+    </div>
+  </div>`;
+
+const screenMarking = () => `
+  <div class="mock" role="img" aria-label="자동 분석이 끊은 곳을 사람이 고쳐 저장하는 수기 마킹 화면">
+    <div class="mock-bar"><b>수기 마킹</b><span class="mock-tabs"><i class="on">문장 목록</i><i>내보내기</i></span></div>
+    <div class="mock-body">
+      <div class="mock-side list">
+        <p class="mock-cap">문장</p>
+        <ul class="rows">
+          <li class="sel"><span>3</span><span class="tx">The students who studied hard…</span><em class="done">사람이 고침</em></li>
+          <li><span>4</span><span class="tx">Some of them said that…</span><em>자동</em></li>
+          <li><span>5</span><span class="tx">It was the first time…</span><em>자동</em></li>
+        </ul>
+      </div>
+      <div class="mock-main">
+        <p class="mock-cap">자동 분석</p>
+        <div class="chunks">
+          ${chunk("The students", "주어 S", "faint")}
+          ${chunk("who studied hard", "관계절", "faint")}
+          ${chunk("for the exam", "전명구", "faint")}
+          ${chunk("were pleased", "동사 V", "faint")}
+        </div>
+        <p class="mock-cap">고친 값</p>
+        <div class="chunks">
+          ${chunk("The students", "주어 S")}
+          ${chunk("who studied hard for the exam", "관계절 · The students 수식", "mod edit")}
+          ${chunk("were pleased", "동사 V")}
+        </div>
+        <p class="mock-note">관계절이 끝나는 곳을 사람이 한 칸 뒤로 옮겼다. 저장한 값은 같은 문장이 다시 들어오면 파서와 모델보다 먼저 쓴다. 사람이 고친 값만 쓰고, 에이전트가 단 표식은 쓰지 않는다.</p>
+      </div>
+    </div>
+  </div>`;
+
+const SCREENS = { syntax: screenSyntax, marking: screenMarking };
+
 const stats = (list) =>
   arr(list).length
     ? `<dl class="stats">${arr(list)
@@ -240,8 +305,15 @@ const work = (c, i) => `
       </div>
       <p class="work-lead">${t(c.lead)}</p>
       <div class="sheet">
+        ${arr(c.screens).length ? `<h4 class="fig-h">1 / ${arr(c.screens).length + 1} · 파이프라인 구조도</h4>` : ""}
         <div class="diagram">${diagram(c.diagram, i + 1)}</div>
         <p class="scroll-hint">좌우로 밀어서 볼 수 있어요</p>
+        ${arr(c.screens)
+          .map(
+            (sc, k) =>
+              `<div class="detail"><h4>${k + 2} / ${arr(c.screens).length + 1} · ${t(sc.title)} <small>예시 문장으로 새로 그린 가상 화면</small></h4><div class="detail-body">${SCREENS[sc.kind]()}</div><p class="scroll-hint">좌우로 밀어서 볼 수 있어요</p></div>`
+          )
+          .join("")}
         ${
           c.sequence
             ? `<div class="detail"><h4>시퀀스 · ${t(c.sequence.title)}</h4><div class="detail-body">${sequence(c.sequence, `${i + 1}s`)}</div></div>`

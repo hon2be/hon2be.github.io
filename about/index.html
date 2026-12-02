@@ -59,7 +59,7 @@
       </div>
       <div class="project">
         <h4>Jira QA 자동 판정 봇</h4>
-        <p class="project-meta">2026.08 ~ 진행 중</p>
+        <p class="project-meta">2026.08 ~ 중단</p>
         <p class="project-desc">QA 티켓이 리팩토링이 만든 회귀인지 원래 있던 결함인지 사람이 매번 가리던 일을, 두 브랜치를 실제로 재현해 판정하고 Jira 에 코멘트까지 다는 봇으로 바꿨습니다.</p>
         <ul class="points"><li>티켓 분석, 재현, 판정, 코멘트 게시를 Celery 작업 큐로 파이프라인화하고 두 브랜치를 Playwright 로 각각 재현해 회귀와 기존 결함을 구분</li><li>Claude 와 Codex 두 실행기를 교체 가능하게 래핑</li></ul>
         <p class="stack">Python · FastAPI · Celery + Redis · Playwright · MCP · Jira REST API</p>
@@ -73,7 +73,7 @@
       </div>
       <div class="project">
         <h4>조작형 콘텐츠 생성 에이전트</h4>
-        <p class="project-meta">2026.04 ~ 진행 중</p>
+        <p class="project-meta">2026.04 ~ 중단</p>
         <p class="project-desc">기획 문서(스펙)를 넣으면 학습자가 직접 조작하는 인터랙티브 콘텐츠(React 앱)가 나오는 파이프라인을 개발하고 있습니다.</p>
         <ul class="points"><li>콘텐츠 데이터의 정본을 JSON 스키마로 정의하고, LLM 이 그 규약에 맞는 JSON 만 생성하도록 강제</li><li>AST 기반 하드 게이트로 필수 prop·액션·셀렉터를 정적 검증하고, 실패 시 재생성으로 되돌리는 retry 전략 구성</li></ul>
         <p class="stack">TypeScript · Node.js · Python · LLM 파이프라인 · 잉글리시캔버스 연동</p>
