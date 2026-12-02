@@ -247,3 +247,31 @@ a.cell:hover { background: color-mix(in srgb, var(--rule) 35%, var(--bg)); }
 @media print {
   .mock-legend, .mock-ko, .mock-note, .gram span { display: revert !important; }
 }
+
+/* ── 인쇄: A4 가로로 강제. 케이스는 새 장에서 시작하고, 그림 · 의사 코드 · 수치 칸은 중간에 잘리지 않게 한다는 뜻 ── */
+@page { size: A4 landscape; margin: 10mm 12mm; }
+@media print {
+  :root { --measure: 100%; }
+  .cells, .cell, .detail, .stats, .stack { break-inside: avoid; }
+  .section:has(.work) { break-before: page; }
+  .work { break-inside: auto; }
+  .work + .work { break-before: page; }
+  .work-head, .work-lead { break-after: avoid; }
+
+  /* 시트 하나가 두 장에 걸치면 테두리가 끊기니, 칸마다 각자 테두리를 둔다 */
+  .sheet { border: 0; border-radius: 0; overflow: visible; }
+  .car-slide, .detail, .stats { border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin-bottom: 4mm; }
+  .detail { border-top: 1px solid var(--rule); }
+  .stats { margin-bottom: 0; }
+
+  /* 가로 종이 높이(190mm) 안에 그림 한 장이 들어오게 높이를 묶는다 */
+  .car-body .diagram-svg { max-height: 88mm; }
+  .car-body .detail-body .diagram-svg { max-height: 118mm; }
+  .diagram, .detail-body { text-align: center; }
+  /* 의사 코드와 수치 칸은 줄 간격을 줄여 한 장에 같이 넣고, 못 넣으면 같이 다음 장으로 간다는 뜻 */
+  .code { line-height: 1.5; padding-top: 0.35rem; padding-bottom: 0.6rem; }
+  .detail { break-after: avoid; }
+  .stats > div { padding-top: 0.55rem; padding-bottom: 0.65rem; }
+  .work > .stack { break-before: avoid; margin-top: 0.5rem; }
+  .diagram-svg { margin: 0 auto; }
+}

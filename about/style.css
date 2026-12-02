@@ -208,9 +208,21 @@ ul.points > li:last-child { margin-bottom: 0; }
   }
   body { padding: 0; font-size: 10.5pt; line-height: 1.6; }
   a { text-decoration: none; }
-  .entry, .project { break-inside: avoid; }
+  /* 종이에서는 누를 수 없으니 "링크제목: 경로" 로 풀어 쓴다는 뜻. 메일 · 문서 안 이동 링크는 이미 글자가 주소라서 뺀다 */
+  a[href^="http"]::after { content: ": " attr(href); color: var(--fg-muted); font-weight: 400; overflow-wrap: anywhere; word-break: break-all; }
+  .project, .entry:not(:has(.project)) { break-inside: avoid; }
+  /* 프로젝트가 여럿 든 큰 회사 칸은 통째로 못 맞추니, 프로젝트 사이에서만 나눈다는 뜻 (안 그러면 앞 장이 통째로 빈다) */
+  .entry:has(.project) { break-inside: auto; }
+  .entry > h3, .entry > .entry-meta, .entry > .entry-summary,
+  .project > h4, .project > .project-meta, .project > .project-desc { break-after: avoid; }
   .section > h2 { break-after: avoid; }
+  .points li { break-inside: avoid; }
+  /* 브라우저가 break-inside 만으로는 표 끝 줄을 따로 떼어 놓아서, 기술 · 학력은 마지막 장 맨 위에서 시작하게 한다는 뜻 */
+  .section:has(.skills) { break-before: page; }
 }
+
+/* 이력서는 A4 세로, 가장자리에 여유를 둔다는 뜻 */
+@page { size: A4 portrait; margin: 14mm 13mm; }
 
 /* ── 아직 안 채운 자리 (TODO) ──────────────────────────── */
 /* 색으로 튀게 하지 않는다. 옅은 점선만으로 "빈 칸"임을 표시. */
