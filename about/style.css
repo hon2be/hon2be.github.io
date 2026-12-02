@@ -343,31 +343,31 @@ ul.points > li:last-child { margin-bottom: 0; }
   footer { padding-left: calc(var(--c1) + var(--g)); }
 }
 
-/* ── 화면은 자세한 판(.web), 인쇄 · PDF 는 2쪽 요약판(.sheet) ── */
-.sheet { display: none; }
+/* ── 화면은 자세한 판(.web), 인쇄 · PDF 는 2쪽 요약판(.print-sheet) ── */
+.print-sheet { display: none; }
 @media print {
   .web { display: none; }
-  .sheet { display: block; font-size: 9.8pt; line-height: 1.6; }
-  .sheet .headline { font-size: 16pt; margin-bottom: 0.7rem; }
-  .sheet .intro { margin-bottom: 0.7rem; }
-  .sheet hr { margin: 1.1rem 0; }
-  .sheet .section { margin-bottom: 1.3rem; }
-  .sheet .section > h2 { margin-bottom: 0.8rem; }
-  .sheet .entry { margin-bottom: 1.15rem; }
-  .sheet .entry-summary { margin-bottom: 0.5rem; }
-  .sheet .project { margin-top: 0.85rem; }
-  .sheet .project-desc { margin-bottom: 0.3rem; }
-  .sheet ul.points { margin-top: 0.3rem; }
-  .sheet ul.points > li { margin-bottom: 0.2rem; }
-  .sheet .entry > h3 { font-size: 11.5pt; }
-  .sheet .entry-meta { margin-bottom: 0.3rem; }
-  .sheet .project > h4 { font-size: 10pt; }
-  .sheet .project-meta { margin-bottom: 0.2rem; font-size: 8.5pt; }
-  .sheet .skills > div { padding: 0.3rem 0; }
-  .sheet .entry:last-child { margin-bottom: 0; }
-  .sheet .closing { margin-bottom: 0.3rem; }
+  .print-sheet { display: block; font-size: 9.8pt; line-height: 1.6; }
+  .print-sheet .headline { font-size: 16pt; margin-bottom: 0.7rem; }
+  .print-sheet .intro { margin-bottom: 0.7rem; }
+  .print-sheet hr { margin: 1.1rem 0; }
+  .print-sheet .section { margin-bottom: 1.3rem; }
+  .print-sheet .section > h2 { margin-bottom: 0.8rem; }
+  .print-sheet .entry { margin-bottom: 1.15rem; }
+  .print-sheet .entry-summary { margin-bottom: 0.5rem; }
+  .print-sheet .project { margin-top: 0.85rem; }
+  .print-sheet .project-desc { margin-bottom: 0.3rem; }
+  .print-sheet ul.points { margin-top: 0.3rem; }
+  .print-sheet ul.points > li { margin-bottom: 0.2rem; }
+  .print-sheet .entry > h3 { font-size: 11.5pt; }
+  .print-sheet .entry-meta { margin-bottom: 0.3rem; }
+  .print-sheet .project > h4 { font-size: 10pt; }
+  .print-sheet .project-meta { margin-bottom: 0.2rem; font-size: 8.5pt; }
+  .print-sheet .skills > div { padding: 0.3rem 0; }
+  .print-sheet .entry:last-child { margin-bottom: 0; }
+  .print-sheet .closing { margin-bottom: 0.3rem; }
   /* 이름과 기간을 한 줄에 놓아 줄 수를 아낀다는 뜻 */
-  .sheet .entry > h3, .sheet .project > h4, .sheet .entry > .entry-meta, .sheet .project > .project-meta { display: inline; }
-  .sheet .entry > .entry-meta, .sheet .project > .project-meta { margin-left: 0.7rem; }
-  .sheet .entry > .entry-meta::after, .sheet .project > .project-meta::after { content: ""; display: block; margin-bottom: 0.3rem; }
+  .print-sheet .entry > h3, .print-sheet .project > h4, .print-sheet .entry > .entry-meta, .print-sheet .project > .project-meta { display: inline; }
+  .print-sheet .entry > .entry-meta, .print-sheet .project > .project-meta { margin-left: 0.7rem; }
+  .print-sheet .entry > .entry-meta::after, .print-sheet .project > .project-meta::after { content: ""; display: block; margin-bottom: 0.3rem; }
 }

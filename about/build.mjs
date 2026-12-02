@@ -165,7 +165,7 @@ ${meta.url ? `<meta property="og:url" content="${esc(meta.url)}" />` : ""}
 <main class="web">
 ${body}
 </main>
-<main class="sheet" aria-hidden="true">
+<main class="print-sheet" aria-hidden="true">
 ${printBody}
 </main>
 </body>
