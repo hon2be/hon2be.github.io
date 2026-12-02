@@ -126,13 +126,15 @@ a.cell:hover { background: color-mix(in srgb, var(--rule) 35%, var(--bg)); }
   margin: 0;
   padding: 0.6rem 1.1rem 1.1rem;
   overflow-x: auto;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Pretendard Variable", Pretendard, monospace;
+  font-family: "SF Mono", Menlo, Consolas, "Pretendard Variable", Pretendard, monospace;
   font-size: 0.875rem;
   line-height: 1.85;
   word-break: normal;
   tab-size: 2;
   counter-reset: ln;
 }
+/* <code> 는 브라우저 기본 규칙이 글꼴을 따로 정해서 한글이 Pretendard 로 안 간다. 위에서 내려준 글꼴을 쓰라는 뜻 */
+.code code { font: inherit; }
 .code .line { display: block; white-space: pre; counter-increment: ln; }
 .code .line::before {
   content: counter(ln);
@@ -268,6 +270,7 @@ a.cell:hover { background: color-mix(in srgb, var(--rule) 35%, var(--bg)); }
   .car-body .diagram-svg { max-height: 88mm; }
   .car-body .detail-body .diagram-svg { max-height: 118mm; }
   .diagram, .detail-body { text-align: center; }
+  .mock, .steps { text-align: left; }
   /* 의사 코드와 수치 칸은 줄 간격을 줄여 한 장에 같이 넣고, 못 넣으면 같이 다음 장으로 간다는 뜻 */
   .code { line-height: 1.5; padding-top: 0.35rem; padding-bottom: 0.6rem; }
   .detail { break-after: avoid; }
