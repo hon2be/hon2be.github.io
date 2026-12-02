@@ -16,9 +16,13 @@
 .car-no { display: none; }   /* 번호는 인쇄에서만 보인다는 뜻 (웹은 점이 대신한다) */
 .full-only { display: none; }
 
-/* 일반 보기는 간략한 쪽, 전체 화면과 인쇄는 자세한 쪽을 보인다는 뜻 */
+/* 폰 폭의 일반 보기만 간략한 쪽, 태블릿 이상 · 전체 화면 · 인쇄는 자세한 쪽을 보인다는 뜻 */
 .carousel:not(.is-full) .v-full { display: none; }
 .carousel.is-full .car-body.v-brief { display: none; }
+@media (min-width: 48rem) {
+  .carousel:not(.is-full) .car-body.v-full { display: block; }
+  .carousel:not(.is-full) .car-body.v-brief { display: none; }
+}
 
 /* ── 아래 줄: 점 · 이전/다음 · 보기 방식 ── */
 .car-nav { position: relative; display: flex; justify-content: center; align-items: center; min-height: 2.9rem; padding: 0.4rem 0.75rem; border-top: 1px solid var(--rule); }

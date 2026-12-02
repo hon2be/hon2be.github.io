@@ -208,7 +208,7 @@ a.cell:hover { background: color-mix(in srgb, var(--rule) 35%, var(--bg)); }
 .mock-legend .lg.dash { border-top-style: dashed; }
 .mock-legend .lg.grey { display: none; }
 
-/* ── 일반 보기: 모바일에서도 읽히는 간략판 ─────────────────
+/* ── 일반 보기(폰 폭): 모바일에서도 읽히는 간략판 ─────────────────
    구조도는 글자를 키우고 설명줄을 뺐고, 세로로 든 폰에는 가로 · 세로를 맞바꾼 그림을 보인다는 뜻 */
 .diagram-svg.brief { min-width: 0; margin: 0 auto; }
 .d-port { display: none; }
@@ -230,13 +230,15 @@ a.cell:hover { background: color-mix(in srgb, var(--rule) 35%, var(--bg)); }
 .st-who i { font-style: normal; color: var(--fg-faint); }
 .st-what { font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.55; }
 .steps li.back .st-what { font-weight: 500; }
-@media (min-width: 48rem) { .steps { display: block; columns: 2; column-gap: 2rem; } .steps li { break-inside: avoid; } }
 
-/* 일반 보기의 가상 화면은 설명 문단을 접고 글씨를 키운다. 전체 화면과 인쇄에는 다 보인다는 뜻 */
+/* 가상 화면 설명은 세 단계로 늘어난다는 뜻
+   간략(폰 일반): 화면 이름표만 / 자세히(태블릿 이상 일반): 문법 한 줄 설명까지 / 완전자세히(전체 화면 · 인쇄): 범례와 메모까지 */
 .carousel:not(.is-full) .mock-legend,
-.carousel:not(.is-full) .mock-ko,
-.carousel:not(.is-full) .mock-note,
-.carousel:not(.is-full) .gram span { display: none; }
+.carousel:not(.is-full) .mock-note { display: none; }
+@media (max-width: 47.99rem) {
+  .carousel:not(.is-full) .mock-ko,
+  .carousel:not(.is-full) .gram span { display: none; }
+}
 @media (max-width: 40rem) {
   .ck-t { font-size: 1rem; }
   .ck-l { font-size: 0.75rem; }
