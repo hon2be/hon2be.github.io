@@ -7,10 +7,12 @@ import { fileURLToPath } from "node:url";
 export const root = dirname(fileURLToPath(import.meta.url));
 
 // PDF 한 장의 모양을 바꾸는 파일 목록. 여기 없는 파일을 고쳐도 PDF 는 안 바뀐다는 뜻
+const projectSources = ["about/resume.json", "portfolio/portfolio.json", "portfolio/decisions.json", "portfolio/projects.mjs"];
+
 export const pdfs = {
-  "about/resume.pdf": ["about/resume.print.json", "about/style.css", "about/build.mjs"],
+  "about/resume.pdf": ["about/resume.print.json", "about/style.css", "about/build.mjs", ...projectSources],
   "portfolio/portfolio.pdf": [
-    "portfolio/portfolio.json", "portfolio/build.mjs", "portfolio/style.css", "about/style.css",
+    ...projectSources, "portfolio/build.mjs", "portfolio/style.css", "about/style.css",
     ...readdirSync(join(root, "portfolio/components")).sort().map((f) => `portfolio/components/${f}`),
   ],
 };

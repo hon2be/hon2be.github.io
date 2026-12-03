@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>영어 문장 분석에서 파서와 LLM의 책임 분리 | 현가람</title>
+<meta name="description" content="규칙 파서가 문장 구조를 먼저 세우고, 모델에 남은 부분의 보완을 맡겼습니다. 모델 응답은 스키마로 검사하고 실패하면 재생성합니다." />
+<link rel="canonical" href="https://hon2be.github.io/portfolio/syntax-analysis/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="영어 문장 분석에서 파서와 LLM의 책임 분리 | 현가람" />
+<meta property="og:description" content="규칙 파서가 문장 구조를 먼저 세우고, 모델에 남은 부분의 보완을 맡겼습니다. 모델 응답은 스키마로 검사하고 실패하면 재생성합니다." />
+<meta property="og:url" content="https://hon2be.github.io/portfolio/syntax-analysis/" />
+<link rel="stylesheet" href="../../about/style.css?v=7e24124f" />
+<link rel="stylesheet" href="../style.css?v=12b3c9e7" />
+<link rel="stylesheet" href="../components/carousel.css?v=928c267f" />
+<script src="../components/carousel.js?v=bce8b0f8" defer></script>
+</head>
+<body>
+
+<main class="case-page">
+
+    <nav class="case-nav" aria-label="상위 페이지"><a href="../">← 전체 사례</a><a href="/about/">이력서</a></nav>
+    <header class="case-header">
+      <p class="case-category">AI Engineering · 회사 프로젝트</p>
+      <h1>영어 문장 분석에서 파서와 LLM의 책임 분리</h1>
+      <p class="case-meta">영어 지문 분석 자료 생성 (구문 분석기) · 2026.09 ~ 진행 중 · 비상교육 · 결과물 정확성 · 기획자 협업</p>
+      <p class="case-summary">수업 자료 12종을 생성합니다. 예시 지문 32문장 기준 약 2분과 200원 이내였고, 핵심 문법 평가는 정밀도 94.2%, 재현율 87.4%였습니다.</p>
+
+    </header>
+    <div class="case-layout">
+      <nav class="case-toc" aria-label="이 사례의 목차"><ul><li><a href="#problem">배경과 문제</a></li><li><a href="#decision">판단과 선택</a></li><li><a href="#implementation">구현과 기여</a></li><li><a href="#impact">결과와 근거</a></li></ul></nav>
+      <article class="case-article">
+        <section id="problem" aria-labelledby="problem-title"><h2 id="problem-title">배경과 문제</h2><p>교사에게 제공하는 수업 자료의 품질은 문장 성분과 핵심 문법을 얼마나 일관되게 찾는지에 달려 있었습니다.</p></section><section id="decision" aria-labelledby="decision-title"><h2 id="decision-title">판단과 선택</h2><p>규칙 파서가 문장 구조를 먼저 세우고, 모델에 남은 부분의 보완을 맡겼습니다. 모델 응답은 스키마로 검사하고 실패하면 재생성합니다.</p><p>스키마로 응답의 형식은 확인할 수 있습니다. 문법 판단의 정확성은 별도로 평가해야 합니다.</p></section><section id="implementation" aria-labelledby="implementation-title"><h2 id="implementation-title">구현과 기여</h2><p>결과물 정확성과 기획자 협업을 담당했습니다. 표기 선택은 예시를 붙여 기획자에게 확인하고, 티켓을 개발·운영 서버 검수 순으로 반영했습니다.</p><div class="sheet">
+        <div class="carousel" id="case-5-figs" data-carousel role="region" aria-roledescription="carousel" aria-label="영어 지문 분석 자료 생성 (구문 분석기) 그림">
+          <div class="car-track" tabindex="0">
+            <section class="car-slide" role="group" aria-roledescription="slide" aria-label="1 / 3 구조도">
+              <h4 class="car-h"><span class="car-no">1 / 3 · </span>구조도 <small class="full-only">지문이 파서, LLM, 스키마 검증을 거쳐 수업 자료 12종이 되는 파이프라인과 기획자 협업 흐름</small></h4>
+              <div class="car-body v-brief"><div class="diagram"><svg class="diagram-svg brief d-land" style="max-width:724px" viewBox="0 0 724 266" role="img" aria-label="지문이 파서, LLM, 스키마 검증을 거쳐 수업 자료 12종이 되는 파이프라인과 기획자 협업 흐름">
+    <defs><marker id="ah-5l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <rect class="d-group" x="2" y="156" width="536" height="108" rx="12"/>
+      <text class="d-glabel big" x="14" y="174">기획자 협업</text>
+    <path class="d-edge" d="M156,94 L200,94" marker-end="url(#ah-5l)"/><path class="d-edge" d="M340,94 L384,94" marker-end="url(#ah-5l)"/><path class="d-edge" d="M524,94 L568,94" marker-end="url(#ah-5l)"/><path class="d-edge" d="M638,126 L638,186" marker-end="url(#ah-5l)"/><path class="d-edge" d="M638,62 L638,36 L454,36 L454,62" marker-end="url(#ah-5l)"/><path class="d-edge" d="M156,218 L200,218" marker-end="url(#ah-5l)"/><path class="d-edge" d="M340,218 L384,218" marker-end="url(#ah-5l)"/>
+    <g>
+      <rect class="d-node" x="16" y="62" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="86" y="100" text-anchor="middle">지문 등록</text>
+    </g><g>
+      <rect class="d-node" x="200" y="62" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="270" y="100" text-anchor="middle">파서</text>
+    </g><g>
+      <rect class="d-node" x="384" y="62" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="454" y="100" text-anchor="middle">LLM</text>
+    </g><g>
+      <rect class="d-node hl" x="568" y="62" width="140" height="64" rx="10"/>
+      <rect class="d-mark" x="592.6" y="91" width="90.8" height="11" rx="2"/>
+      <text class="d-label big" x="638" y="100" text-anchor="middle">스키마 검증</text>
+    </g><g>
+      <rect class="d-node" x="568" y="186" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="638" y="224" text-anchor="middle">수업 자료 12종</text>
+    </g><g>
+      <rect class="d-node" x="16" y="186" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="86" y="224" text-anchor="middle">기획자 티켓</text>
+    </g><g>
+      <rect class="d-node" x="200" y="186" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="270" y="224" text-anchor="middle">개발서버</text>
+    </g><g>
+      <rect class="d-node" x="384" y="186" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="454" y="224" text-anchor="middle">운영 서버</text>
+    </g>
+  </svg><svg class="diagram-svg brief d-port" style="max-width:330px" viewBox="0 0 330 488" role="img" aria-label="지문이 파서, LLM, 스키마 검증을 거쳐 수업 자료 12종이 되는 파이프라인과 기획자 협업 흐름">
+    <defs><marker id="ah-5p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <rect class="d-group" x="180" y="6" width="148" height="356" rx="12"/>
+      <text class="d-glabel big" x="192" y="24">기획자 협업</text>
+    <path class="d-edge" d="M102,100 L102,160" marker-end="url(#ah-5p)"/><path class="d-edge" d="M102,224 L102,284" marker-end="url(#ah-5p)"/><path class="d-edge" d="M102,348 L102,408" marker-end="url(#ah-5p)"/><path class="d-edge" d="M162,440 L194,440" marker-end="url(#ah-5p)"/><path class="d-edge" d="M42,440 L16,440 L16,316 L42,316" marker-end="url(#ah-5p)"/><path class="d-edge" d="M254,100 L254,160" marker-end="url(#ah-5p)"/><path class="d-edge" d="M254,224 L254,284" marker-end="url(#ah-5p)"/>
+    <g>
+      <rect class="d-node" x="42" y="36" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="102" y="74" text-anchor="middle">지문 등록</text>
+    </g><g>
+      <rect class="d-node" x="42" y="160" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="102" y="198" text-anchor="middle">파서</text>
+    </g><g>
+      <rect class="d-node" x="42" y="284" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="102" y="322" text-anchor="middle">LLM</text>
+    </g><g>
+      <rect class="d-node hl" x="42" y="408" width="120" height="64" rx="10"/>
+      <rect class="d-mark" x="56.6" y="437" width="90.8" height="11" rx="2"/>
+      <text class="d-label big" x="102" y="446" text-anchor="middle">스키마 검증</text>
+    </g><g>
+      <rect class="d-node" x="194" y="408" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="254" y="437" text-anchor="middle">수업 자료</text><text class="d-label big" x="254" y="457" text-anchor="middle">12종</text>
+    </g><g>
+      <rect class="d-node" x="194" y="36" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="254" y="74" text-anchor="middle">기획자 티켓</text>
+    </g><g>
+      <rect class="d-node" x="194" y="160" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="254" y="198" text-anchor="middle">개발서버</text>
+    </g><g>
+      <rect class="d-node" x="194" y="284" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="254" y="322" text-anchor="middle">운영 서버</text>
+    </g>
+  </svg></div></div>
+              <div class="car-body v-full"><div class="diagram"><svg class="diagram-svg" viewBox="0 0 920 288" role="img" aria-label="지문이 파서, LLM, 스키마 검증을 거쳐 수업 자료 12종이 되는 파이프라인과 기획자 협업 흐름">
+    <defs><marker id="ah-5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <rect class="d-group" x="10" y="146" width="666" height="132" rx="12"/>
+      <text class="d-glabel" x="22" y="165">기획자 협업</text>
+    <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-5)"/><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-5)"/><path class="d-edge" d="M662,86 L726,86" marker-end="url(#ah-5)"/><path class="d-edge" d="M811,128 L811,180" marker-end="url(#ah-5)"/><text class="d-elabel" x="819" y="158">통과</text><path class="d-edge" d="M811,44 L811,16 L577,16 L577,44" marker-end="url(#ah-5)"/><text class="d-elabel" x="694" y="9" text-anchor="middle">재생성</text><path class="d-edge" d="M194,222 L258,222" marker-end="url(#ah-5)"/><path class="d-edge" d="M428,222 L492,222" marker-end="url(#ah-5)"/>
+    <g>
+      <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(164 55) scale(0.75)"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g>
+      <text class="d-label" x="38" y="76">지문 등록</text>
+      <text class="d-sub" x="38" y="98">교사가</text><text class="d-sub" x="38" y="114">지문 입력</text>
+    </g><g>
+      <rect class="d-node" x="258" y="44" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(398 55) scale(0.75)"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v4M6 17v-3h12v3"/></g>
+      <text class="d-label" x="272" y="76">파서</text>
+      <text class="d-sub" x="272" y="98">규칙으로</text><text class="d-sub" x="272" y="114">문장 성분 구성</text>
+    </g><g>
+      <rect class="d-node" x="492" y="44" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(632 55) scale(0.75)"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
+      <text class="d-label" x="506" y="76">LLM</text>
+      <text class="d-sub" x="506" y="98">덮이지 않은</text><text class="d-sub" x="506" y="114">부분만 보완</text>
+    </g><g>
+      <rect class="d-node hl" x="726" y="44" width="170" height="84" rx="10"/>
+      <rect class="d-mark" x="738" y="67" width="82.85" height="10" rx="2"/>
+      <g class="d-icon" transform="translate(866 55) scale(0.75)"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
+      <text class="d-label" x="740" y="76">스키마 검증</text>
+      <text class="d-sub" x="740" y="98">JSON 규약을</text><text class="d-sub" x="740" y="114">어기면 재생성</text>
+    </g><g>
+      <rect class="d-node" x="726" y="180" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(866 191) scale(0.75)"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g>
+      <text class="d-label" x="740" y="212">수업 자료 12종</text>
+      <text class="d-sub" x="740" y="234">분석 · 직독직해 · 도식</text><text class="d-sub" x="740" y="250">어휘 · 문항 · 인쇄물</text>
+    </g><g>
+      <rect class="d-node" x="24" y="180" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(164 191) scale(0.75)"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g>
+      <text class="d-label" x="38" y="212">기획자 티켓</text>
+      <text class="d-sub" x="38" y="234">표기 선택은</text><text class="d-sub" x="38" y="250">확인 요청 문서로</text>
+    </g><g>
+      <rect class="d-node" x="258" y="180" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(398 191) scale(0.75)"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></g>
+      <text class="d-label" x="272" y="212">개발서버</text>
+      <text class="d-sub" x="272" y="234">검수</text>
+    </g><g>
+      <rect class="d-node" x="492" y="180" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(632 191) scale(0.75)"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></g>
+      <text class="d-label" x="506" y="212">운영 서버</text>
+      <text class="d-sub" x="506" y="234">검수 후 반영</text>
+    </g>
+  </svg></div></div>
+            </section><section class="car-slide" role="group" aria-roledescription="slide" aria-label="2 / 3 구문 분석과 핵심 문법 추출">
+              <h4 class="car-h"><span class="car-no">2 / 3 · </span>구문 분석과 핵심 문법 추출 <small>예시 문장으로 새로 그린 가상 화면</small></h4>
+              <div class="car-body"><div class="detail-body">
+  <div class="mock" role="img" aria-label="예시 문장을 끊어 읽고 성분을 표시한 뒤 핵심 문법 3개를 뽑아 낸 분석 화면">
+    <div class="mock-bar"><b>구문 분석</b><span class="mock-tabs"><i class="on">분석</i><i>직독직해</i><i>도식</i><i>어휘</i></span></div>
+    <div class="mock-body">
+      <div class="mock-main">
+        <p class="mock-cap">문장 3</p>
+        <div class="chunks">
+          <span class="ck "><span class="ck-t">The students</span><span class="ck-l">주어 S</span></span>
+          <span class="ck mod"><span class="ck-t">who studied hard for the exam</span><span class="ck-l">관계절 · The students 수식</span></span>
+          <span class="ck "><span class="ck-t">were pleased</span><span class="ck-l">동사 V</span></span>
+          <span class="ck "><span class="ck-t">with the results</span><span class="ck-l">전명구</span></span>
+        </div>
+        <p class="mock-ko">시험을 위해 열심히 공부한 학생들은 결과에 만족했다.</p>
+        <p class="mock-legend"><span class="lg solid"></span>성분 <span class="lg dash"></span>앞말을 꾸미는 절 <br>규칙이 세운 뼈대에서 모델이 보완한 곳은 <mark>모델 보완</mark> 으로 표시</p>
+      </div>
+      <div class="mock-side">
+        <p class="mock-cap">핵심 문법 3</p>
+        <ol class="gram">
+          <li><b>주격 관계대명사 who</b><span>선행사 The students 를 꾸미는 절</span><em>규칙</em></li>
+          <li><b>be pleased with + 명사</b><span>감정 형용사 뒤에 전치사가 짝으로 온다</span><em>규칙</em></li>
+          <li><b>were pleased 는 수동태가 아니다</b><span>be + 형용사라서 행위자 by 가 오지 않는다</span><em class="ai"><mark>모델 보완</mark></em></li>
+        </ol>
+      </div>
+    </div>
+  </div></div></div>
+            </section><section class="car-slide" role="group" aria-roledescription="slide" aria-label="3 / 3 수기 마킹 사이트">
+              <h4 class="car-h"><span class="car-no">3 / 3 · </span>수기 마킹 사이트 <small>예시 문장으로 새로 그린 가상 화면</small></h4>
+              <div class="car-body"><div class="detail-body">
+  <div class="mock" role="img" aria-label="자동 분석이 끊은 곳을 사람이 고쳐 저장하는 수기 마킹 화면">
+    <div class="mock-bar"><b>수기 마킹</b><span class="mock-tabs"><i class="on">문장 목록</i><i>내보내기</i></span></div>
+    <div class="mock-body">
+      <div class="mock-side list">
+        <p class="mock-cap">문장</p>
+        <ul class="rows">
+          <li class="sel"><span>3</span><span class="tx">The students who studied hard…</span><em class="done">사람이 고침</em></li>
+          <li><span>4</span><span class="tx">Some of them said that…</span><em>자동</em></li>
+          <li><span>5</span><span class="tx">It was the first time…</span><em>자동</em></li>
+        </ul>
+      </div>
+      <div class="mock-main">
+        <p class="mock-cap">자동 분석</p>
+        <div class="chunks">
+          <span class="ck faint"><span class="ck-t">The students</span><span class="ck-l">주어 S</span></span>
+          <span class="ck faint"><span class="ck-t">who studied hard</span><span class="ck-l">관계절</span></span>
+          <span class="ck faint"><span class="ck-t">for the exam</span><span class="ck-l">전명구</span></span>
+          <span class="ck faint"><span class="ck-t">were pleased</span><span class="ck-l">동사 V</span></span>
+        </div>
+        <p class="mock-cap">고친 값</p>
+        <div class="chunks">
+          <span class="ck "><span class="ck-t">The students</span><span class="ck-l">주어 S</span></span>
+          <span class="ck mod edit"><span class="ck-t">who studied hard for the exam</span><span class="ck-l">관계절 · The students 수식</span></span>
+          <span class="ck "><span class="ck-t">were pleased</span><span class="ck-l">동사 V</span></span>
+        </div>
+        <p class="mock-note">관계절이 끝나는 곳을 사람이 한 칸 뒤로 옮겼다. 저장한 값은 같은 문장이 다시 들어오면 파서와 모델보다 먼저 쓴다. 사람이 고친 값만 쓰고, 에이전트가 단 표식은 쓰지 않는다.</p>
+      </div>
+    </div>
+  </div></div></div>
+            </section>
+          </div>
+          <div class="car-nav" hidden>
+            <div class="car-ctl">
+              <button type="button" class="car-btn" data-dir="-1" aria-label="이전 그림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <div class="car-dots"><button type="button" class="car-dot" aria-label="1번째 그림 · 구조도" aria-current="true"></button><button type="button" class="car-dot" aria-label="2번째 그림 · 구문 분석과 핵심 문법 추출" aria-current="false"></button><button type="button" class="car-dot" aria-label="3번째 그림 · 수기 마킹 사이트" aria-current="false"></button></div>
+              <button type="button" class="car-btn" data-dir="1" aria-label="다음 그림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+            <div class="car-mode" role="group" aria-label="보기 방식">
+              <button type="button" class="car-m" data-mode="normal" aria-pressed="true">일반 보기</button>
+              <button type="button" class="car-m" data-mode="full" aria-pressed="false">전체 화면</button>
+            </div>
+          </div>
+          <div class="car-toast" role="status" hidden></div>
+        </div></div><details class="case-code"><summary>의사 코드 · 문장 성분은 규칙이 먼저, 모델은 빈 곳만</summary><pre class="code"><code><span class="line">skeleton = parser.parse(sentence)          <span class="cm">// 규칙으로 문장 성분</span></span><span class="line">gaps     = uncovered(skeleton, sentence)   <span class="cm">// 덮이지 않은 부분</span></span><span class="line"><mark>filled = llm.fill(gaps)</mark>                 <span class="cm">// 모델은 여기만</span></span><span class="line">result   = merge(skeleton, filled)</span><span class="line"><span class="kw">if</span> <span class="kw">not</span> schema.valid(result): <span class="kw">retry</span>         <span class="cm">// JSON 규약을 어기면 재생성</span></span></code></pre></details></section><section id="impact" aria-labelledby="impact-title"><h2 id="impact-title">결과와 근거</h2><p>수업 자료 12종을 생성합니다. 예시 지문 32문장 기준 약 2분과 200원 이내였고, 핵심 문법 평가는 정밀도 94.2%, 재현율 87.4%였습니다.</p></section>
+        <p class="stack">Python · TypeScript · LLM 생성 파이프라인</p>
+        <footer class="case-footer">
+
+          <a href="../">전체 사례</a> · <a href="/about/">이력서</a>
+        </footer>
+      </article>
+    </div>
+</main>
+</body>
+</html>

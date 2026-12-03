@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>팀 규약을 바꾸는 작업에 사용자 판단과 자동 검사 연결 | 현가람</title>
+<meta name="description" content="규약 파일을 직접 수정하는 경로를 제한하고, 사용자가 답한 변경 근거를 확인하는 절차를 가드 훅으로 옮겼습니다." />
+<link rel="canonical" href="https://hon2be.github.io/portfolio/collaboration-guards/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="팀 규약을 바꾸는 작업에 사용자 판단과 자동 검사 연결 | 현가람" />
+<meta property="og:description" content="규약 파일을 직접 수정하는 경로를 제한하고, 사용자가 답한 변경 근거를 확인하는 절차를 가드 훅으로 옮겼습니다." />
+<meta property="og:url" content="https://hon2be.github.io/portfolio/collaboration-guards/" />
+<link rel="stylesheet" href="../../about/style.css?v=7e24124f" />
+<link rel="stylesheet" href="../style.css?v=12b3c9e7" />
+<link rel="stylesheet" href="../components/carousel.css?v=928c267f" />
+<script src="../components/carousel.js?v=bce8b0f8" defer></script>
+</head>
+<body>
+
+<main class="case-page">
+
+    <nav class="case-nav" aria-label="상위 페이지"><a href="../">← 전체 사례</a><a href="/about/">이력서</a></nav>
+    <header class="case-header">
+      <p class="case-category">Engineering Quality · 회사 프로젝트</p>
+      <h1>팀 규약을 바꾸는 작업에 사용자 판단과 자동 검사 연결</h1>
+      <p class="case-meta">조직 기준 내 협업 제어 (하네스 가드 · 계약 게이트) · 2026.09 ~ 진행 중 · 비상교육</p>
+      <p class="case-summary">규약을 바꾸는 작업에 검토 지점이 생겼습니다. 윈도우의 실행 권한 누락 사고 이후 권한 검사도 추가했습니다.</p>
+
+    </header>
+    <div class="case-layout">
+      <nav class="case-toc" aria-label="이 사례의 목차"><ul><li><a href="#problem">배경과 문제</a></li><li><a href="#decision">판단과 선택</a></li><li><a href="#implementation">구현과 기여</a></li><li><a href="#impact">결과와 근거</a></li></ul></nav>
+      <article class="case-article">
+        <section id="problem" aria-labelledby="problem-title"><h2 id="problem-title">배경과 문제</h2><p>생성 규약을 지키는 일이 팀원과 에이전트의 기억에 의존했습니다.</p></section><section id="decision" aria-labelledby="decision-title"><h2 id="decision-title">판단과 선택</h2><p>규약 파일을 직접 수정하는 경로를 제한하고, 사용자가 답한 변경 근거를 확인하는 절차를 가드 훅으로 옮겼습니다.</p></section><section id="implementation" aria-labelledby="implementation-title"><h2 id="implementation-title">구현과 기여</h2><p>제출 직전에 덮어쓰기를 확인하고, 보조 에이전트의 역할을 읽기로 제한했습니다.</p></section><section id="impact" aria-labelledby="impact-title"><h2 id="impact-title">결과와 근거</h2><p>규약을 바꾸는 작업에 검토 지점이 생겼습니다. 윈도우의 실행 권한 누락 사고 이후 권한 검사도 추가했습니다.</p></section>
+        <p class="stack">Claude Code hooks · Python · 서브에이전트</p>
+        <footer class="case-footer">
+          <p>관련 사례 · <a href="/portfolio/agent-collaboration/">기획자가 설치부터 검수까지 진행할 수 있는 작업 환경 구축</a></p>
+          <a href="../">전체 사례</a> · <a href="/about/">이력서</a>
+        </footer>
+      </article>
+    </div>
+</main>
+</body>
+</html>

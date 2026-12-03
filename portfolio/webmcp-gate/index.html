@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>로그인한 탭의 도구 호출 범위와 승인 지점 설계 | 현가람</title>
+<meta name="description" content="페이지에서 선언한 도구를 로컬 중계기로 제공하고, origin을 개별 허용하며, 위험 작업의 승인을 탭에서 받도록 했습니다." />
+<link rel="canonical" href="https://hon2be.github.io/portfolio/webmcp-gate/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="로그인한 탭의 도구 호출 범위와 승인 지점 설계 | 현가람" />
+<meta property="og:description" content="페이지에서 선언한 도구를 로컬 중계기로 제공하고, origin을 개별 허용하며, 위험 작업의 승인을 탭에서 받도록 했습니다." />
+<meta property="og:url" content="https://hon2be.github.io/portfolio/webmcp-gate/" />
+<link rel="stylesheet" href="../../about/style.css?v=7e24124f" />
+<link rel="stylesheet" href="../style.css?v=12b3c9e7" />
+<link rel="stylesheet" href="../components/carousel.css?v=928c267f" />
+<script src="../components/carousel.js?v=bce8b0f8" defer></script>
+</head>
+<body>
+
+<main class="case-page">
+
+    <nav class="case-nav" aria-label="상위 페이지"><a href="../">← 전체 사례</a><a href="/about/">이력서</a></nav>
+    <header class="case-header">
+      <p class="case-category">Security &amp; Tooling · 개인 프로젝트와 오픈소스</p>
+      <h1>로그인한 탭의 도구 호출 범위와 승인 지점 설계</h1>
+      <p class="case-meta">webmcp-gate · 2026.11 ~ · 진행 중 · 개인 오픈소스 · 설계 · 구현</p>
+      <p class="case-summary">npm 패키지 3개로 배포했고 CI에서 Node 20·22·24를 확인했습니다.</p>
+      <p><a href="https://github.com/hon2be/webmcp-gate">프로젝트 링크</a></p>
+    </header>
+    <div class="case-layout">
+      <nav class="case-toc" aria-label="이 사례의 목차"><ul><li><a href="#problem">배경과 문제</a></li><li><a href="#decision">판단과 선택</a></li><li><a href="#implementation">구현과 기여</a></li><li><a href="#impact">결과와 근거</a></li></ul></nav>
+      <article class="case-article">
+        <section id="problem" aria-labelledby="problem-title"><h2 id="problem-title">배경과 문제</h2><p>로그인한 웹앱의 기능을 에이전트에 연결하면서, 연결할 페이지와 사용자가 승인할 작업을 명시할 필요가 있었습니다.</p></section><section id="decision" aria-labelledby="decision-title"><h2 id="decision-title">판단과 선택</h2><p>페이지에서 선언한 도구를 로컬 중계기로 제공하고, origin을 개별 허용하며, 위험 작업의 승인을 탭에서 받도록 했습니다.</p></section><section id="implementation" aria-labelledby="implementation-title"><h2 id="implementation-title">구현과 기여</h2><p>범용 중계를 설계·구현하고 protocol·client·server를 별도 npm 패키지로 나눴습니다. 연결 코드는 직접 전송하지 않는 상호 확인 방식으로 사용합니다.</p><div class="sheet">
+        <div class="carousel" id="case-3-figs" data-carousel role="region" aria-roledescription="carousel" aria-label="webmcp-gate 그림">
+          <div class="car-track" tabindex="0">
+            <section class="car-slide" role="group" aria-roledescription="slide" aria-label="1 / 2 구조도">
+              <h4 class="car-h"><span class="car-no">1 / 2 · </span>구조도 <small class="full-only">에이전트가 로컬 중계기와 웹소켓을 거쳐 로그인한 탭의 도구를 쓰는 구조</small></h4>
+              <div class="car-body v-brief"><div class="diagram"><svg class="diagram-svg brief d-land" style="max-width:540px" viewBox="0 0 540 240" role="img" aria-label="에이전트가 로컬 중계기와 웹소켓을 거쳐 로그인한 탭의 도구를 쓰는 구조">
+    <defs><marker id="ah-3l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <rect class="d-group" x="2" y="6" width="352" height="232" rx="12"/>
+      <text class="d-glabel big" x="14" y="24">내 PC</text><rect class="d-group" x="370" y="6" width="168" height="232" rx="12"/>
+      <text class="d-glabel big" x="382" y="24">브라우저</text>
+    <path class="d-edge" d="M156,68 L200,68" marker-end="url(#ah-3l)"/><path class="d-edge" d="M340,68 L384,68" marker-end="url(#ah-3l)" marker-start="url(#ah-3l)"/><path class="d-edge dash" d="M270,160 L270,100" marker-end="url(#ah-3l)"/><path class="d-edge dash" d="M454,100 L454,160" marker-end="url(#ah-3l)"/>
+    <g>
+      <rect class="d-node" x="16" y="36" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="86" y="74" text-anchor="middle">MCP 에이전트</text>
+    </g><g>
+      <rect class="d-node" x="200" y="36" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="270" y="74" text-anchor="middle">로컬 중계기</text>
+    </g><g>
+      <rect class="d-node" x="384" y="36" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="454" y="74" text-anchor="middle">로그인한 탭</text>
+    </g><g>
+      <rect class="d-node hl" x="200" y="160" width="140" height="64" rx="10"/>
+      <rect class="d-mark" x="232.6" y="189" width="74.8" height="11" rx="2"/>
+      <text class="d-label big" x="270" y="198" text-anchor="middle">연결 코드</text>
+    </g><g>
+      <rect class="d-node" x="384" y="160" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="454" y="198" text-anchor="middle">사람 승인</text>
+    </g>
+  </svg><svg class="diagram-svg brief d-port" style="max-width:304px" viewBox="0 0 304 364" role="img" aria-label="에이전트가 로컬 중계기와 웹소켓을 거쳐 로그인한 탭의 도구를 쓰는 구조">
+    <defs><marker id="ah-3p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <rect class="d-group" x="2" y="6" width="300" height="232" rx="12"/>
+      <text class="d-glabel big" x="14" y="24">내 PC</text><rect class="d-group" x="2" y="254" width="300" height="108" rx="12"/>
+      <text class="d-glabel big" x="14" y="272">브라우저</text>
+    <path class="d-edge" d="M76,100 L76,160" marker-end="url(#ah-3p)"/><path class="d-edge" d="M76,224 L76,284" marker-end="url(#ah-3p)" marker-start="url(#ah-3p)"/><path class="d-edge dash" d="M168,192 L136,192" marker-end="url(#ah-3p)"/><path class="d-edge dash" d="M136,316 L168,316" marker-end="url(#ah-3p)"/>
+    <g>
+      <rect class="d-node" x="16" y="36" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="76" y="74" text-anchor="middle">MCP 에이전트</text>
+    </g><g>
+      <rect class="d-node" x="16" y="160" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="76" y="198" text-anchor="middle">로컬 중계기</text>
+    </g><g>
+      <rect class="d-node" x="16" y="284" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="76" y="322" text-anchor="middle">로그인한 탭</text>
+    </g><g>
+      <rect class="d-node hl" x="168" y="160" width="120" height="64" rx="10"/>
+      <rect class="d-mark" x="190.6" y="189" width="74.8" height="11" rx="2"/>
+      <text class="d-label big" x="228" y="198" text-anchor="middle">연결 코드</text>
+    </g><g>
+      <rect class="d-node" x="168" y="284" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="228" y="322" text-anchor="middle">사람 승인</text>
+    </g>
+  </svg></div></div>
+              <div class="car-body v-full"><div class="diagram"><svg class="diagram-svg" viewBox="0 0 686 288" role="img" aria-label="에이전트가 로컬 중계기와 웹소켓을 거쳐 로그인한 탭의 도구를 쓰는 구조">
+    <defs><marker id="ah-3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <rect class="d-group" x="10" y="10" width="432" height="268" rx="12"/>
+      <text class="d-glabel" x="22" y="29">내 PC</text><rect class="d-group" x="478" y="10" width="198" height="268" rx="12"/>
+      <text class="d-glabel" x="490" y="29">브라우저</text>
+    <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-3)"/><text class="d-elabel" x="226" y="79" text-anchor="middle">MCP · stdio</text><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-3)" marker-start="url(#ah-3)"/><text class="d-elabel" x="460" y="79" text-anchor="middle">WebSocket</text><path class="d-edge dash" d="M343,180 L343,128" marker-end="url(#ah-3)"/><path class="d-edge dash" d="M577,128 L577,180" marker-end="url(#ah-3)"/>
+    <g>
+      <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(164 55) scale(0.75)"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
+      <text class="d-label" x="38" y="76">MCP 에이전트</text>
+      <text class="d-sub" x="38" y="98">Claude Code · Codex</text><text class="d-sub" x="38" y="114">아무 MCP 클라이언트</text>
+    </g><g>
+      <rect class="d-node" x="258" y="44" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(398 55) scale(0.75)"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/></g>
+      <text class="d-label" x="272" y="76">로컬 중계기</text>
+      <text class="d-sub" x="272" y="98">127.0.0.1만 열고</text><text class="d-sub" x="272" y="114">stdio로 MCP 응답</text>
+    </g><g>
+      <rect class="d-node" x="492" y="44" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(632 55) scale(0.75)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></g>
+      <text class="d-label" x="506" y="76">로그인한 탭</text>
+      <text class="d-sub" x="506" y="98">클라이언트로</text><text class="d-sub" x="506" y="114">도구 등록</text>
+    </g><g>
+      <rect class="d-node hl" x="258" y="180" width="170" height="84" rx="10"/>
+      <rect class="d-mark" x="270" y="203" width="68.35" height="10" rx="2"/>
+      <g class="d-icon" transform="translate(398 191) scale(0.75)"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
+      <text class="d-label" x="272" y="212">연결 코드</text>
+      <text class="d-sub" x="272" y="234">보내지 않고</text><text class="d-sub" x="272" y="250">양쪽이 아는지만 증명</text>
+    </g><g>
+      <rect class="d-node" x="492" y="180" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(632 191) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></g>
+      <text class="d-label" x="506" y="212">사람 승인</text>
+      <text class="d-sub" x="506" y="234">위험한 호출은</text><text class="d-sub" x="506" y="250">페이지에서 승인</text>
+    </g>
+  </svg></div></div>
+            </section><section class="car-slide" role="group" aria-roledescription="slide" aria-label="2 / 2 시퀀스">
+              <h4 class="car-h"><span class="car-no">2 / 2 · </span>시퀀스 <small>에이전트가 탭의 도구를 실행하는 순서</small></h4>
+              <div class="car-body v-brief"><div class="detail-body"><ol class="steps" aria-label="에이전트가 탭의 도구를 실행하는 순서"><li class=""><span class="st-n">1</span><span class="st-who">에이전트 <i aria-hidden="true">→</i> 중계기</span><span class="st-what">status 호출</span></li><li class="back"><span class="st-n">2</span><span class="st-who">중계기 <i aria-hidden="true">⇢</i> 에이전트</span><span class="st-what">연결 문자열</span></li><li class=""><span class="st-n">3</span><span class="st-who">사람 <i aria-hidden="true">→</i> 탭</span><span class="st-what">문자열 붙여넣기 · Connect</span></li><li class=""><span class="st-n">4</span><span class="st-who">탭 <i aria-hidden="true">→</i> 중계기</span><span class="st-what">연결 + 증명</span></li><li class="back hl"><span class="st-n">5</span><span class="st-who">중계기 <i aria-hidden="true">⇢</i> 탭</span><span class="st-what"><mark>상호 증명 (코드는 안 보냄)</mark></span></li><li class=""><span class="st-n">6</span><span class="st-who">에이전트 <i aria-hidden="true">→</i> 중계기</span><span class="st-what">call (삭제 등)</span></li><li class=""><span class="st-n">7</span><span class="st-who">중계기 <i aria-hidden="true">→</i> 탭</span><span class="st-what">도구 실행 요청</span></li><li class="st-cap" aria-hidden="true">위험한 호출만</li><li class="in"><span class="st-n">8</span><span class="st-who">탭 <i aria-hidden="true">→</i> 사람</span><span class="st-what">사람 승인 요청</span></li><li class="back in"><span class="st-n">9</span><span class="st-who">사람 <i aria-hidden="true">⇢</i> 탭</span><span class="st-what">승인</span></li><li class="back hl"><span class="st-n">10</span><span class="st-who">탭 <i aria-hidden="true">⇢</i> 중계기</span><span class="st-what"><mark>아직 유효한지 재확인 후 결과</mark></span></li></ol></div></div>
+              <div class="car-body v-full"><div class="detail-body"><svg class="diagram-svg" viewBox="0 0 920 544" role="img" aria-label="에이전트가 탭의 도구를 실행하는 순서">
+    <defs><marker id="ah-3s" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <rect class="d-node" x="58" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="133" y="41" text-anchor="middle">에이전트</text>
+      <line class="d-life" x1="133" y1="56" x2="133" y2="536"/><rect class="d-node" x="276" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="351" y="41" text-anchor="middle">중계기</text>
+      <line class="d-life" x1="351" y1="56" x2="351" y2="536"/><rect class="d-node" x="494" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="569" y="41" text-anchor="middle">탭</text>
+      <line class="d-life" x1="569" y1="56" x2="569" y2="536"/><rect class="d-node" x="712" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="787" y="41" text-anchor="middle">사람</text>
+      <line class="d-life" x1="787" y1="56" x2="787" y2="536"/><rect class="d-group" x="24" y="374" width="872" height="100" rx="10"/>
+      <text class="d-glabel" x="36" y="389">위험한 호출만</text><path class="d-edge" d="M133,92 L351,92" marker-end="url(#ah-3s)"/>
+
+      <text class="d-elabel" x="242" y="85" text-anchor="middle">status 호출</text><path class="d-edge dash" d="M351,138 L133,138" marker-end="url(#ah-3s)"/>
+
+      <text class="d-elabel" x="242" y="131" text-anchor="middle">연결 문자열</text><path class="d-edge" d="M787,184 L569,184" marker-end="url(#ah-3s)"/>
+
+      <text class="d-elabel" x="678" y="177" text-anchor="middle">문자열 붙여넣기 · Connect</text><path class="d-edge" d="M569,230 L351,230" marker-end="url(#ah-3s)"/>
+
+      <text class="d-elabel" x="460" y="223" text-anchor="middle">연결 + 증명</text><path class="d-edge dash strong" d="M351,276 L569,276" marker-end="url(#ah-3s)"/>
+      <rect class="d-mark" x="384.2" y="264" width="151.60000000000002" height="7" rx="2"/>
+      <text class="d-elabel nohalo" x="460" y="269" text-anchor="middle">상호 증명 (코드는 안 보냄)</text><path class="d-edge" d="M133,322 L351,322" marker-end="url(#ah-3s)"/>
+
+      <text class="d-elabel" x="242" y="315" text-anchor="middle">call (삭제 등)</text><path class="d-edge" d="M351,368 L569,368" marker-end="url(#ah-3s)"/>
+
+      <text class="d-elabel" x="460" y="361" text-anchor="middle">도구 실행 요청</text><path class="d-edge" d="M569,414 L787,414" marker-end="url(#ah-3s)"/>
+
+      <text class="d-elabel" x="678" y="407" text-anchor="middle">사람 승인 요청</text><path class="d-edge dash" d="M787,460 L569,460" marker-end="url(#ah-3s)"/>
+
+      <text class="d-elabel" x="678" y="453" text-anchor="middle">승인</text><path class="d-edge dash strong" d="M569,506 L351,506" marker-end="url(#ah-3s)"/>
+      <rect class="d-mark" x="378.8" y="494" width="162.4" height="7" rx="2"/>
+      <text class="d-elabel nohalo" x="460" y="499" text-anchor="middle">아직 유효한지 재확인 후 결과</text>
+  </svg></div></div>
+            </section>
+          </div>
+          <div class="car-nav" hidden>
+            <div class="car-ctl">
+              <button type="button" class="car-btn" data-dir="-1" aria-label="이전 그림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <div class="car-dots"><button type="button" class="car-dot" aria-label="1번째 그림 · 구조도" aria-current="true"></button><button type="button" class="car-dot" aria-label="2번째 그림 · 시퀀스" aria-current="false"></button></div>
+              <button type="button" class="car-btn" data-dir="1" aria-label="다음 그림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+            <div class="car-mode" role="group" aria-label="보기 방식">
+              <button type="button" class="car-m" data-mode="normal" aria-pressed="true">일반 보기</button>
+              <button type="button" class="car-m" data-mode="full" aria-pressed="false">전체 화면</button>
+            </div>
+          </div>
+          <div class="car-toast" role="status" hidden></div>
+        </div></div></section><section id="impact" aria-labelledby="impact-title"><h2 id="impact-title">결과와 근거</h2><p>npm 패키지 3개로 배포했고 CI에서 Node 20·22·24를 확인했습니다.</p><ul><li><a href="https://github.com/hon2be/webmcp-gate">공개 저장소</a></li></ul></section>
+        <p class="stack">TypeScript · Node.js · WebSocket · MCP · HMAC-SHA256</p>
+        <footer class="case-footer">
+
+          <a href="../">전체 사례</a> · <a href="/about/">이력서</a>
+        </footer>
+      </article>
+    </div>
+</main>
+</body>
+</html>

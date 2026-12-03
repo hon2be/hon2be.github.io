@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>기획 스펙에서 조작 콘텐츠를 만들 때 구조와 동작 검증 | 현가람</title>
+<meta name="description" content="콘텐츠의 정본을 JSON 스키마로 두고, 생성 코드의 필수 요소를 AST로 검사해 실패한 결과는 재생성하게 했습니다." />
+<link rel="canonical" href="https://hon2be.github.io/portfolio/interactive-content-generator/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="기획 스펙에서 조작 콘텐츠를 만들 때 구조와 동작 검증 | 현가람" />
+<meta property="og:description" content="콘텐츠의 정본을 JSON 스키마로 두고, 생성 코드의 필수 요소를 AST로 검사해 실패한 결과는 재생성하게 했습니다." />
+<meta property="og:url" content="https://hon2be.github.io/portfolio/interactive-content-generator/" />
+<link rel="stylesheet" href="../../about/style.css?v=7e24124f" />
+<link rel="stylesheet" href="../style.css?v=12b3c9e7" />
+<link rel="stylesheet" href="../components/carousel.css?v=928c267f" />
+<script src="../components/carousel.js?v=bce8b0f8" defer></script>
+</head>
+<body>
+
+<main class="case-page">
+
+    <nav class="case-nav" aria-label="상위 페이지"><a href="../">← 전체 사례</a><a href="/about/">이력서</a></nav>
+    <header class="case-header">
+      <p class="case-category">AI Engineering · 사내 실험 및 중단 프로젝트</p>
+      <h1>기획 스펙에서 조작 콘텐츠를 만들 때 구조와 동작 검증</h1>
+      <p class="case-meta">조작형 콘텐츠 생성 에이전트 · 2026.04 ~ 중단 · 비상교육 · 파이프라인 개발</p>
+      <p class="case-summary">검증과 재생성 흐름을 구현했습니다. 프로젝트는 중단 상태입니다.</p>
+
+    </header>
+    <div class="case-layout">
+      <nav class="case-toc" aria-label="이 사례의 목차"><ul><li><a href="#problem">배경과 문제</a></li><li><a href="#decision">판단과 선택</a></li><li><a href="#implementation">구현과 기여</a></li><li><a href="#impact">결과와 근거</a></li></ul></nav>
+      <article class="case-article">
+        <section id="problem" aria-labelledby="problem-title"><h2 id="problem-title">배경과 문제</h2><p>기획 문서를 React 앱으로 변환할 때, 실행에 필요한 속성·액션·셀렉터가 빠지면 콘텐츠 규약을 지키기 어렵습니다.</p></section><section id="decision" aria-labelledby="decision-title"><h2 id="decision-title">판단과 선택</h2><p>콘텐츠의 정본을 JSON 스키마로 두고, 생성 코드의 필수 요소를 AST로 검사해 실패한 결과는 재생성하게 했습니다.</p></section><section id="implementation" aria-labelledby="implementation-title"><h2 id="implementation-title">구현과 기여</h2><p>기획 문서 입력부터 JSON 생성, 코드 검증까지 파이프라인을 개발했습니다.</p><div class="sheet">
+        <div class="carousel" id="case-6-figs" data-carousel role="region" aria-roledescription="carousel" aria-label="조작형 콘텐츠 생성 에이전트 그림">
+          <div class="car-track" tabindex="0">
+            <section class="car-slide" role="group" aria-roledescription="slide" aria-label="1 / 1 구조도">
+              <h4 class="car-h">구조도 <small class="full-only">스펙이 LLM과 AST 게이트를 거쳐 React 앱이 되는 파이프라인</small></h4>
+              <div class="car-body v-brief"><div class="diagram"><svg class="diagram-svg brief d-land" style="max-width:724px" viewBox="0 0 724 224" role="img" aria-label="스펙이 LLM과 AST 게이트를 거쳐 React 앱이 되는 파이프라인">
+    <defs><marker id="ah-6l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+
+    <path class="d-edge" d="M156,72 L200,72" marker-end="url(#ah-6l)"/><path class="d-edge" d="M270,144 L270,104" marker-end="url(#ah-6l)"/><path class="d-edge" d="M340,72 L384,72" marker-end="url(#ah-6l)"/><path class="d-edge" d="M524,72 L568,72" marker-end="url(#ah-6l)"/><path class="d-edge" d="M454,40 L454,14 L270,14 L270,40" marker-end="url(#ah-6l)"/>
+    <g>
+      <rect class="d-node" x="16" y="40" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="86" y="78" text-anchor="middle">기획 문서</text>
+    </g><g>
+      <rect class="d-node" x="200" y="40" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="270" y="78" text-anchor="middle">LLM</text>
+    </g><g>
+      <rect class="d-node hl" x="384" y="40" width="140" height="64" rx="10"/>
+      <rect class="d-mark" x="409" y="69" width="90" height="11" rx="2"/>
+      <text class="d-label big" x="454" y="78" text-anchor="middle">AST 게이트</text>
+    </g><g>
+      <rect class="d-node" x="568" y="40" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="638" y="78" text-anchor="middle">React 앱</text>
+    </g><g>
+      <rect class="d-node store" x="200" y="144" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="270" y="182" text-anchor="middle">JSON 스키마</text>
+    </g>
+  </svg><svg class="diagram-svg brief d-port" style="max-width:322px" viewBox="0 0 322 406" role="img" aria-label="스펙이 LLM과 AST 게이트를 거쳐 React 앱이 되는 파이프라인">
+    <defs><marker id="ah-6p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+
+    <path class="d-edge" d="M102,78 L102,118" marker-end="url(#ah-6p)"/><path class="d-edge" d="M186,150 L162,150" marker-end="url(#ah-6p)"/><path class="d-edge" d="M102,182 L102,222" marker-end="url(#ah-6p)"/><path class="d-edge" d="M102,286 L102,326" marker-end="url(#ah-6p)"/><path class="d-edge" d="M42,254 L16,254 L16,150 L42,150" marker-end="url(#ah-6p)"/>
+    <g>
+      <rect class="d-node" x="42" y="14" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="102" y="52" text-anchor="middle">기획 문서</text>
+    </g><g>
+      <rect class="d-node" x="42" y="118" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="102" y="156" text-anchor="middle">LLM</text>
+    </g><g>
+      <rect class="d-node hl" x="42" y="222" width="120" height="64" rx="10"/>
+      <rect class="d-mark" x="57" y="251" width="90" height="11" rx="2"/>
+      <text class="d-label big" x="102" y="260" text-anchor="middle">AST 게이트</text>
+    </g><g>
+      <rect class="d-node" x="42" y="326" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="102" y="364" text-anchor="middle">React 앱</text>
+    </g><g>
+      <rect class="d-node store" x="186" y="118" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="246" y="156" text-anchor="middle">JSON 스키마</text>
+    </g>
+  </svg></div></div>
+              <div class="car-body v-full"><div class="diagram"><svg class="diagram-svg" viewBox="0 0 920 288" role="img" aria-label="스펙이 LLM과 AST 게이트를 거쳐 React 앱이 되는 파이프라인">
+    <defs><marker id="ah-6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+
+    <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-6)"/><path class="d-edge" d="M343,180 L343,128" marker-end="url(#ah-6)"/><text class="d-elabel" x="351" y="158">규약 강제</text><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-6)"/><path class="d-edge" d="M662,86 L726,86" marker-end="url(#ah-6)"/><text class="d-elabel" x="694" y="79" text-anchor="middle">통과</text><path class="d-edge" d="M577,44 L577,16 L343,16 L343,44" marker-end="url(#ah-6)"/><text class="d-elabel" x="460" y="9" text-anchor="middle">실패 시 재생성</text>
+    <g>
+      <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(164 55) scale(0.75)"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g>
+      <text class="d-label" x="38" y="76">기획 문서</text>
+      <text class="d-sub" x="38" y="98">스펙</text>
+    </g><g>
+      <rect class="d-node" x="258" y="44" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(398 55) scale(0.75)"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
+      <text class="d-label" x="272" y="76">LLM</text>
+      <text class="d-sub" x="272" y="98">규약에 맞는</text><text class="d-sub" x="272" y="114">JSON만 생성</text>
+    </g><g>
+      <rect class="d-node hl" x="492" y="44" width="170" height="84" rx="10"/>
+      <rect class="d-mark" x="504" y="67" width="82.125" height="10" rx="2"/>
+      <g class="d-icon" transform="translate(632 55) scale(0.75)"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
+      <text class="d-label" x="506" y="76">AST 게이트</text>
+      <text class="d-sub" x="506" y="98">필수 prop · 액션</text><text class="d-sub" x="506" y="114">셀렉터 정적 검증</text>
+    </g><g>
+      <rect class="d-node" x="726" y="44" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(866 55) scale(0.75)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></g>
+      <text class="d-label" x="740" y="76">React 앱</text>
+      <text class="d-sub" x="740" y="98">학습자가</text><text class="d-sub" x="740" y="114">직접 조작</text>
+    </g><g>
+      <rect class="d-node store" x="258" y="180" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(398 191) scale(0.75)"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+      <text class="d-label" x="272" y="212">JSON 스키마</text>
+      <text class="d-sub" x="272" y="234">콘텐츠 데이터 정본</text>
+    </g>
+  </svg></div></div>
+            </section>
+          </div>
+          <div class="car-nav" hidden>
+
+            <div class="car-mode" role="group" aria-label="보기 방식">
+              <button type="button" class="car-m" data-mode="normal" aria-pressed="true">일반 보기</button>
+              <button type="button" class="car-m" data-mode="full" aria-pressed="false">전체 화면</button>
+            </div>
+          </div>
+          <div class="car-toast" role="status" hidden></div>
+        </div></div><details class="case-code"><summary>의사 코드 · 규약을 지킨 JSON만 다음 단계로</summary><pre class="code"><code><span class="line"><span class="kw">repeat</span>:</span><span class="line">  json = llm.generate(spec, schema)        <span class="cm">// 스키마 규약에 맞는 JSON만</span></span><span class="line"><mark><span class="kw">if</span> astGate(json).ok: <span class="kw">break</span></mark>              <span class="cm">// 필수 prop · 액션 · 셀렉터</span></span><span class="line">                                           <span class="cm">// 실패하면 재생성</span></span><span class="line"><span class="kw">return</span> render(json)                        <span class="cm">// React 앱</span></span></code></pre></details></section><section id="impact" aria-labelledby="impact-title"><h2 id="impact-title">결과와 근거</h2><p>검증과 재생성 흐름을 구현했습니다. 프로젝트는 중단 상태입니다.</p></section>
+        <p class="stack">TypeScript · Node.js · Python · LLM 파이프라인 · 잉글리시캔버스 연동</p>
+        <footer class="case-footer">
+
+          <a href="../">전체 사례</a> · <a href="/about/">이력서</a>
+        </footer>
+      </article>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>기획자가 설치부터 검수까지 진행할 수 있는 작업 환경 구축 | 현가람</title>
+<meta name="description" content="준비 점검과 작업 단계별 명령을 묶고, 규약을 바꾸는 쓰기는 가드 훅을 통과하게 했습니다. 환경 문제를 작업 전에 찾고, 규약 변경의 결정은 담당자가 내리도록 하기 위해서입니다." />
+<link rel="canonical" href="https://hon2be.github.io/portfolio/agent-collaboration/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="기획자가 설치부터 검수까지 진행할 수 있는 작업 환경 구축 | 현가람" />
+<meta property="og:description" content="준비 점검과 작업 단계별 명령을 묶고, 규약을 바꾸는 쓰기는 가드 훅을 통과하게 했습니다. 환경 문제를 작업 전에 찾고, 규약 변경의 결정은 담당자가 내리도록 하기 위해서입니다." />
+<meta property="og:url" content="https://hon2be.github.io/portfolio/agent-collaboration/" />
+<link rel="stylesheet" href="../../about/style.css?v=7e24124f" />
+<link rel="stylesheet" href="../style.css?v=12b3c9e7" />
+<link rel="stylesheet" href="../components/carousel.css?v=928c267f" />
+<script src="../components/carousel.js?v=bce8b0f8" defer></script>
+</head>
+<body>
+
+<main class="case-page">
+
+    <nav class="case-nav" aria-label="상위 페이지"><a href="../">← 전체 사례</a><a href="/about/">이력서</a></nav>
+    <header class="case-header">
+      <p class="case-category">Developer Experience · 회사 프로젝트</p>
+      <h1>기획자가 설치부터 검수까지 진행할 수 있는 작업 환경 구축</h1>
+      <p class="case-meta">비개발 직군 에이전트 협업 하네스 · 2026.09 ~ 진행 중 · 비상교육 · 설계 · 구축 · 교육</p>
+      <p class="case-summary">기획자들이 조회, 목업 제작, 디자인·레이아웃 퍼블리싱을 직접 할 수 있게 됐습니다. 최근 티켓 100건 중 89건이 종료·검수 단계까지 진행했습니다.</p>
+
+    </header>
+    <div class="case-layout">
+      <nav class="case-toc" aria-label="이 사례의 목차"><ul><li><a href="#problem">배경과 문제</a></li><li><a href="#decision">판단과 선택</a></li><li><a href="#implementation">구현과 기여</a></li><li><a href="#impact">결과와 근거</a></li><li><a href="#reflection">회고</a></li></ul></nav>
+      <article class="case-article">
+        <section id="problem" aria-labelledby="problem-title"><h2 id="problem-title">배경과 문제</h2><p>현업 기획자 4명이 에이전트를 업무에 사용하려 했지만 설치부터 막혔고, 작업 단계와 팀 규약도 익혀야 했습니다.</p></section><section id="decision" aria-labelledby="decision-title"><h2 id="decision-title">판단과 선택</h2><p>준비 점검과 작업 단계별 명령을 묶고, 규약을 바꾸는 쓰기는 가드 훅을 통과하게 했습니다. 환경 문제를 작업 전에 찾고, 규약 변경의 결정은 담당자가 내리도록 하기 위해서입니다.</p></section><section id="implementation" aria-labelledby="implementation-title"><h2 id="implementation-title">구현과 기여</h2><p>맥·윈도우용 준비 점검, 기획자용 플러그인, 읽기 쉬운 MR 형식을 설계하고 구축했습니다. 교육과 1:1 지원도 맡았습니다.</p><div class="sheet">
+        <div class="carousel" id="case-1-figs" data-carousel role="region" aria-roledescription="carousel" aria-label="비개발 직군 에이전트 협업 하네스 그림">
+          <div class="car-track" tabindex="0">
+            <section class="car-slide" role="group" aria-roledescription="slide" aria-label="1 / 2 구조도">
+              <h4 class="car-h"><span class="car-no">1 / 2 · </span>구조도 <small class="full-only">기획자가 준비 점검, 단계별 명령, 가드 훅을 거쳐 MR을 올리는 흐름</small></h4>
+              <div class="car-body v-brief"><div class="diagram"><svg class="diagram-svg brief d-land" style="max-width:724px" viewBox="0 0 724 198" role="img" aria-label="기획자가 준비 점검, 단계별 명령, 가드 훅을 거쳐 MR을 올리는 흐름">
+    <defs><marker id="ah-1l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+
+    <path class="d-edge" d="M156,46 L200,46" marker-end="url(#ah-1l)"/><path class="d-edge" d="M340,46 L384,46" marker-end="url(#ah-1l)"/><path class="d-edge" d="M524,46 L568,46" marker-end="url(#ah-1l)"/><path class="d-edge" d="M638,78 L638,118" marker-end="url(#ah-1l)"/><path class="d-edge" d="M454,78 L454,118" marker-end="url(#ah-1l)" marker-start="url(#ah-1l)"/>
+    <g>
+      <rect class="d-node" x="16" y="14" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="86" y="52" text-anchor="middle">현업 기획자</text>
+    </g><g>
+      <rect class="d-node" x="200" y="14" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="270" y="52" text-anchor="middle">준비 점검</text>
+    </g><g>
+      <rect class="d-node" x="384" y="14" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="454" y="52" text-anchor="middle">단계별 명령</text>
+    </g><g>
+      <rect class="d-node hl" x="568" y="14" width="140" height="64" rx="10"/>
+      <rect class="d-mark" x="585.8" y="43" width="104.39999999999999" height="11" rx="2"/>
+      <text class="d-label big" x="638" y="52" text-anchor="middle">가드 · 검사기</text>
+    </g><g>
+      <rect class="d-node" x="384" y="118" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="454" y="156" text-anchor="middle">도우미 플러그인</text>
+    </g><g>
+      <rect class="d-node" x="568" y="118" width="140" height="64" rx="10"/>
+
+      <text class="d-label big" x="638" y="156" text-anchor="middle">MR</text>
+    </g>
+  </svg><svg class="diagram-svg brief d-port" style="max-width:296px" viewBox="0 0 296 406" role="img" aria-label="기획자가 준비 점검, 단계별 명령, 가드 훅을 거쳐 MR을 올리는 흐름">
+    <defs><marker id="ah-1p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+
+    <path class="d-edge" d="M76,78 L76,118" marker-end="url(#ah-1p)"/><path class="d-edge" d="M76,182 L76,222" marker-end="url(#ah-1p)"/><path class="d-edge" d="M76,286 L76,326" marker-end="url(#ah-1p)"/><path class="d-edge" d="M136,358 L160,358" marker-end="url(#ah-1p)"/><path class="d-edge" d="M136,254 L160,254" marker-end="url(#ah-1p)" marker-start="url(#ah-1p)"/>
+    <g>
+      <rect class="d-node" x="16" y="14" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="76" y="52" text-anchor="middle">현업 기획자</text>
+    </g><g>
+      <rect class="d-node" x="16" y="118" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="76" y="156" text-anchor="middle">준비 점검</text>
+    </g><g>
+      <rect class="d-node" x="16" y="222" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="76" y="260" text-anchor="middle">단계별 명령</text>
+    </g><g>
+      <rect class="d-node hl" x="16" y="326" width="120" height="64" rx="10"/>
+      <rect class="d-mark" x="23.800000000000004" y="355" width="104.39999999999999" height="11" rx="2"/>
+      <text class="d-label big" x="76" y="364" text-anchor="middle">가드 · 검사기</text>
+    </g><g>
+      <rect class="d-node" x="160" y="222" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="220" y="251" text-anchor="middle">도우미</text><text class="d-label big" x="220" y="271" text-anchor="middle">플러그인</text>
+    </g><g>
+      <rect class="d-node" x="160" y="326" width="120" height="64" rx="10"/>
+
+      <text class="d-label big" x="220" y="364" text-anchor="middle">MR</text>
+    </g>
+  </svg></div></div>
+              <div class="car-body v-full"><div class="diagram"><svg class="diagram-svg" viewBox="0 0 920 288" role="img" aria-label="기획자가 준비 점검, 단계별 명령, 가드 훅을 거쳐 MR을 올리는 흐름">
+    <defs><marker id="ah-1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+
+    <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-1)"/><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-1)"/><path class="d-edge" d="M662,86 L726,86" marker-end="url(#ah-1)"/><path class="d-edge" d="M811,128 L811,180" marker-end="url(#ah-1)"/><text class="d-elabel" x="819" y="158">통과</text><path class="d-edge" d="M577,128 L577,180" marker-end="url(#ah-1)" marker-start="url(#ah-1)"/><text class="d-elabel" x="585" y="158">막히면</text>
+    <g>
+      <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(164 55) scale(0.75)"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g>
+      <text class="d-label" x="38" y="76">현업 기획자</text>
+      <text class="d-sub" x="38" y="98">설치부터</text><text class="d-sub" x="38" y="114">막히던 4명</text>
+    </g><g>
+      <rect class="d-node" x="258" y="44" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(398 55) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></g>
+      <text class="d-label" x="272" y="76">준비 점검</text>
+      <text class="d-sub" x="272" y="98">맥 · 윈도우에서</text><text class="d-sub" x="272" y="114">같게 동작</text>
+    </g><g>
+      <rect class="d-node" x="492" y="44" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(632 55) scale(0.75)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/></g>
+      <text class="d-label" x="506" y="76">단계별 명령</text>
+      <text class="d-sub" x="506" y="98">시작 검사 커밋 MR</text><text class="d-sub" x="506" y="114">알림 동기화 배포</text>
+    </g><g>
+      <rect class="d-node hl" x="726" y="44" width="170" height="84" rx="10"/>
+      <rect class="d-mark" x="738" y="67" width="95.175" height="10" rx="2"/>
+      <g class="d-icon" transform="translate(866 55) scale(0.75)"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
+      <text class="d-label" x="740" y="76">가드 · 검사기</text>
+      <text class="d-sub" x="740" y="98">규약은 직접 쓰기 차단</text><text class="d-sub" x="740" y="114">이유 확인 후 통과</text>
+    </g><g>
+      <rect class="d-node" x="492" y="180" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(632 191) scale(0.75)"><path d="M4 5h16v11H9l-5 4z"/></g>
+      <text class="d-label" x="506" y="212">도우미 플러그인</text>
+      <text class="d-sub" x="506" y="234">쉬운 말로 답하고</text><text class="d-sub" x="506" y="250">막히면 안내</text>
+    </g><g>
+      <rect class="d-node" x="726" y="180" width="170" height="84" rx="10"/>
+
+      <g class="d-icon" transform="translate(866 191) scale(0.75)"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g>
+      <text class="d-label" x="740" y="212">MR</text>
+      <text class="d-sub" x="740" y="234">비개발자도 읽는</text><text class="d-sub" x="740" y="250">형식으로 고정</text>
+    </g>
+  </svg></div></div>
+            </section><section class="car-slide" role="group" aria-roledescription="slide" aria-label="2 / 2 시퀀스">
+              <h4 class="car-h"><span class="car-no">2 / 2 · </span>시퀀스 <small>규약 파일을 고칠 때 가드 훅이 통과시키는 순서</small></h4>
+              <div class="car-body v-brief"><div class="detail-body"><ol class="steps" aria-label="규약 파일을 고칠 때 가드 훅이 통과시키는 순서"><li class=""><span class="st-n">1</span><span class="st-who">에이전트 <i aria-hidden="true">→</i> 가드 훅</span><span class="st-what">규약 쓰기 시도</span></li><li class=""><span class="st-n">2</span><span class="st-who">가드 훅 <i aria-hidden="true">→</i> 사용자 답</span><span class="st-what">바꾸는 이유 찾기</span></li><li class="back"><span class="st-n">3</span><span class="st-who">사용자 답 <i aria-hidden="true">⇢</i> 가드 훅</span><span class="st-what">있음 / 없음</span></li><li class="back hl"><span class="st-n">4</span><span class="st-who">가드 훅 <i aria-hidden="true">⇢</i> 에이전트</span><span class="st-what"><mark>글자 그대로 있을 때만 통과</mark></span></li><li class="st-cap" aria-hidden="true">올리기 직전 확인</li><li class="in"><span class="st-n">5</span><span class="st-who">에이전트 <i aria-hidden="true">→</i> 가드 훅</span><span class="st-what">올리기 직전</span></li><li class="in"><span class="st-n">6</span><span class="st-who">가드 훅 <i aria-hidden="true">→</i> 원격 저장소</span><span class="st-what">먼저 올린 사람?</span></li><li class="back in"><span class="st-n">7</span><span class="st-who">원격 저장소 <i aria-hidden="true">⇢</i> 가드 훅</span><span class="st-what">최신 상태</span></li><li class="back in"><span class="st-n">8</span><span class="st-who">가드 훅 <i aria-hidden="true">⇢</i> 에이전트</span><span class="st-what">덮어쓰기면 차단</span></li></ol></div></div>
+              <div class="car-body v-full"><div class="detail-body"><svg class="diagram-svg" viewBox="0 0 920 452" role="img" aria-label="규약 파일을 고칠 때 가드 훅이 통과시키는 순서">
+    <defs><marker id="ah-1s" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <rect class="d-node" x="58" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="133" y="41" text-anchor="middle">에이전트</text>
+      <line class="d-life" x1="133" y1="56" x2="133" y2="444"/><rect class="d-node" x="276" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="351" y="41" text-anchor="middle">가드 훅</text>
+      <line class="d-life" x1="351" y1="56" x2="351" y2="444"/><rect class="d-node" x="494" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="569" y="41" text-anchor="middle">사용자 답</text>
+      <line class="d-life" x1="569" y1="56" x2="569" y2="444"/><rect class="d-node" x="712" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="787" y="41" text-anchor="middle">원격 저장소</text>
+      <line class="d-life" x1="787" y1="56" x2="787" y2="444"/><rect class="d-group" x="24" y="236" width="872" height="192" rx="10"/>
+      <text class="d-glabel" x="36" y="251">올리기 직전 확인</text><path class="d-edge" d="M133,92 L351,92" marker-end="url(#ah-1s)"/>
+
+      <text class="d-elabel" x="242" y="85" text-anchor="middle">규약 쓰기 시도</text><path class="d-edge" d="M351,138 L569,138" marker-end="url(#ah-1s)"/>
+
+      <text class="d-elabel" x="460" y="131" text-anchor="middle">바꾸는 이유 찾기</text><path class="d-edge dash" d="M569,184 L351,184" marker-end="url(#ah-1s)"/>
+
+      <text class="d-elabel" x="460" y="177" text-anchor="middle">있음 / 없음</text><path class="d-edge dash strong" d="M351,230 L133,230" marker-end="url(#ah-1s)"/>
+      <rect class="d-mark" x="166.8" y="218" width="150.39999999999998" height="7" rx="2"/>
+      <text class="d-elabel nohalo" x="242" y="223" text-anchor="middle">글자 그대로 있을 때만 통과</text><path class="d-edge" d="M133,276 L351,276" marker-end="url(#ah-1s)"/>
+
+      <text class="d-elabel" x="242" y="269" text-anchor="middle">올리기 직전</text><path class="d-edge" d="M351,322 L787,322" marker-end="url(#ah-1s)"/>
+
+      <text class="d-elabel" x="569" y="315" text-anchor="middle">먼저 올린 사람?</text><path class="d-edge dash" d="M787,368 L351,368" marker-end="url(#ah-1s)"/>
+
+      <text class="d-elabel" x="569" y="361" text-anchor="middle">최신 상태</text><path class="d-edge dash" d="M351,414 L133,414" marker-end="url(#ah-1s)"/>
+
+      <text class="d-elabel" x="242" y="407" text-anchor="middle">덮어쓰기면 차단</text>
+  </svg></div></div>
+            </section>
+          </div>
+          <div class="car-nav" hidden>
+            <div class="car-ctl">
+              <button type="button" class="car-btn" data-dir="-1" aria-label="이전 그림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <div class="car-dots"><button type="button" class="car-dot" aria-label="1번째 그림 · 구조도" aria-current="true"></button><button type="button" class="car-dot" aria-label="2번째 그림 · 시퀀스" aria-current="false"></button></div>
+              <button type="button" class="car-btn" data-dir="1" aria-label="다음 그림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+            <div class="car-mode" role="group" aria-label="보기 방식">
+              <button type="button" class="car-m" data-mode="normal" aria-pressed="true">일반 보기</button>
+              <button type="button" class="car-m" data-mode="full" aria-pressed="false">전체 화면</button>
+            </div>
+          </div>
+          <div class="car-toast" role="status" hidden></div>
+        </div></div></section><section id="impact" aria-labelledby="impact-title"><h2 id="impact-title">결과와 근거</h2><p>기획자들이 조회, 목업 제작, 디자인·레이아웃 퍼블리싱을 직접 할 수 있게 됐습니다. 최근 티켓 100건 중 89건이 종료·검수 단계까지 진행했습니다.</p></section><section id="reflection" aria-labelledby="reflection-title"><h2 id="reflection-title">회고</h2><p>윈도우 실행 권한이 빠져 훅이 멈춘 뒤, 사전 점검에 권한 검사를 추가했습니다.</p></section>
+        <p class="stack">Claude Code · Git hooks · Python · Node.js</p>
+        <footer class="case-footer">
+
+          <a href="../">전체 사례</a> · <a href="/about/">이력서</a>
+        </footer>
+      </article>
+    </div>
+</main>
+</body>
+</html>

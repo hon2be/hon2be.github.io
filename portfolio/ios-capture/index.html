@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>기기별 렌더링 경로를 나눠 화면 캡처 제출을 복구 | 현가람</title>
+<meta name="description" content="iOS Safari의 캔버스 렌더링 타이밍에 캡처가 좌우되는 문제를 우회하기 위해 iOS와 저사양 기기의 렌더링을 Puppeteer 서버로 넘겼습니다. 나머지 기기에는 기존 경로를 유지했습니다." />
+<link rel="canonical" href="https://hon2be.github.io/portfolio/ios-capture/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="기기별 렌더링 경로를 나눠 화면 캡처 제출을 복구 | 현가람" />
+<meta property="og:description" content="iOS Safari의 캔버스 렌더링 타이밍에 캡처가 좌우되는 문제를 우회하기 위해 iOS와 저사양 기기의 렌더링을 Puppeteer 서버로 넘겼습니다. 나머지 기기에는 기존 경로를 유지했습니다." />
+<meta property="og:url" content="https://hon2be.github.io/portfolio/ios-capture/" />
+<link rel="stylesheet" href="../../about/style.css?v=7e24124f" />
+<link rel="stylesheet" href="../style.css?v=12b3c9e7" />
+<link rel="stylesheet" href="../components/carousel.css?v=928c267f" />
+<script src="../components/carousel.js?v=bce8b0f8" defer></script>
+</head>
+<body>
+
+<main class="case-page">
+
+    <nav class="case-nav" aria-label="상위 페이지"><a href="../">← 전체 사례</a><a href="/about/">이력서</a></nav>
+    <header class="case-header">
+      <p class="case-category">Browser Engineering · 회사 프로젝트</p>
+      <h1>기기별 렌더링 경로를 나눠 화면 캡처 제출을 복구</h1>
+      <p class="case-meta">AIDT 수학 조작 콘텐츠 — iOS 캡처 대응 · 2025.09 ~ 2026.08 · 비상교육</p>
+      <p class="case-summary">iOS의 캡처 제출 문제를 우회했습니다. 서버 렌더러 문서에서 SVG를 PNG/JPEG로 변환하는 구현을 확인할 수 있습니다.</p>
+
+    </header>
+    <div class="case-layout">
+      <nav class="case-toc" aria-label="이 사례의 목차"><ul><li><a href="#problem">배경과 문제</a></li><li><a href="#decision">판단과 선택</a></li><li><a href="#implementation">구현과 기여</a></li><li><a href="#impact">결과와 근거</a></li></ul></nav>
+      <article class="case-article">
+        <section id="problem" aria-labelledby="problem-title"><h2 id="problem-title">배경과 문제</h2><p>iOS에서 수학 조작 콘텐츠의 화면을 캡처해 이미지로 제출하는 기능이 동작하지 않았습니다.</p><p>iOS Safari에서 GPU를 거쳐 이미지가 캔버스에 그려지는 시점과 캡처 요청 시점이 어긋나는 것을 확인했습니다. 화면 그리기와 캡처 사이의 타이밍 문제로 원인을 좁혔습니다.</p></section><section id="decision" aria-labelledby="decision-title"><h2 id="decision-title">판단과 선택</h2><p>iOS Safari의 캔버스 렌더링 타이밍에 캡처가 좌우되는 문제를 우회하기 위해 iOS와 저사양 기기의 렌더링을 Puppeteer 서버로 넘겼습니다. 나머지 기기에는 기존 경로를 유지했습니다.</p><p>서버 경로를 타는 기기의 캡처는 네트워크와 렌더 서버에 의존합니다.</p></section><section id="implementation" aria-labelledby="implementation-title"><h2 id="implementation-title">구현과 기여</h2><p>헤드리스 Chromium에서 이미지를 생성하는 서버 경로로 캡처 제출을 처리했습니다. 별도 변경으로 118개 컴포넌트에 AbortController signal을 적용했습니다(AIDTISS-7984).</p></section><section id="impact" aria-labelledby="impact-title"><h2 id="impact-title">결과와 근거</h2><p>iOS의 캡처 제출 문제를 우회했습니다. 서버 렌더러 문서에서 SVG를 PNG/JPEG로 변환하는 구현을 확인할 수 있습니다.</p></section>
+        <p class="stack">TypeScript · dom-to-image · Node.js · Express · Puppeteer · Docker</p>
+        <footer class="case-footer">
+
+          <a href="../">전체 사례</a> · <a href="/about/">이력서</a>
+        </footer>
+      </article>
+    </div>
+</main>
+</body>
+</html>
