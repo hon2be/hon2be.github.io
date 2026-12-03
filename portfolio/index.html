@@ -1,323 +1,103 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8" />
+<meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>현가람 · 포트폴리오</title>
-<meta name="description" content="현가람의 프론트엔드 아키텍처, 브라우저 엔지니어링, 개발 생산성 기술 사례집." />
+<meta name="description" content="교육 콘텐츠를 만드는 사람들이 같은 일을 두 번 하지 않도록 만든 도구와 규칙을 구조도로 정리했습니다." />
 <link rel="canonical" href="https://hon2be.github.io/portfolio/" />
-<meta property="og:type" content="website" />
+<meta property="og:type" content="profile" />
 <meta property="og:title" content="현가람 · 포트폴리오" />
-<meta property="og:description" content="현가람의 프론트엔드 아키텍처, 브라우저 엔지니어링, 개발 생산성 기술 사례집." />
+<meta property="og:description" content="교육 콘텐츠를 만드는 사람들이 같은 일을 두 번 하지 않도록 만든 도구와 규칙을 구조도로 정리했습니다." />
 <meta property="og:url" content="https://hon2be.github.io/portfolio/" />
 <link rel="stylesheet" href="../about/style.css?v=7e24124f" />
-<link rel="stylesheet" href="style.css?v=12b3c9e7" />
-<link rel="stylesheet" href="components/carousel.css?v=928c267f" />
-<script src="components/carousel.js?v=bce8b0f8" defer></script>
+<link rel="stylesheet" href="./style.css?v=89605b43" />
+<link rel="stylesheet" href="./components/carousel.css?v=928c267f" />
+<script src="./components/carousel.js?v=bce8b0f8" defer></script>
 </head>
 <body>
 <a class="pdf-btn" href="./portfolio.pdf" download="현가람_포트폴리오.pdf">PDF 다운로드</a>
 <main>
-
   <header>
-    <p class="name">현가람 · Engineering Case Studies</p>
-    <h1 class="headline">운영을 지키며 구조를 바꾸고, 반복 작업을 검증 가능한 흐름으로 만듭니다</h1>
-    <div class="intro"><p>CMS 이관, 공통 라이브러리, 브라우저 호환성에서 개발 도구와 자동화까지. 프로젝트마다 어떤 제약에서 무엇을 선택했고, 그 선택으로 어떤 변화가 있었는지 정리했습니다.</p></div>
+    <p class="name">현가람</p>
+    <h1 class="headline">만드는 사람이 <mark>같은 일을 두 번 하지 않도록</mark>, 도구와 규칙을 만듭니다</h1>
+    <div class="intro"><p>이력서에 한 줄로 들어간 작업 여섯 가지와 개인 프로젝트 둘을 구조도와 수치로 정리했습니다.</p><p>사내 서비스와 비공개 저장소라 화면은 싣지 않았고, 오픈소스는 저장소 링크를 달았습니다.</p></div>
     <ul class="links"><li><a href="https://hon2be.github.io/about/">이력서</a></li><li><a href="https://github.com/hon2be">GitHub</a></li><li><a href="mailto:hone2be@gmail.com">hone2be@gmail.com</a></li></ul>
   </header>
+
   <hr />
-  <div class="portfolio-index">
-    <section class="section"><h2>회사 프로젝트</h2><ul class="case-list">
-  <li id="case-8">
-    <p class="case-category">Frontend Architecture</p>
-    <h3><a href="/portfolio/cms-refactoring/">운영 중인 CMS를 기능 단위로 이관</a></h3>
-    <p class="case-meta">디지털교과서 CMS 코어 리팩토링 · 2026.04 ~ 진행 중</p>
-    <p>화면 중심으로 자란 CMS에서 API 호출부와 상태 관리가 얽혀 있었습니다. 운영 중인 서비스라 기존 화면의 동작도 유지해야 했습니다.</p><p>API 호출과 상태 관리 사이의 의존 관계를 분리하기 위해 FSD 7계층을 택했습니다. 운영 반영은 모듈·화면·함수마다 기존 구현과 새 구현을 선택할 수 있게 설계했습니다.</p>
-    <p class="case-outcome">새 구현을 끈 환경은 기존 구현으로 동작합니다. 전환 기능과 부분 이관은 진행 중입니다.</p>
-    <a class="case-link" href="/portfolio/cms-refactoring/" aria-label="디지털교과서 CMS 코어 리팩토링 상세 사례 보기">상세 사례 보기 <span aria-hidden="true">→</span></a>
-  </li>
-  <li>
-    <p class="case-category">Frontend Architecture</p>
-    <h3><a href="/portfolio/shared-question-library/">전 학교급의 중복 문항 구현을 공통 계층으로 통합</a></h3>
-    <p class="case-meta">AI 디지털교과서(AIDT) 공통 문항 라이브러리 · 2024.01 ~ 2026.03</p>
-    <p>영어·수학의 세부 교과마다 문항을 구현하면 공통 동작도 반복해서 만들게 됩니다.</p><p>교과가 함께 쓰는 문항 API와 채점·인식 모듈을 한 계층에 두고, 수학 조작 도구와 영어 학습 요소도 공통 자산으로 정리했습니다.</p>
-    <p class="case-outcome">교과별 중복 구현을 없애고 공통 문항 동작과 도구를 여러 교과에서 재사용할 수 있게 했습니다.</p>
-    <a class="case-link" href="/portfolio/shared-question-library/" aria-label="AI 디지털교과서(AIDT) 공통 문항 라이브러리 상세 사례 보기">상세 사례 보기 <span aria-hidden="true">→</span></a>
-  </li>
-  <li>
-    <p class="case-category">Browser Engineering</p>
-    <h3><a href="/portfolio/ios-capture/">기기별 렌더링 경로를 나눠 화면 캡처 제출을 복구</a></h3>
-    <p class="case-meta">AIDT 수학 조작 콘텐츠 — iOS 캡처 대응 · 2025.09 ~ 2026.08</p>
-    <p>iOS에서 수학 조작 콘텐츠의 화면을 캡처해 이미지로 제출하는 기능이 동작하지 않았습니다.</p><p>iOS Safari의 캔버스 렌더링 타이밍에 캡처가 좌우되는 문제를 우회하기 위해 iOS와 저사양 기기의 렌더링을 Puppeteer 서버로 넘겼습니다. 나머지 기기에는 기존 경로를 유지했습니다.</p>
-    <p class="case-outcome">iOS의 캡처 제출 문제를 우회했습니다. 서버 렌더러 문서에서 SVG를 PNG/JPEG로 변환하는 구현을 확인할 수 있습니다.</p>
-    <a class="case-link" href="/portfolio/ios-capture/" aria-label="AIDT 수학 조작 콘텐츠 — iOS 캡처 대응 상세 사례 보기">상세 사례 보기 <span aria-hidden="true">→</span></a>
-  </li>
-  <li id="case-1">
-    <p class="case-category">Developer Experience</p>
-    <h3><a href="/portfolio/agent-collaboration/">기획자가 설치부터 검수까지 진행할 수 있는 작업 환경 구축</a></h3>
-    <p class="case-meta">비개발 직군 에이전트 협업 하네스 · 2026.09 ~ 진행 중</p>
-    <p>현업 기획자 4명이 에이전트를 업무에 사용하려 했지만 설치부터 막혔고, 작업 단계와 팀 규약도 익혀야 했습니다.</p><p>준비 점검과 작업 단계별 명령을 묶고, 규약을 바꾸는 쓰기는 가드 훅을 통과하게 했습니다. 환경 문제를 작업 전에 찾고, 규약 변경의 결정은 담당자가 내리도록 하기 위해서입니다.</p>
-    <p class="case-outcome">기획자들이 조회, 목업 제작, 디자인·레이아웃 퍼블리싱을 직접 할 수 있게 됐습니다. 최근 티켓 100건 중 89건이 종료·검수 단계까지 진행했습니다.</p>
-    <a class="case-link" href="/portfolio/agent-collaboration/" aria-label="비개발 직군 에이전트 협업 하네스 상세 사례 보기">상세 사례 보기 <span aria-hidden="true">→</span></a>
-  </li>
-  <li>
-    <p class="case-category">Engineering Quality</p>
-    <h3><a href="/portfolio/collaboration-guards/">팀 규약을 바꾸는 작업에 사용자 판단과 자동 검사 연결</a></h3>
-    <p class="case-meta">조직 기준 내 협업 제어 (하네스 가드 · 계약 게이트) · 2026.09 ~ 진행 중</p>
-    <p>생성 규약을 지키는 일이 팀원과 에이전트의 기억에 의존했습니다.</p><p>규약 파일을 직접 수정하는 경로를 제한하고, 사용자가 답한 변경 근거를 확인하는 절차를 가드 훅으로 옮겼습니다.</p>
-    <p class="case-outcome">규약을 바꾸는 작업에 검토 지점이 생겼습니다. 윈도우의 실행 권한 누락 사고 이후 권한 검사도 추가했습니다.</p>
-    <a class="case-link" href="/portfolio/collaboration-guards/" aria-label="조직 기준 내 협업 제어 (하네스 가드 · 계약 게이트) 상세 사례 보기">상세 사례 보기 <span aria-hidden="true">→</span></a>
-  </li>
-  <li id="case-2">
-    <p class="case-category">Developer Experience</p>
-    <h3><a href="/portfolio/cms-mcp/">기존 CMS 로직을 유지하며 사용자 에이전트와 연결</a></h3>
-    <p class="case-meta">CMS 에이전트 도구화 (MCP) · 2026.11 ~ 진행 중</p>
-    <p>로그인한 사용자가 에이전트로 CMS를 조작하려면 기존 화면과 API를 도구로 연결하면서 쓰기 작업도 통제해야 했습니다.</p><p>기존 로직에 선언을 추가해 도구로 노출하고, 로그인한 CMS 탭을 웹소켓으로 연결했습니다. 변경·삭제·배포·파일 전송에는 사용자 승인 지점을 뒀습니다.</p>
-    <p class="case-outcome">화면 도구 약 2,700개와 API 도구 약 300개를 구성했습니다. 수치는 연결한 도구의 규모입니다.</p>
-    <a class="case-link" href="/portfolio/cms-mcp/" aria-label="CMS 에이전트 도구화 (MCP) 상세 사례 보기">상세 사례 보기 <span aria-hidden="true">→</span></a>
-  </li>
-  <li id="case-5">
-    <p class="case-category">AI Engineering</p>
-    <h3><a href="/portfolio/syntax-analysis/">영어 문장 분석에서 파서와 LLM의 책임 분리</a></h3>
-    <p class="case-meta">영어 지문 분석 자료 생성 (구문 분석기) · 2026.09 ~ 진행 중</p>
-    <p>교사에게 제공하는 수업 자료의 품질은 문장 성분과 핵심 문법을 얼마나 일관되게 찾는지에 달려 있었습니다.</p><p>규칙 파서가 문장 구조를 먼저 세우고, 모델에 남은 부분의 보완을 맡겼습니다. 모델 응답은 스키마로 검사하고 실패하면 재생성합니다.</p>
-    <p class="case-outcome">수업 자료 12종을 생성합니다. 예시 지문 32문장 기준 약 2분과 200원 이내였고, 핵심 문법 평가는 정밀도 94.2%, 재현율 87.4%였습니다.</p>
-    <a class="case-link" href="/portfolio/syntax-analysis/" aria-label="영어 지문 분석 자료 생성 (구문 분석기) 상세 사례 보기">상세 사례 보기 <span aria-hidden="true">→</span></a>
-  </li>
-  <li>
-    <p class="case-category">Frontend Engineering</p>
-    <h3><a href="/portfolio/allvia/">전자칠판·태블릿 수업을 위한 콘텐츠부터 실행기까지 개발</a></h3>
-    <p class="case-meta">AllviA 글로벌 학습 솔루션 — 콘텐츠 · 실행기 · 배포 · 2020.09 ~ 2023.12</p>
-    <p>교재를 디지털화한 콘텐츠를 실제 수업 기기에서 띄우고 배포하는 작업도 필요했습니다.</p><p>학습 솔루션 4종에서 콘텐츠·실행기·배포를 맡았습니다. Oxford Discover 콘텐츠 개발을 총괄하고 Math Alive를 개발·유지보수했습니다.</p>
-    <p class="case-outcome">Oxford Discover의 교재·워크북을 디지털화하고 학습 게임 6종을 개발했습니다.</p>
-    <a class="case-link" href="/portfolio/allvia/" aria-label="AllviA 글로벌 학습 솔루션 — 콘텐츠 · 실행기 · 배포 상세 사례 보기">상세 사례 보기 <span aria-hidden="true">→</span></a>
-  </li>
-  <li>
-    <p class="case-category">Frontend Architecture</p>
-    <h3><a href="/portfolio/klass/">한국어 수업 콘텐츠를 교실 기기에서 실행하는 기반 구축</a></h3>
-    <p class="case-meta">KLaSS · 마스터케이 스마트 콘텐츠 — 초기 담당 · 2019.03 ~ 2019.09</p>
-    <p>한국어 교육 플랫폼에 양방향 콘텐츠와 교실 기기에서 이를 띄울 실행기가 필요했습니다.</p><p>초기 콘텐츠 구조와 실행기를 개발하고 유지보수했습니다.</p>
-    <p class="case-outcome">KLaSS에서 개발한 실행기는 이후 AllviA 전반에서도 사용됐습니다.</p>
-    <a class="case-link" href="/portfolio/klass/" aria-label="KLaSS · 마스터케이 스마트 콘텐츠 — 초기 담당 상세 사례 보기">상세 사례 보기 <span aria-hidden="true">→</span></a>
-  </li></ul></section><section class="section"><h2>사내 실험 및 중단 프로젝트</h2><ul class="case-list">
-  <li id="case-7">
-    <p class="case-category">Engineering Quality</p>
-    <h3><a href="/portfolio/qa-automation/">같은 QA 이슈를 두 브랜치에서 재현해 회귀를 구분</a></h3>
-    <p class="case-meta">Jira QA 자동 판정 봇 · 2026.08 ~ 중단</p>
-    <p>리팩토링 브랜치에서 발견한 결함이 이번 변경으로 생겼는지는 그 브랜치의 재현만으로 판단하기 어려웠습니다.</p><p>같은 Jira 이슈를 기준 브랜치와 변경 브랜치에서 각각 재현한 결과를 비교하도록 했습니다.</p>
-    <p class="case-outcome">두 브랜치의 비교와 코멘트 기록까지 구현했습니다. 프로젝트는 중단 상태입니다.</p>
-    <a class="case-link" href="/portfolio/qa-automation/" aria-label="Jira QA 자동 판정 봇 상세 사례 보기">상세 사례 보기 <span aria-hidden="true">→</span></a>
-  </li>
-  <li>
-    <p class="case-category">Frontend Architecture</p>
-    <h3><a href="/portfolio/cms-sandbox/">기획자 화면 제작과 CMS 변경 검증에 실험 환경 활용</a></h3>
-    <p class="case-meta">바이브코더용 CMS 제작 사이트 · 2026.04 ~ 진행 중</p>
-    <p>기획자가 직접 화면을 만들고 CMS 구조 변경을 운영 반영 전에 확인할 공간이 필요했습니다.</p><p>운영 CBS를 복제한 실험 환경에서 화면을 제작하고, core-sync로 리팩토링 결과를 먼저 확인할 수 있게 했습니다.</p>
-    <p class="case-outcome">공개 이력서에 기록된 실험 환경 규모는 화면 37개, 기능 슬라이스 27개, 엔티티 32개입니다.</p>
-    <a class="case-link" href="/portfolio/cms-sandbox/" aria-label="바이브코더용 CMS 제작 사이트 상세 사례 보기">상세 사례 보기 <span aria-hidden="true">→</span></a>
-  </li>
-  <li id="case-6">
-    <p class="case-category">AI Engineering</p>
-    <h3><a href="/portfolio/interactive-content-generator/">기획 스펙에서 조작 콘텐츠를 만들 때 구조와 동작 검증</a></h3>
-    <p class="case-meta">조작형 콘텐츠 생성 에이전트 · 2026.04 ~ 중단</p>
-    <p>기획 문서를 React 앱으로 변환할 때, 실행에 필요한 속성·액션·셀렉터가 빠지면 콘텐츠 규약을 지키기 어렵습니다.</p><p>콘텐츠의 정본을 JSON 스키마로 두고, 생성 코드의 필수 요소를 AST로 검사해 실패한 결과는 재생성하게 했습니다.</p>
-    <p class="case-outcome">검증과 재생성 흐름을 구현했습니다. 프로젝트는 중단 상태입니다.</p>
-    <a class="case-link" href="/portfolio/interactive-content-generator/" aria-label="조작형 콘텐츠 생성 에이전트 상세 사례 보기">상세 사례 보기 <span aria-hidden="true">→</span></a>
-  </li></ul></section><section class="section"><h2>개인 프로젝트와 오픈소스</h2><ul class="case-list">
-  <li id="case-3">
-    <p class="case-category">Security &amp; Tooling</p>
-    <h3><a href="/portfolio/webmcp-gate/">로그인한 탭의 도구 호출 범위와 승인 지점 설계</a></h3>
-    <p class="case-meta">webmcp-gate · 2026.11 ~ · 진행 중</p>
-    <p>로그인한 웹앱의 기능을 에이전트에 연결하면서, 연결할 페이지와 사용자가 승인할 작업을 명시할 필요가 있었습니다.</p><p>페이지에서 선언한 도구를 로컬 중계기로 제공하고, origin을 개별 허용하며, 위험 작업의 승인을 탭에서 받도록 했습니다.</p>
-    <p class="case-outcome">npm 패키지 3개로 배포했고 CI에서 Node 20·22·24를 확인했습니다.</p>
-    <a class="case-link" href="/portfolio/webmcp-gate/" aria-label="webmcp-gate 상세 사례 보기">상세 사례 보기 <span aria-hidden="true">→</span></a>
-  </li>
-  <li id="case-4">
-    <p class="case-category">AI Engineering</p>
-    <h3><a href="/portfolio/webapp-generator/">생성 코드의 변경 범위를 줄이고 공개 전에 동작 검증</a></h3>
-    <p class="case-meta">웹앱 생성기 (v-dynamic-generator) · 2026.09 ~ · 진행 중</p>
-    <p>특정 요소만 고쳐야 하는 수정에서도 모델이 기존 코드까지 넓게 바꿀 수 있었습니다.</p><p>계약·스텁·자동 수정은 코드로 처리하고, 모델에는 선택한 요소의 수정 의도와 남은 구현을 맡겼습니다. 공개 전에는 타입·린트·브라우저 행동을 검사합니다.</p>
-    <p class="case-outcome">칸반에 기능을 덧붙인 한 건에서 기존 코드 유지 비율이 19%에서 85%로 바뀌었습니다. 기존 코드 기준 단일 사례 측정입니다.</p>
-    <a class="case-link" href="/portfolio/webapp-generator/" aria-label="웹앱 생성기 (v-dynamic-generator) 상세 사례 보기">상세 사례 보기 <span aria-hidden="true">→</span></a>
-  </li>
-  <li>
-    <p class="case-category">Engineering Productivity</p>
-    <h3><a href="/portfolio/ai-education/">초보자용 교육 영상의 UI 부품을 오픈소스로 분리</a></h3>
-    <p class="case-meta">AI독학꿀벌 (구 허니비TV) · 2026.07 ~ 운영 중</p>
-    <p>왕초보·시니어를 위한 AI·컴퓨터 교육 채널을 운영하고, 영상용 UI를 재사용 가능한 컴포넌트 킷으로 분리했습니다.</p>
-    <p class="case-outcome">영상 UI 컴포넌트를 k-novice-ui-kit에서 공개했습니다.</p>
-    <a class="case-link" href="/portfolio/ai-education/" aria-label="AI독학꿀벌 (구 허니비TV) 상세 사례 보기">상세 사례 보기 <span aria-hidden="true">→</span></a>
-  </li>
-  <li>
-    <p class="case-category">Developer Experience</p>
-    <h3><a href="/portfolio/k-skill/">한국 실생활 데이터를 조회하는 스킬과 설치 문서 기여</a></h3>
-    <p class="case-meta">k-skill · 2026.04</p>
-    <p>공공 API 등 한국 실생활 데이터를 다루는 Claude 스킬 모음에 스킬과 설치 문서를 기여했습니다.</p>
-    <p class="case-outcome">조회 기능과 설치 안내를 스킬 모음에 함께 제공했습니다.</p>
-    <a class="case-link" href="/portfolio/k-skill/" aria-label="k-skill 상세 사례 보기">상세 사례 보기 <span aria-hidden="true">→</span></a>
-  </li></ul></section>
-  </div>
-  <div class="portfolio-print">
-    <section class="section"><h2>추가 사례</h2><ul><li>AI 디지털교과서(AIDT) 공통 문항 라이브러리 · 교과별 중복 구현을 없애고 공통 문항 동작과 도구를 여러 교과에서 재사용할 수 있게 했습니다.</li><li>AIDT 수학 조작 콘텐츠 — iOS 캡처 대응 · iOS의 캡처 제출 문제를 우회했습니다. 서버 렌더러 문서에서 SVG를 PNG/JPEG로 변환하는 구현을 확인할 수 있습니다.</li><li>조직 기준 내 협업 제어 (하네스 가드 · 계약 게이트) · 규약을 바꾸는 작업에 검토 지점이 생겼습니다. 윈도우의 실행 권한 누락 사고 이후 권한 검사도 추가했습니다.</li><li>바이브코더용 CMS 제작 사이트 · 공개 이력서에 기록된 실험 환경 규모는 화면 37개, 기능 슬라이스 27개, 엔티티 32개입니다.</li><li>AllviA 글로벌 학습 솔루션 — 콘텐츠 · 실행기 · 배포 · Oxford Discover의 교재·워크북을 디지털화하고 학습 게임 6종을 개발했습니다.</li><li>KLaSS · 마스터케이 스마트 콘텐츠 — 초기 담당 · KLaSS에서 개발한 실행기는 이후 AllviA 전반에서도 사용됐습니다.</li><li>AI독학꿀벌 (구 허니비TV) · 영상 UI 컴포넌트를 k-novice-ui-kit에서 공개했습니다.</li><li>k-skill · 조회 기능과 설치 안내를 스킬 모음에 함께 제공했습니다.</li></ul></section>
-    <section class="section"><h2>대표 사례</h2>
-    <article class="work">
-      <div class="work-head">
-        <span class="num">08</span>
-        <h3>운영 중인 CMS를 기능 단위로 이관</h3>
-        <p class="work-meta">디지털교과서 CMS 코어 리팩토링 · 비상교육 · 구조 설계 · 부분 이관 · 2026.04 ~ 진행 중</p>
-      </div>
-      <p class="work-lead">API 호출과 상태 관리 사이의 의존 관계를 분리하기 위해 FSD 7계층을 택했습니다. 운영 반영은 모듈·화면·함수마다 기존 구현과 새 구현을 선택할 수 있게 설계했습니다. 새 구현을 끈 환경은 기존 구현으로 동작합니다. 전환 기능과 부분 이관은 진행 중입니다.</p>
-      <div class="sheet">
 
-        <div class="carousel" id="case-8-figs" data-carousel role="region" aria-roledescription="carousel" aria-label="디지털교과서 CMS 코어 리팩토링 그림">
-          <div class="car-track" tabindex="0">
-            <section class="car-slide" role="group" aria-roledescription="slide" aria-label="1 / 1 구조도">
-              <h4 class="car-h">구조도 <small class="full-only">선택 트리가 모듈, 화면, 함수마다 리팩토링 본과 레거시 중 하나를 고르는 구조</small></h4>
-              <div class="car-body v-brief"><div class="diagram"><svg class="diagram-svg brief d-land" style="max-width:724px" viewBox="0 0 724 302" role="img" aria-label="선택 트리가 모듈, 화면, 함수마다 리팩토링 본과 레거시 중 하나를 고르는 구조">
-    <defs><marker id="ah-8l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+<section class="section"><h2>Overview</h2><ul class="cells cells-3">
+    <li><a class="cell link" href="#case-1">
+      <span class="cell-num">01</span>
+      <span class="cell-name">비개발 직군 에이전트 협업 하네스</span>
+      <span class="cell-desc">기획자가 에이전트로 끝까지 일하게 하는 레일</span>
+    </a></li>
+    <li><a class="cell link" href="#case-2">
+      <span class="cell-num">02</span>
+      <span class="cell-name">CMS 에이전트 도구화 (MCP)</span>
+      <span class="cell-desc">CMS 탭과 에이전트를 잇는 웹소켓 다리</span>
+    </a></li>
+    <li><a class="cell link" href="#case-3">
+      <span class="cell-num">03</span>
+      <span class="cell-name">webmcp-gate</span>
+      <span class="cell-desc">로그인한 탭을 에이전트에 안전하게 빌려주는 중계기</span>
+    </a></li>
+    <li><a class="cell link" href="#case-4">
+      <span class="cell-num">04</span>
+      <span class="cell-name">웹앱 생성기 (v-dynamic-generator)</span>
+      <span class="cell-desc">모델의 답이 결정론 게이트를 지나야 공개되는 앱 생성기</span>
+    </a></li>
+    <li><a class="cell link" href="#case-5">
+      <span class="cell-num">05</span>
+      <span class="cell-name">영어 지문 분석 자료 생성 (구문 분석기)</span>
+      <span class="cell-desc">규칙이 뼈대를 세우고, 모델은 빈틈만 채운다</span>
+    </a></li>
+    <li><a class="cell link" href="#case-6">
+      <span class="cell-num">06</span>
+      <span class="cell-name">조작형 콘텐츠 생성 에이전트</span>
+      <span class="cell-desc">스펙에서 스키마, 게이트를 거쳐 React 앱까지</span>
+    </a></li>
+    <li><a class="cell link" href="#case-7">
+      <span class="cell-num">07</span>
+      <span class="cell-name">Jira QA 자동 판정 봇</span>
+      <span class="cell-desc">두 브랜치를 재현해 회귀를 가려내는 봇</span>
+    </a></li>
+    <li><a class="cell link" href="#case-8">
+      <span class="cell-num">08</span>
+      <span class="cell-name">디지털교과서 CMS 코어 리팩토링</span>
+      <span class="cell-desc">운영을 멈추지 않는 점진 이관</span>
+    </a></li></ul></section>
 
-    <path class="d-edge" d="M270,78 L270,118" marker-end="url(#ah-8l)"/><path class="d-edge" d="M156,150 L200,150" marker-end="url(#ah-8l)"/><path class="d-edge" d="M340,150 L454,150 L454,78" marker-end="url(#ah-8l)"/><path class="d-edge" d="M340,150 L454,150 L454,222" marker-end="url(#ah-8l)"/><path class="d-edge" d="M524,46 L638,46 L638,118" marker-end="url(#ah-8l)"/><path class="d-edge" d="M524,254 L638,254 L638,182" marker-end="url(#ah-8l)"/>
-    <g>
-      <rect class="d-node" x="200" y="14" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="270" y="52" text-anchor="middle">근거</text>
-    </g><g>
-      <rect class="d-node" x="16" y="118" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="86" y="156" text-anchor="middle">CMS 어드민</text>
-    </g><g>
-      <rect class="d-node hl" x="200" y="118" width="140" height="64" rx="10"/>
-      <rect class="d-mark" x="232.6" y="147" width="74.8" height="11" rx="2"/>
-      <text class="d-label big" x="270" y="156" text-anchor="middle">선택 트리</text>
-    </g><g>
-      <rect class="d-node" x="384" y="14" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="454" y="52" text-anchor="middle">리팩토링 본</text>
-    </g><g>
-      <rect class="d-node" x="384" y="222" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="454" y="260" text-anchor="middle">레거시</text>
-    </g><g>
-      <rect class="d-node" x="568" y="118" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="638" y="156" text-anchor="middle">운영 서비스</text>
-    </g>
-  </svg><svg class="diagram-svg brief d-port" style="max-width:440px" viewBox="0 0 440 406" role="img" aria-label="선택 트리가 모듈, 화면, 함수마다 리팩토링 본과 레거시 중 하나를 고르는 구조">
-    <defs><marker id="ah-8p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
-
-    <path class="d-edge" d="M136,150 L160,150" marker-end="url(#ah-8p)"/><path class="d-edge" d="M220,78 L220,118" marker-end="url(#ah-8p)"/><path class="d-edge" d="M220,182 L220,254 L136,254" marker-end="url(#ah-8p)"/><path class="d-edge" d="M220,182 L220,254 L304,254" marker-end="url(#ah-8p)"/><path class="d-edge" d="M76,286 L76,358 L160,358" marker-end="url(#ah-8p)"/><path class="d-edge" d="M364,286 L364,358 L280,358" marker-end="url(#ah-8p)"/>
-    <g>
-      <rect class="d-node" x="16" y="118" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="76" y="156" text-anchor="middle">근거</text>
-    </g><g>
-      <rect class="d-node" x="160" y="14" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="220" y="52" text-anchor="middle">CMS 어드민</text>
-    </g><g>
-      <rect class="d-node hl" x="160" y="118" width="120" height="64" rx="10"/>
-      <rect class="d-mark" x="182.6" y="147" width="74.8" height="11" rx="2"/>
-      <text class="d-label big" x="220" y="156" text-anchor="middle">선택 트리</text>
-    </g><g>
-      <rect class="d-node" x="16" y="222" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="76" y="260" text-anchor="middle">리팩토링 본</text>
-    </g><g>
-      <rect class="d-node" x="304" y="222" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="364" y="260" text-anchor="middle">레거시</text>
-    </g><g>
-      <rect class="d-node" x="160" y="326" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="220" y="364" text-anchor="middle">운영 서비스</text>
-    </g>
-  </svg></div></div>
-              <div class="car-body v-full"><div class="diagram"><svg class="diagram-svg" viewBox="0 0 920 424" role="img" aria-label="선택 트리가 모듈, 화면, 함수마다 리팩토링 본과 레거시 중 하나를 고르는 구조">
-    <defs><marker id="ah-8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
-
-    <path class="d-edge" d="M343,128 L343,180" marker-end="url(#ah-8)"/><text class="d-elabel" x="351" y="158">선택마다 근거</text><path class="d-edge" d="M194,222 L258,222" marker-end="url(#ah-8)"/><path class="d-edge" d="M428,222 L577,222 L577,128" marker-end="url(#ah-8)"/><text class="d-elabel" x="585" y="179">on</text><path class="d-edge" d="M428,222 L577,222 L577,316" marker-end="url(#ah-8)"/><text class="d-elabel" x="585" y="273">off</text><path class="d-edge" d="M662,86 L811,86 L811,180" marker-end="url(#ah-8)"/><path class="d-edge" d="M662,358 L811,358 L811,264" marker-end="url(#ah-8)"/>
-    <g>
-      <rect class="d-node" x="258" y="44" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(398 55) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></g>
-      <text class="d-label" x="272" y="76">근거</text>
-      <text class="d-sub" x="272" y="98">브라우저 A/B 비교</text><text class="d-sub" x="272" y="114">입출력 동등성 테스트</text>
-    </g><g>
-      <rect class="d-node" x="24" y="180" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(164 191) scale(0.75)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></g>
-      <text class="d-label" x="38" y="212">CMS 어드민</text>
-      <text class="d-sub" x="38" y="234">여러 손을 거친</text><text class="d-sub" x="38" y="250">화면 단위 구조</text>
-    </g><g>
-      <rect class="d-node hl" x="258" y="180" width="170" height="84" rx="10"/>
-      <rect class="d-mark" x="270" y="203" width="68.35" height="10" rx="2"/>
-      <g class="d-icon" transform="translate(398 191) scale(0.75)"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v4M6 17v-3h12v3"/></g>
-      <text class="d-label" x="272" y="212">선택 트리</text>
-      <text class="d-sub" x="272" y="234">모듈 · 화면 · 함수</text><text class="d-sub" x="272" y="250">단위로 선택</text>
-    </g><g>
-      <rect class="d-node" x="492" y="44" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(632 55) scale(0.75)"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></g>
-      <text class="d-label" x="506" y="76">리팩토링 본</text>
-      <text class="d-sub" x="506" y="98">FSD 7계층</text>
-    </g><g>
-      <rect class="d-node" x="492" y="316" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(632 327) scale(0.75)"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g>
-      <text class="d-label" x="506" y="348">레거시</text>
-      <text class="d-sub" x="506" y="370">꺼진 환경 · 메뉴는</text><text class="d-sub" x="506" y="386">그대로 동작</text>
-    </g><g>
-      <rect class="d-node" x="726" y="180" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(866 191) scale(0.75)"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></g>
-      <text class="d-label" x="740" y="212">운영 서비스</text>
-      <text class="d-sub" x="740" y="234">멈추지 않고 이관</text>
-    </g>
-  </svg></div></div>
-            </section>
-          </div>
-          <div class="car-nav" hidden>
-
-            <div class="car-mode" role="group" aria-label="보기 방식">
-              <button type="button" class="car-m" data-mode="normal" aria-pressed="true">일반 보기</button>
-              <button type="button" class="car-m" data-mode="full" aria-pressed="false">전체 화면</button>
-            </div>
-          </div>
-          <div class="car-toast" role="status" hidden></div>
-        </div>
-        <div class="detail"><h4>의사 코드 · 단위마다 어느 쪽을 쓸지 고르는 규칙 <small>실제 코드가 아니라 동작 규칙을 옮긴 것</small></h4><pre class="code"><code><span class="line"><span class="kw">function</span> resolve(unit):                    <span class="cm">// 모듈 · 화면 · 함수</span></span><span class="line"><mark><span class="kw">if</span> selectionTree.isOn(unit):</mark></span><span class="line">     <span class="kw">return</span> refactored(unit)               <span class="cm">// 선택마다 A/B 비교 · 동등성 테스트로 근거</span></span><span class="line">   <span class="kw">return</span> legacy(unit)                     <span class="cm">// 꺼진 환경 · 메뉴는 그대로</span></span></code></pre></div>
-        <dl class="stats"><div><dt>7계층</dt><dd>FSD 구조로 재설계</dd></div><div><dt>on / off</dt><dd>레거시와 리팩토링 본을 전환하며 부분 이관</dd></div></dl>
-      </div>
-      <p class="stack">React 19 · TypeScript · Vite · Zustand · TanStack Query</p>
-    </article>
-    <article class="work">
+<section class="section"><h2>Selected Work</h2>
+    <article class="work" id="case-1">
       <div class="work-head">
         <span class="num">01</span>
-        <h3>기획자가 설치부터 검수까지 진행할 수 있는 작업 환경 구축</h3>
-        <p class="work-meta">비개발 직군 에이전트 협업 하네스 · 비상교육 · 설계 · 구축 · 교육 · 2026.09 ~ 진행 중</p>
+        <h3>비개발 직군 에이전트 협업 하네스</h3>
+        <p class="work-meta">비상교육 · 설계 · 구축 · 교육 · 2026.09 ~ 진행 중</p>
       </div>
-      <p class="work-lead">준비 점검과 작업 단계별 명령을 묶고, 규약을 바꾸는 쓰기는 가드 훅을 통과하게 했습니다. 환경 문제를 작업 전에 찾고, 규약 변경의 결정은 담당자가 내리도록 하기 위해서입니다. 기획자들이 조회, 목업 제작, 디자인·레이아웃 퍼블리싱을 직접 할 수 있게 됐습니다. 최근 티켓 100건 중 89건이 종료·검수 단계까지 진행했습니다.</p>
+      <p class="work-lead">설치부터 막히던 현업 기획자 4명이 자기 일을 에이전트로 끝까지 하도록 만든 작업 환경입니다.</p>
       <div class="sheet">
-
+        
         <div class="carousel" id="case-1-figs" data-carousel role="region" aria-roledescription="carousel" aria-label="비개발 직군 에이전트 협업 하네스 그림">
           <div class="car-track" tabindex="0">
             <section class="car-slide" role="group" aria-roledescription="slide" aria-label="1 / 2 구조도">
               <h4 class="car-h"><span class="car-no">1 / 2 · </span>구조도 <small class="full-only">기획자가 준비 점검, 단계별 명령, 가드 훅을 거쳐 MR을 올리는 흐름</small></h4>
               <div class="car-body v-brief"><div class="diagram"><svg class="diagram-svg brief d-land" style="max-width:724px" viewBox="0 0 724 198" role="img" aria-label="기획자가 준비 점검, 단계별 명령, 가드 훅을 거쳐 MR을 올리는 흐름">
     <defs><marker id="ah-1l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
-
+    
     <path class="d-edge" d="M156,46 L200,46" marker-end="url(#ah-1l)"/><path class="d-edge" d="M340,46 L384,46" marker-end="url(#ah-1l)"/><path class="d-edge" d="M524,46 L568,46" marker-end="url(#ah-1l)"/><path class="d-edge" d="M638,78 L638,118" marker-end="url(#ah-1l)"/><path class="d-edge" d="M454,78 L454,118" marker-end="url(#ah-1l)" marker-start="url(#ah-1l)"/>
     <g>
       <rect class="d-node" x="16" y="14" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="86" y="52" text-anchor="middle">현업 기획자</text>
     </g><g>
       <rect class="d-node" x="200" y="14" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="270" y="52" text-anchor="middle">준비 점검</text>
     </g><g>
       <rect class="d-node" x="384" y="14" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="454" y="52" text-anchor="middle">단계별 명령</text>
     </g><g>
       <rect class="d-node hl" x="568" y="14" width="140" height="64" rx="10"/>
@@ -325,28 +105,28 @@
       <text class="d-label big" x="638" y="52" text-anchor="middle">가드 · 검사기</text>
     </g><g>
       <rect class="d-node" x="384" y="118" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="454" y="156" text-anchor="middle">도우미 플러그인</text>
     </g><g>
       <rect class="d-node" x="568" y="118" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="638" y="156" text-anchor="middle">MR</text>
     </g>
   </svg><svg class="diagram-svg brief d-port" style="max-width:296px" viewBox="0 0 296 406" role="img" aria-label="기획자가 준비 점검, 단계별 명령, 가드 훅을 거쳐 MR을 올리는 흐름">
     <defs><marker id="ah-1p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
-
+    
     <path class="d-edge" d="M76,78 L76,118" marker-end="url(#ah-1p)"/><path class="d-edge" d="M76,182 L76,222" marker-end="url(#ah-1p)"/><path class="d-edge" d="M76,286 L76,326" marker-end="url(#ah-1p)"/><path class="d-edge" d="M136,358 L160,358" marker-end="url(#ah-1p)"/><path class="d-edge" d="M136,254 L160,254" marker-end="url(#ah-1p)" marker-start="url(#ah-1p)"/>
     <g>
       <rect class="d-node" x="16" y="14" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="76" y="52" text-anchor="middle">현업 기획자</text>
     </g><g>
       <rect class="d-node" x="16" y="118" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="76" y="156" text-anchor="middle">준비 점검</text>
     </g><g>
       <rect class="d-node" x="16" y="222" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="76" y="260" text-anchor="middle">단계별 명령</text>
     </g><g>
       <rect class="d-node hl" x="16" y="326" width="120" height="64" rx="10"/>
@@ -354,33 +134,33 @@
       <text class="d-label big" x="76" y="364" text-anchor="middle">가드 · 검사기</text>
     </g><g>
       <rect class="d-node" x="160" y="222" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="220" y="251" text-anchor="middle">도우미</text><text class="d-label big" x="220" y="271" text-anchor="middle">플러그인</text>
     </g><g>
       <rect class="d-node" x="160" y="326" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="220" y="364" text-anchor="middle">MR</text>
     </g>
   </svg></div></div>
               <div class="car-body v-full"><div class="diagram"><svg class="diagram-svg" viewBox="0 0 920 288" role="img" aria-label="기획자가 준비 점검, 단계별 명령, 가드 훅을 거쳐 MR을 올리는 흐름">
     <defs><marker id="ah-1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
-
+    
     <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-1)"/><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-1)"/><path class="d-edge" d="M662,86 L726,86" marker-end="url(#ah-1)"/><path class="d-edge" d="M811,128 L811,180" marker-end="url(#ah-1)"/><text class="d-elabel" x="819" y="158">통과</text><path class="d-edge" d="M577,128 L577,180" marker-end="url(#ah-1)" marker-start="url(#ah-1)"/><text class="d-elabel" x="585" y="158">막히면</text>
     <g>
       <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(164 55) scale(0.75)"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g>
       <text class="d-label" x="38" y="76">현업 기획자</text>
       <text class="d-sub" x="38" y="98">설치부터</text><text class="d-sub" x="38" y="114">막히던 4명</text>
     </g><g>
       <rect class="d-node" x="258" y="44" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(398 55) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></g>
       <text class="d-label" x="272" y="76">준비 점검</text>
       <text class="d-sub" x="272" y="98">맥 · 윈도우에서</text><text class="d-sub" x="272" y="114">같게 동작</text>
     </g><g>
       <rect class="d-node" x="492" y="44" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(632 55) scale(0.75)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/></g>
       <text class="d-label" x="506" y="76">단계별 명령</text>
       <text class="d-sub" x="506" y="98">시작 검사 커밋 MR</text><text class="d-sub" x="506" y="114">알림 동기화 배포</text>
@@ -392,13 +172,13 @@
       <text class="d-sub" x="740" y="98">규약은 직접 쓰기 차단</text><text class="d-sub" x="740" y="114">이유 확인 후 통과</text>
     </g><g>
       <rect class="d-node" x="492" y="180" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(632 191) scale(0.75)"><path d="M4 5h16v11H9l-5 4z"/></g>
       <text class="d-label" x="506" y="212">도우미 플러그인</text>
       <text class="d-sub" x="506" y="234">쉬운 말로 답하고</text><text class="d-sub" x="506" y="250">막히면 안내</text>
     </g><g>
       <rect class="d-node" x="726" y="180" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(866 191) scale(0.75)"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g>
       <text class="d-label" x="740" y="212">MR</text>
       <text class="d-sub" x="740" y="234">비개발자도 읽는</text><text class="d-sub" x="740" y="250">형식으로 고정</text>
@@ -419,21 +199,21 @@
       <text class="d-label" x="787" y="41" text-anchor="middle">원격 저장소</text>
       <line class="d-life" x1="787" y1="56" x2="787" y2="444"/><rect class="d-group" x="24" y="236" width="872" height="192" rx="10"/>
       <text class="d-glabel" x="36" y="251">올리기 직전 확인</text><path class="d-edge" d="M133,92 L351,92" marker-end="url(#ah-1s)"/>
-
+      
       <text class="d-elabel" x="242" y="85" text-anchor="middle">규약 쓰기 시도</text><path class="d-edge" d="M351,138 L569,138" marker-end="url(#ah-1s)"/>
-
+      
       <text class="d-elabel" x="460" y="131" text-anchor="middle">바꾸는 이유 찾기</text><path class="d-edge dash" d="M569,184 L351,184" marker-end="url(#ah-1s)"/>
-
+      
       <text class="d-elabel" x="460" y="177" text-anchor="middle">있음 / 없음</text><path class="d-edge dash strong" d="M351,230 L133,230" marker-end="url(#ah-1s)"/>
       <rect class="d-mark" x="166.8" y="218" width="150.39999999999998" height="7" rx="2"/>
       <text class="d-elabel nohalo" x="242" y="223" text-anchor="middle">글자 그대로 있을 때만 통과</text><path class="d-edge" d="M133,276 L351,276" marker-end="url(#ah-1s)"/>
-
+      
       <text class="d-elabel" x="242" y="269" text-anchor="middle">올리기 직전</text><path class="d-edge" d="M351,322 L787,322" marker-end="url(#ah-1s)"/>
-
+      
       <text class="d-elabel" x="569" y="315" text-anchor="middle">먼저 올린 사람?</text><path class="d-edge dash" d="M787,368 L351,368" marker-end="url(#ah-1s)"/>
-
+      
       <text class="d-elabel" x="569" y="361" text-anchor="middle">최신 상태</text><path class="d-edge dash" d="M351,414 L133,414" marker-end="url(#ah-1s)"/>
-
+      
       <text class="d-elabel" x="242" y="407" text-anchor="middle">덮어쓰기면 차단</text>
   </svg></div></div>
             </section>
@@ -451,20 +231,20 @@
           </div>
           <div class="car-toast" role="status" hidden></div>
         </div>
-
+        
         <dl class="stats"><div><dt>89 / 100</dt><dd>최근 티켓 중 종료 · 검수 단계까지 진행</dd></div><div><dt>4명</dt><dd>설치부터 막히던 현업 기획자</dd></div><div><dt>2개 OS</dt><dd>맥과 윈도우에서 같게 동작</dd></div><div><dt>권한 검사</dt><dd>윈도우에서 실행 권한이 빠져 훅이 멈춘 사고 뒤 추가</dd></div></dl>
       </div>
-      <p class="stack">Claude Code · Git hooks · Python · Node.js</p>
+      <p class="stack">Claude Code · Git hooks · Python · Node.js · 서브에이전트</p>
     </article>
-    <article class="work">
+    <article class="work" id="case-2">
       <div class="work-head">
         <span class="num">02</span>
-        <h3>기존 CMS 로직을 유지하며 사용자 에이전트와 연결</h3>
-        <p class="work-meta">CMS 에이전트 도구화 (MCP) · 비상교육 · 설계 · 구현 · 2026.11 ~ 진행 중</p>
+        <h3>CMS 에이전트 도구화 (MCP)</h3>
+        <p class="work-meta">비상교육 · 설계 · 구현 · 2026.11 ~ 진행 중</p>
       </div>
-      <p class="work-lead">기존 로직에 선언을 추가해 도구로 노출하고, 로그인한 CMS 탭을 웹소켓으로 연결했습니다. 변경·삭제·배포·파일 전송에는 사용자 승인 지점을 뒀습니다. 화면 도구 약 2,700개와 API 도구 약 300개를 구성했습니다. 수치는 연결한 도구의 규모입니다.</p>
+      <p class="work-lead">CMS에 로그인한 사용자가 자기 에이전트를 붙여 메뉴 이동, 화면 읽기, 조회, 등록을 자연어로 시킵니다.</p>
       <div class="sheet">
-
+        
         <div class="carousel" id="case-2-figs" data-carousel role="region" aria-roledescription="carousel" aria-label="CMS 에이전트 도구화 (MCP) 그림">
           <div class="car-track" tabindex="0">
             <section class="car-slide" role="group" aria-roledescription="slide" aria-label="1 / 2 구조도">
@@ -477,23 +257,23 @@
     <path class="d-edge" d="M156,68 L200,68" marker-end="url(#ah-2l)"/><path class="d-edge" d="M340,68 L384,68" marker-end="url(#ah-2l)"/><path class="d-edge" d="M524,68 L568,68" marker-end="url(#ah-2l)" marker-start="url(#ah-2l)"/><path class="d-edge" d="M638,100 L638,160" marker-end="url(#ah-2l)"/><path class="d-edge dash" d="M568,192 L524,192" marker-end="url(#ah-2l)"/>
     <g>
       <rect class="d-node" x="16" y="36" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="86" y="74" text-anchor="middle">사용자</text>
     </g><g>
       <rect class="d-node" x="200" y="36" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="270" y="74" text-anchor="middle">에이전트</text>
     </g><g>
       <rect class="d-node" x="384" y="36" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="454" y="74" text-anchor="middle">플러그인</text>
     </g><g>
       <rect class="d-node" x="568" y="36" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="638" y="74" text-anchor="middle">CMS 탭</text>
     </g><g>
       <rect class="d-node" x="568" y="160" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="638" y="189" text-anchor="middle">도구 약</text><text class="d-label big" x="638" y="209" text-anchor="middle">3,000개</text>
     </g><g>
       <rect class="d-node hl" x="384" y="160" width="140" height="64" rx="10"/>
@@ -508,23 +288,23 @@
     <path class="d-edge" d="M76,100 L76,160" marker-end="url(#ah-2p)"/><path class="d-edge" d="M76,224 L76,284" marker-end="url(#ah-2p)"/><path class="d-edge" d="M76,348 L76,408" marker-end="url(#ah-2p)" marker-start="url(#ah-2p)"/><path class="d-edge" d="M136,440 L168,440" marker-end="url(#ah-2p)"/><path class="d-edge dash" d="M228,408 L228,348" marker-end="url(#ah-2p)"/>
     <g>
       <rect class="d-node" x="16" y="36" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="76" y="74" text-anchor="middle">사용자</text>
     </g><g>
       <rect class="d-node" x="16" y="160" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="76" y="198" text-anchor="middle">에이전트</text>
     </g><g>
       <rect class="d-node" x="16" y="284" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="76" y="322" text-anchor="middle">플러그인</text>
     </g><g>
       <rect class="d-node" x="16" y="408" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="76" y="446" text-anchor="middle">CMS 탭</text>
     </g><g>
       <rect class="d-node" x="168" y="408" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="228" y="437" text-anchor="middle">도구 약</text><text class="d-label big" x="228" y="457" text-anchor="middle">3,000개</text>
     </g><g>
       <rect class="d-node hl" x="168" y="284" width="120" height="64" rx="10"/>
@@ -540,31 +320,31 @@
     <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-2)"/><text class="d-elabel" x="226" y="79" text-anchor="middle">자연어</text><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-2)"/><path class="d-edge" d="M662,86 L726,86" marker-end="url(#ah-2)" marker-start="url(#ah-2)"/><text class="d-elabel" x="694" y="79" text-anchor="middle">WebSocket</text><path class="d-edge" d="M811,128 L811,180" marker-end="url(#ah-2)"/><path class="d-edge dash" d="M726,222 L662,222" marker-end="url(#ah-2)"/>
     <g>
       <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(164 55) scale(0.75)"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g>
       <text class="d-label" x="38" y="76">사용자</text>
       <text class="d-sub" x="38" y="98">CMS 로그인 후</text><text class="d-sub" x="38" y="114">자연어로 지시</text>
     </g><g>
       <rect class="d-node" x="258" y="44" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(398 55) scale(0.75)"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
       <text class="d-label" x="272" y="76">에이전트</text>
       <text class="d-sub" x="272" y="98">사용자가 붙인</text><text class="d-sub" x="272" y="114">자기 에이전트</text>
     </g><g>
       <rect class="d-node" x="492" y="44" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(632 55) scale(0.75)"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/></g>
       <text class="d-label" x="506" y="76">플러그인</text>
       <text class="d-sub" x="506" y="98">연결 코드 ·</text><text class="d-sub" x="506" y="114">상호 증명</text>
     </g><g>
       <rect class="d-node" x="726" y="44" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(866 55) scale(0.75)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></g>
       <text class="d-label" x="740" y="76">CMS 탭</text>
       <text class="d-sub" x="740" y="98">화면에서</text><text class="d-sub" x="740" y="114">도구 등록</text>
     </g><g>
       <rect class="d-node" x="726" y="180" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(866 191) scale(0.75)"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></g>
       <text class="d-label" x="740" y="212">도구 약 3,000개</text>
       <text class="d-sub" x="740" y="234">화면 조작 약 2,700</text><text class="d-sub" x="740" y="250">API 약 300</text>
@@ -591,21 +371,21 @@
       <text class="d-label" x="787" y="41" text-anchor="middle">CMS 탭</text>
       <line class="d-life" x1="787" y1="56" x2="787" y2="444"/><rect class="d-group" x="24" y="282" width="872" height="100" rx="10"/>
       <text class="d-glabel" x="36" y="297">쓰기 · 삭제 · 배포 · 파일 전송만</text><path class="d-edge" d="M133,92 L351,92" marker-end="url(#ah-2s)"/>
-
+      
       <text class="d-elabel" x="242" y="85" text-anchor="middle">자연어로 지시</text><path class="d-edge" d="M351,138 L569,138" marker-end="url(#ah-2s)"/>
-
+      
       <text class="d-elabel" x="460" y="131" text-anchor="middle">도구 호출</text><path class="d-edge" d="M569,184 L787,184" marker-end="url(#ah-2s)"/>
-
+      
       <text class="d-elabel" x="678" y="177" text-anchor="middle">연결 코드</text><path class="d-edge dash strong" d="M787,230 L569,230" marker-end="url(#ah-2s)"/>
       <rect class="d-mark" x="629.8" y="218" width="96.39999999999999" height="7" rx="2"/>
       <text class="d-elabel nohalo" x="678" y="223" text-anchor="middle">상호 증명 (양쪽)</text><path class="d-edge" d="M569,276 L787,276" marker-end="url(#ah-2s)"/>
-
+      
       <text class="d-elabel" x="678" y="269" text-anchor="middle">도구 실행 요청</text><path class="d-edge" d="M787,322 L133,322" marker-end="url(#ah-2s)"/>
-
+      
       <text class="d-elabel" x="460" y="315" text-anchor="middle">사람 승인 요청</text><path class="d-edge dash" d="M133,368 L787,368" marker-end="url(#ah-2s)"/>
-
+      
       <text class="d-elabel" x="460" y="361" text-anchor="middle">승인</text><path class="d-edge dash" d="M787,414 L569,414" marker-end="url(#ah-2s)"/>
-
+      
       <text class="d-elabel" x="678" y="407" text-anchor="middle">결과</text>
   </svg></div></div>
             </section>
@@ -623,20 +403,364 @@
           </div>
           <div class="car-toast" role="status" hidden></div>
         </div>
-
+        
         <dl class="stats"><div><dt>약 2,700</dt><dd>화면 조작 도구</dd></div><div><dt>약 300</dt><dd>API 도구</dd></div><div><dt>선언만</dt><dd>기존 로직 수정 없이 도구 등록</dd></div><div><dt>사람 승인</dt><dd>쓰기 · 삭제 · 배포 · 파일 전송</dd></div><div><dt>결함 수정</dt><dd>다른 프로그램이 연결 코드를 우회할 수 있던 문제를 상호 증명으로 차단</dd></div></dl>
       </div>
       <p class="stack">React 19 · TypeScript · MCP · WebSocket</p>
     </article>
-    <article class="work">
+    <article class="work" id="case-3">
+      <div class="work-head">
+        <span class="num">03</span>
+        <h3>webmcp-gate</h3>
+        <p class="work-meta">개인 오픈소스 · 설계 · 구현 · 2026.11 ~ · <a href="https://github.com/hon2be/webmcp-gate">저장소</a></p>
+      </div>
+      <p class="work-lead">로그인한 웹앱 탭의 도구를 Claude Code · Codex 같은 MCP 에이전트가 쓰게 합니다. 이때 위험한 작업은 에이전트가 아니라 사람이 페이지에서 승인하고, 브라우저 확장은 필요 없습니다. 또한 특정 서비스에 묶이지 않는 범용 구현으로 다시 설계했습니다.</p>
+      <div class="sheet">
+        
+        <div class="carousel" id="case-3-figs" data-carousel role="region" aria-roledescription="carousel" aria-label="webmcp-gate 그림">
+          <div class="car-track" tabindex="0">
+            <section class="car-slide" role="group" aria-roledescription="slide" aria-label="1 / 2 구조도">
+              <h4 class="car-h"><span class="car-no">1 / 2 · </span>구조도 <small class="full-only">에이전트가 로컬 중계기와 웹소켓을 거쳐 로그인한 탭의 도구를 쓰는 구조</small></h4>
+              <div class="car-body v-brief"><div class="diagram"><svg class="diagram-svg brief d-land" style="max-width:540px" viewBox="0 0 540 240" role="img" aria-label="에이전트가 로컬 중계기와 웹소켓을 거쳐 로그인한 탭의 도구를 쓰는 구조">
+    <defs><marker id="ah-3l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <rect class="d-group" x="2" y="6" width="352" height="232" rx="12"/>
+      <text class="d-glabel big" x="14" y="24">내 PC</text><rect class="d-group" x="370" y="6" width="168" height="232" rx="12"/>
+      <text class="d-glabel big" x="382" y="24">브라우저</text>
+    <path class="d-edge" d="M156,68 L200,68" marker-end="url(#ah-3l)"/><path class="d-edge" d="M340,68 L384,68" marker-end="url(#ah-3l)" marker-start="url(#ah-3l)"/><path class="d-edge dash" d="M270,160 L270,100" marker-end="url(#ah-3l)"/><path class="d-edge dash" d="M454,100 L454,160" marker-end="url(#ah-3l)"/>
+    <g>
+      <rect class="d-node" x="16" y="36" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="86" y="74" text-anchor="middle">MCP 에이전트</text>
+    </g><g>
+      <rect class="d-node" x="200" y="36" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="270" y="74" text-anchor="middle">로컬 중계기</text>
+    </g><g>
+      <rect class="d-node" x="384" y="36" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="454" y="74" text-anchor="middle">로그인한 탭</text>
+    </g><g>
+      <rect class="d-node hl" x="200" y="160" width="140" height="64" rx="10"/>
+      <rect class="d-mark" x="232.6" y="189" width="74.8" height="11" rx="2"/>
+      <text class="d-label big" x="270" y="198" text-anchor="middle">연결 코드</text>
+    </g><g>
+      <rect class="d-node" x="384" y="160" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="454" y="198" text-anchor="middle">사람 승인</text>
+    </g>
+  </svg><svg class="diagram-svg brief d-port" style="max-width:304px" viewBox="0 0 304 364" role="img" aria-label="에이전트가 로컬 중계기와 웹소켓을 거쳐 로그인한 탭의 도구를 쓰는 구조">
+    <defs><marker id="ah-3p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <rect class="d-group" x="2" y="6" width="300" height="232" rx="12"/>
+      <text class="d-glabel big" x="14" y="24">내 PC</text><rect class="d-group" x="2" y="254" width="300" height="108" rx="12"/>
+      <text class="d-glabel big" x="14" y="272">브라우저</text>
+    <path class="d-edge" d="M76,100 L76,160" marker-end="url(#ah-3p)"/><path class="d-edge" d="M76,224 L76,284" marker-end="url(#ah-3p)" marker-start="url(#ah-3p)"/><path class="d-edge dash" d="M168,192 L136,192" marker-end="url(#ah-3p)"/><path class="d-edge dash" d="M136,316 L168,316" marker-end="url(#ah-3p)"/>
+    <g>
+      <rect class="d-node" x="16" y="36" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="76" y="74" text-anchor="middle">MCP 에이전트</text>
+    </g><g>
+      <rect class="d-node" x="16" y="160" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="76" y="198" text-anchor="middle">로컬 중계기</text>
+    </g><g>
+      <rect class="d-node" x="16" y="284" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="76" y="322" text-anchor="middle">로그인한 탭</text>
+    </g><g>
+      <rect class="d-node hl" x="168" y="160" width="120" height="64" rx="10"/>
+      <rect class="d-mark" x="190.6" y="189" width="74.8" height="11" rx="2"/>
+      <text class="d-label big" x="228" y="198" text-anchor="middle">연결 코드</text>
+    </g><g>
+      <rect class="d-node" x="168" y="284" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="228" y="322" text-anchor="middle">사람 승인</text>
+    </g>
+  </svg></div></div>
+              <div class="car-body v-full"><div class="diagram"><svg class="diagram-svg" viewBox="0 0 686 288" role="img" aria-label="에이전트가 로컬 중계기와 웹소켓을 거쳐 로그인한 탭의 도구를 쓰는 구조">
+    <defs><marker id="ah-3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <rect class="d-group" x="10" y="10" width="432" height="268" rx="12"/>
+      <text class="d-glabel" x="22" y="29">내 PC</text><rect class="d-group" x="478" y="10" width="198" height="268" rx="12"/>
+      <text class="d-glabel" x="490" y="29">브라우저</text>
+    <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-3)"/><text class="d-elabel" x="226" y="79" text-anchor="middle">MCP · stdio</text><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-3)" marker-start="url(#ah-3)"/><text class="d-elabel" x="460" y="79" text-anchor="middle">WebSocket</text><path class="d-edge dash" d="M343,180 L343,128" marker-end="url(#ah-3)"/><path class="d-edge dash" d="M577,128 L577,180" marker-end="url(#ah-3)"/>
+    <g>
+      <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(164 55) scale(0.75)"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
+      <text class="d-label" x="38" y="76">MCP 에이전트</text>
+      <text class="d-sub" x="38" y="98">Claude Code · Codex</text><text class="d-sub" x="38" y="114">아무 MCP 클라이언트</text>
+    </g><g>
+      <rect class="d-node" x="258" y="44" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(398 55) scale(0.75)"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/></g>
+      <text class="d-label" x="272" y="76">로컬 중계기</text>
+      <text class="d-sub" x="272" y="98">127.0.0.1만 열고</text><text class="d-sub" x="272" y="114">stdio로 MCP 응답</text>
+    </g><g>
+      <rect class="d-node" x="492" y="44" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(632 55) scale(0.75)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></g>
+      <text class="d-label" x="506" y="76">로그인한 탭</text>
+      <text class="d-sub" x="506" y="98">클라이언트로</text><text class="d-sub" x="506" y="114">도구 등록</text>
+    </g><g>
+      <rect class="d-node hl" x="258" y="180" width="170" height="84" rx="10"/>
+      <rect class="d-mark" x="270" y="203" width="68.35" height="10" rx="2"/>
+      <g class="d-icon" transform="translate(398 191) scale(0.75)"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
+      <text class="d-label" x="272" y="212">연결 코드</text>
+      <text class="d-sub" x="272" y="234">보내지 않고</text><text class="d-sub" x="272" y="250">양쪽이 아는지만 증명</text>
+    </g><g>
+      <rect class="d-node" x="492" y="180" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(632 191) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></g>
+      <text class="d-label" x="506" y="212">사람 승인</text>
+      <text class="d-sub" x="506" y="234">위험한 호출은</text><text class="d-sub" x="506" y="250">페이지에서 승인</text>
+    </g>
+  </svg></div></div>
+            </section><section class="car-slide" role="group" aria-roledescription="slide" aria-label="2 / 2 시퀀스">
+              <h4 class="car-h"><span class="car-no">2 / 2 · </span>시퀀스 <small>에이전트가 탭의 도구를 실행하는 순서</small></h4>
+              <div class="car-body v-brief"><div class="detail-body"><ol class="steps" aria-label="에이전트가 탭의 도구를 실행하는 순서"><li class=""><span class="st-n">1</span><span class="st-who">에이전트 <i aria-hidden="true">→</i> 중계기</span><span class="st-what">status 호출</span></li><li class="back"><span class="st-n">2</span><span class="st-who">중계기 <i aria-hidden="true">⇢</i> 에이전트</span><span class="st-what">연결 문자열</span></li><li class=""><span class="st-n">3</span><span class="st-who">사람 <i aria-hidden="true">→</i> 탭</span><span class="st-what">문자열 붙여넣기 · Connect</span></li><li class=""><span class="st-n">4</span><span class="st-who">탭 <i aria-hidden="true">→</i> 중계기</span><span class="st-what">연결 + 증명</span></li><li class="back hl"><span class="st-n">5</span><span class="st-who">중계기 <i aria-hidden="true">⇢</i> 탭</span><span class="st-what"><mark>상호 증명 (코드는 안 보냄)</mark></span></li><li class=""><span class="st-n">6</span><span class="st-who">에이전트 <i aria-hidden="true">→</i> 중계기</span><span class="st-what">call (삭제 등)</span></li><li class=""><span class="st-n">7</span><span class="st-who">중계기 <i aria-hidden="true">→</i> 탭</span><span class="st-what">도구 실행 요청</span></li><li class="st-cap" aria-hidden="true">위험한 호출만</li><li class="in"><span class="st-n">8</span><span class="st-who">탭 <i aria-hidden="true">→</i> 사람</span><span class="st-what">사람 승인 요청</span></li><li class="back in"><span class="st-n">9</span><span class="st-who">사람 <i aria-hidden="true">⇢</i> 탭</span><span class="st-what">승인</span></li><li class="back hl"><span class="st-n">10</span><span class="st-who">탭 <i aria-hidden="true">⇢</i> 중계기</span><span class="st-what"><mark>아직 유효한지 재확인 후 결과</mark></span></li></ol></div></div>
+              <div class="car-body v-full"><div class="detail-body"><svg class="diagram-svg" viewBox="0 0 920 544" role="img" aria-label="에이전트가 탭의 도구를 실행하는 순서">
+    <defs><marker id="ah-3s" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <rect class="d-node" x="58" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="133" y="41" text-anchor="middle">에이전트</text>
+      <line class="d-life" x1="133" y1="56" x2="133" y2="536"/><rect class="d-node" x="276" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="351" y="41" text-anchor="middle">중계기</text>
+      <line class="d-life" x1="351" y1="56" x2="351" y2="536"/><rect class="d-node" x="494" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="569" y="41" text-anchor="middle">탭</text>
+      <line class="d-life" x1="569" y1="56" x2="569" y2="536"/><rect class="d-node" x="712" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="787" y="41" text-anchor="middle">사람</text>
+      <line class="d-life" x1="787" y1="56" x2="787" y2="536"/><rect class="d-group" x="24" y="374" width="872" height="100" rx="10"/>
+      <text class="d-glabel" x="36" y="389">위험한 호출만</text><path class="d-edge" d="M133,92 L351,92" marker-end="url(#ah-3s)"/>
+      
+      <text class="d-elabel" x="242" y="85" text-anchor="middle">status 호출</text><path class="d-edge dash" d="M351,138 L133,138" marker-end="url(#ah-3s)"/>
+      
+      <text class="d-elabel" x="242" y="131" text-anchor="middle">연결 문자열</text><path class="d-edge" d="M787,184 L569,184" marker-end="url(#ah-3s)"/>
+      
+      <text class="d-elabel" x="678" y="177" text-anchor="middle">문자열 붙여넣기 · Connect</text><path class="d-edge" d="M569,230 L351,230" marker-end="url(#ah-3s)"/>
+      
+      <text class="d-elabel" x="460" y="223" text-anchor="middle">연결 + 증명</text><path class="d-edge dash strong" d="M351,276 L569,276" marker-end="url(#ah-3s)"/>
+      <rect class="d-mark" x="384.2" y="264" width="151.60000000000002" height="7" rx="2"/>
+      <text class="d-elabel nohalo" x="460" y="269" text-anchor="middle">상호 증명 (코드는 안 보냄)</text><path class="d-edge" d="M133,322 L351,322" marker-end="url(#ah-3s)"/>
+      
+      <text class="d-elabel" x="242" y="315" text-anchor="middle">call (삭제 등)</text><path class="d-edge" d="M351,368 L569,368" marker-end="url(#ah-3s)"/>
+      
+      <text class="d-elabel" x="460" y="361" text-anchor="middle">도구 실행 요청</text><path class="d-edge" d="M569,414 L787,414" marker-end="url(#ah-3s)"/>
+      
+      <text class="d-elabel" x="678" y="407" text-anchor="middle">사람 승인 요청</text><path class="d-edge dash" d="M787,460 L569,460" marker-end="url(#ah-3s)"/>
+      
+      <text class="d-elabel" x="678" y="453" text-anchor="middle">승인</text><path class="d-edge dash strong" d="M569,506 L351,506" marker-end="url(#ah-3s)"/>
+      <rect class="d-mark" x="378.8" y="494" width="162.4" height="7" rx="2"/>
+      <text class="d-elabel nohalo" x="460" y="499" text-anchor="middle">아직 유효한지 재확인 후 결과</text>
+  </svg></div></div>
+            </section>
+          </div>
+          <div class="car-nav" hidden>
+            <div class="car-ctl">
+              <button type="button" class="car-btn" data-dir="-1" aria-label="이전 그림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <div class="car-dots"><button type="button" class="car-dot" aria-label="1번째 그림 · 구조도" aria-current="true"></button><button type="button" class="car-dot" aria-label="2번째 그림 · 시퀀스" aria-current="false"></button></div>
+              <button type="button" class="car-btn" data-dir="1" aria-label="다음 그림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+            <div class="car-mode" role="group" aria-label="보기 방식">
+              <button type="button" class="car-m" data-mode="normal" aria-pressed="true">일반 보기</button>
+              <button type="button" class="car-m" data-mode="full" aria-pressed="false">전체 화면</button>
+            </div>
+          </div>
+          <div class="car-toast" role="status" hidden></div>
+        </div>
+        
+        <dl class="stats"><div><dt>3개</dt><dd>npm 패키지 (protocol · client · server)</dd></div><div><dt>Node 20 · 22 · 24</dt><dd>CI로 세 버전에서 확인</dd></div><div><dt>코드 미전송</dt><dd>연결 코드를 보내지 않고 양쪽이 아는지만 상호 증명</dd></div><div><dt>개별 허용</dt><dd>origin은 하나씩 적고, 와일드카드와 끄는 스위치는 없음</dd></div><div><dt>A</dt><dd>Glama 도구 정의 품질 평가 (3.6/5.0)</dd></div></dl>
+      </div>
+      <p class="stack">TypeScript · Node.js · WebSocket · MCP · HMAC-SHA256</p>
+    </article>
+    <article class="work" id="case-4">
+      <div class="work-head">
+        <span class="num">04</span>
+        <h3>웹앱 생성기 (v-dynamic-generator)</h3>
+        <p class="work-meta">개인 프로젝트 · 비공개 저장소 · 설계 · 구현 · 2026.09 ~</p>
+      </div>
+      <p class="work-lead">자연어 요구를 React · Vue · Svelte 웹앱으로 만들고, 미리보기에서 요소를 점찍어 대화로 고쳐 갑니다. 이때 모델이 쓴 코드는 타입 · 린트 · 실제 브라우저 행동 검사를 통과해야 공개되고, 실패는 사례로 남겨 더 이른 결정론 단계로 옮깁니다.</p>
+      <div class="sheet">
+        
+        <div class="carousel" id="case-4-figs" data-carousel role="region" aria-roledescription="carousel" aria-label="웹앱 생성기 (v-dynamic-generator) 그림">
+          <div class="car-track" tabindex="0">
+            <section class="car-slide" role="group" aria-roledescription="slide" aria-label="1 / 2 구조도">
+              <h4 class="car-h"><span class="car-no">1 / 2 · </span>구조도 <small class="full-only">요구가 앱이 되고, 모델의 답이 결정론 게이트를 지나야 공개되는 구조</small></h4>
+              <div class="car-body v-brief"><div class="diagram"><svg class="diagram-svg brief d-land" style="max-width:724px" viewBox="0 0 724 198" role="img" aria-label="요구가 앱이 되고, 모델의 답이 결정론 게이트를 지나야 공개되는 구조">
+    <defs><marker id="ah-4l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    
+    <path class="d-edge" d="M156,46 L200,46" marker-end="url(#ah-4l)"/><path class="d-edge" d="M340,46 L384,46" marker-end="url(#ah-4l)"/><path class="d-edge" d="M454,78 L454,118" marker-end="url(#ah-4l)"/><path class="d-edge" d="M524,150 L568,150" marker-end="url(#ah-4l)"/><path class="d-edge" d="M638,118 L638,78" marker-end="url(#ah-4l)"/><path class="d-edge dash" d="M384,150 L340,150" marker-end="url(#ah-4l)"/>
+    <g>
+      <rect class="d-node" x="16" y="14" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="86" y="52" text-anchor="middle">요구</text>
+    </g><g>
+      <rect class="d-node" x="200" y="14" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="270" y="52" text-anchor="middle">계획 · 명세</text>
+    </g><g>
+      <rect class="d-node" x="384" y="14" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="454" y="52" text-anchor="middle">코드 작성</text>
+    </g><g>
+      <rect class="d-node hl" x="384" y="118" width="140" height="64" rx="10"/>
+      <rect class="d-mark" x="400.6" y="147" width="106.8" height="11" rx="2"/>
+      <text class="d-label big" x="454" y="156" text-anchor="middle">결정론 게이트</text>
+    </g><g>
+      <rect class="d-node" x="568" y="118" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="638" y="156" text-anchor="middle">브라우저 실행</text>
+    </g><g>
+      <rect class="d-node" x="200" y="118" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="270" y="156" text-anchor="middle">실패 원장</text>
+    </g><g>
+      <rect class="d-node" x="568" y="14" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="638" y="52" text-anchor="middle">공개 리비전</text>
+    </g>
+  </svg><svg class="diagram-svg brief d-port" style="max-width:296px" viewBox="0 0 296 406" role="img" aria-label="요구가 앱이 되고, 모델의 답이 결정론 게이트를 지나야 공개되는 구조">
+    <defs><marker id="ah-4p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    
+    <path class="d-edge" d="M76,78 L76,118" marker-end="url(#ah-4p)"/><path class="d-edge" d="M76,182 L76,222" marker-end="url(#ah-4p)"/><path class="d-edge" d="M136,254 L160,254" marker-end="url(#ah-4p)"/><path class="d-edge" d="M220,286 L220,326" marker-end="url(#ah-4p)"/><path class="d-edge" d="M160,358 L136,358" marker-end="url(#ah-4p)"/><path class="d-edge dash" d="M220,222 L220,182" marker-end="url(#ah-4p)"/>
+    <g>
+      <rect class="d-node" x="16" y="14" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="76" y="52" text-anchor="middle">요구</text>
+    </g><g>
+      <rect class="d-node" x="16" y="118" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="76" y="156" text-anchor="middle">계획 · 명세</text>
+    </g><g>
+      <rect class="d-node" x="16" y="222" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="76" y="260" text-anchor="middle">코드 작성</text>
+    </g><g>
+      <rect class="d-node hl" x="160" y="222" width="120" height="64" rx="10"/>
+      <rect class="d-mark" x="166.6" y="251" width="106.8" height="11" rx="2"/>
+      <text class="d-label big" x="220" y="260" text-anchor="middle">결정론 게이트</text>
+    </g><g>
+      <rect class="d-node" x="160" y="326" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="220" y="364" text-anchor="middle">브라우저 실행</text>
+    </g><g>
+      <rect class="d-node" x="160" y="118" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="220" y="156" text-anchor="middle">실패 원장</text>
+    </g><g>
+      <rect class="d-node" x="16" y="326" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="76" y="364" text-anchor="middle">공개 리비전</text>
+    </g>
+  </svg></div></div>
+              <div class="car-body v-full"><div class="diagram"><svg class="diagram-svg" viewBox="0 0 920 288" role="img" aria-label="요구가 앱이 되고, 모델의 답이 결정론 게이트를 지나야 공개되는 구조">
+    <defs><marker id="ah-4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    
+    <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-4)"/><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-4)"/><path class="d-edge" d="M577,128 L577,180" marker-end="url(#ah-4)"/><path class="d-edge" d="M662,222 L726,222" marker-end="url(#ah-4)"/><path class="d-edge" d="M811,180 L811,128" marker-end="url(#ah-4)"/><path class="d-edge dash" d="M492,222 L428,222" marker-end="url(#ah-4)"/><text class="d-elabel" x="460" y="215" text-anchor="middle">실패</text>
+    <g>
+      <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(164 55) scale(0.75)"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g>
+      <text class="d-label" x="38" y="76">요구</text>
+      <text class="d-sub" x="38" y="98">대화 · 미리보기에서</text><text class="d-sub" x="38" y="114">점찍은 요소</text>
+    </g><g>
+      <rect class="d-node" x="258" y="44" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(398 55) scale(0.75)"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></g>
+      <text class="d-label" x="272" y="76">계획 · 명세</text>
+      <text class="d-sub" x="272" y="98">모델은 의도만</text><text class="d-sub" x="272" y="114">구조는 코드가 파생</text>
+    </g><g>
+      <rect class="d-node" x="492" y="44" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(632 55) scale(0.75)"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></g>
+      <text class="d-label" x="506" y="76">코드 작성</text>
+      <text class="d-sub" x="506" y="98">스텁의 빈칸 · 수정은</text><text class="d-sub" x="506" y="114">기존 코드를 기준으로</text>
+    </g><g>
+      <rect class="d-node hl" x="492" y="180" width="170" height="84" rx="10"/>
+      <rect class="d-mark" x="504" y="203" width="97.35" height="10" rx="2"/>
+      <g class="d-icon" transform="translate(632 191) scale(0.75)"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
+      <text class="d-label" x="506" y="212">결정론 게이트</text>
+      <text class="d-sub" x="506" y="234">타입 · 린트 · 계약</text><text class="d-sub" x="506" y="250">자동 수정 · 거부권</text>
+    </g><g>
+      <rect class="d-node" x="726" y="180" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(866 191) scale(0.75)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></g>
+      <text class="d-label" x="740" y="212">브라우저 실행</text>
+      <text class="d-sub" x="740" y="234">행동 모델(XState)을</text><text class="d-sub" x="740" y="250">Playwright로 확인</text>
+    </g><g>
+      <rect class="d-node" x="258" y="180" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(398 191) scale(0.75)"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+      <text class="d-label" x="272" y="212">실패 원장</text>
+      <text class="d-sub" x="272" y="234">실패를 가장 이른</text><text class="d-sub" x="272" y="250">결정론 자리로</text>
+    </g><g>
+      <rect class="d-node" x="726" y="44" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(866 55) scale(0.75)"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></g>
+      <text class="d-label" x="740" y="76">공개 리비전</text>
+      <text class="d-sub" x="740" y="98">검증된 것만</text><text class="d-sub" x="740" y="114">미리보기 공개</text>
+    </g>
+  </svg></div></div>
+            </section><section class="car-slide" role="group" aria-roledescription="slide" aria-label="2 / 2 시퀀스">
+              <h4 class="car-h"><span class="car-no">2 / 2 · </span>시퀀스 <small>점찍은 요소를 고치는 순서</small></h4>
+              <div class="car-body v-brief"><div class="detail-body"><ol class="steps" aria-label="점찍은 요소를 고치는 순서"><li class=""><span class="st-n">1</span><span class="st-who">사용자 <i aria-hidden="true">→</i> 생성기</span><span class="st-what">요청 + 점찍은 요소 ①②</span></li><li class=""><span class="st-n">2</span><span class="st-who">생성기 <i aria-hidden="true">→</i> 모델</span><span class="st-what">후보 목록 중에서만 대상 고르기</span></li><li class="back"><span class="st-n">3</span><span class="st-who">모델 <i aria-hidden="true">⇢</i> 생성기</span><span class="st-what">수정 의도</span></li><li class=""><span class="st-n">4</span><span class="st-who">생성기 <i aria-hidden="true">→</i> 모델</span><span class="st-what">현재 코드 + 지킬 요구</span></li><li class="back"><span class="st-n">5</span><span class="st-who">모델 <i aria-hidden="true">⇢</i> 생성기</span><span class="st-what">고친 코드 + 변경 명세</span></li><li class=""><span class="st-n">6</span><span class="st-who">생성기 <i aria-hidden="true">→</i> 검사</span><span class="st-what">타입 · 린트 · 행동 검사</span></li><li class="st-cap" aria-hidden="true">실패할 때만</li><li class="back hl in"><span class="st-n">7</span><span class="st-who">검사 <i aria-hidden="true">⇢</i> 생성기</span><span class="st-what"><mark>실패 진단</mark></span></li><li class="in"><span class="st-n">8</span><span class="st-who">생성기 <i aria-hidden="true">→</i> 모델</span><span class="st-what">원인 후보 파일만 다시 고치기</span></li><li class="back"><span class="st-n">9</span><span class="st-who">생성기 <i aria-hidden="true">⇢</i> 사용자</span><span class="st-what">검증된 리비전 공개</span></li></ol></div></div>
+              <div class="car-body v-full"><div class="detail-body"><svg class="diagram-svg" viewBox="0 0 920 498" role="img" aria-label="점찍은 요소를 고치는 순서">
+    <defs><marker id="ah-4s" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    <rect class="d-node" x="58" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="133" y="41" text-anchor="middle">사용자</text>
+      <line class="d-life" x1="133" y1="56" x2="133" y2="490"/><rect class="d-node" x="276" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="351" y="41" text-anchor="middle">생성기</text>
+      <line class="d-life" x1="351" y1="56" x2="351" y2="490"/><rect class="d-node" x="494" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="569" y="41" text-anchor="middle">모델</text>
+      <line class="d-life" x1="569" y1="56" x2="569" y2="490"/><rect class="d-node" x="712" y="16" width="150" height="40" rx="10"/>
+      <text class="d-label" x="787" y="41" text-anchor="middle">검사</text>
+      <line class="d-life" x1="787" y1="56" x2="787" y2="490"/><rect class="d-group" x="24" y="328" width="872" height="100" rx="10"/>
+      <text class="d-glabel" x="36" y="343">실패할 때만</text><path class="d-edge" d="M133,92 L351,92" marker-end="url(#ah-4s)"/>
+      
+      <text class="d-elabel" x="242" y="85" text-anchor="middle">요청 + 점찍은 요소 ①②</text><path class="d-edge" d="M351,138 L569,138" marker-end="url(#ah-4s)"/>
+      
+      <text class="d-elabel" x="460" y="131" text-anchor="middle">후보 목록 중에서만 대상 고르기</text><path class="d-edge dash" d="M569,184 L351,184" marker-end="url(#ah-4s)"/>
+      
+      <text class="d-elabel" x="460" y="177" text-anchor="middle">수정 의도</text><path class="d-edge" d="M351,230 L569,230" marker-end="url(#ah-4s)"/>
+      
+      <text class="d-elabel" x="460" y="223" text-anchor="middle">현재 코드 + 지킬 요구</text><path class="d-edge dash" d="M569,276 L351,276" marker-end="url(#ah-4s)"/>
+      
+      <text class="d-elabel" x="460" y="269" text-anchor="middle">고친 코드 + 변경 명세</text><path class="d-edge" d="M351,322 L787,322" marker-end="url(#ah-4s)"/>
+      
+      <text class="d-elabel" x="569" y="315" text-anchor="middle">타입 · 린트 · 행동 검사</text><path class="d-edge dash strong" d="M787,368 L351,368" marker-end="url(#ah-4s)"/>
+      <rect class="d-mark" x="541.2" y="356" width="55.599999999999994" height="7" rx="2"/>
+      <text class="d-elabel nohalo" x="569" y="361" text-anchor="middle">실패 진단</text><path class="d-edge" d="M351,414 L569,414" marker-end="url(#ah-4s)"/>
+      
+      <text class="d-elabel" x="460" y="407" text-anchor="middle">원인 후보 파일만 다시 고치기</text><path class="d-edge dash" d="M351,460 L133,460" marker-end="url(#ah-4s)"/>
+      
+      <text class="d-elabel" x="242" y="453" text-anchor="middle">검증된 리비전 공개</text>
+  </svg></div></div>
+            </section>
+          </div>
+          <div class="car-nav" hidden>
+            <div class="car-ctl">
+              <button type="button" class="car-btn" data-dir="-1" aria-label="이전 그림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <div class="car-dots"><button type="button" class="car-dot" aria-label="1번째 그림 · 구조도" aria-current="true"></button><button type="button" class="car-dot" aria-label="2번째 그림 · 시퀀스" aria-current="false"></button></div>
+              <button type="button" class="car-btn" data-dir="1" aria-label="다음 그림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+            <div class="car-mode" role="group" aria-label="보기 방식">
+              <button type="button" class="car-m" data-mode="normal" aria-pressed="true">일반 보기</button>
+              <button type="button" class="car-m" data-mode="full" aria-pressed="false">전체 화면</button>
+            </div>
+          </div>
+          <div class="car-toast" role="status" hidden></div>
+        </div>
+        
+        <dl class="stats"><div><dt>3개</dt><dd>React · Vue · Svelte에 같은 계약으로 생성</dd></div><div><dt>결정론 먼저</dt><dd>계약 · 스텁 · 자동 수정은 코드가, 모델은 빈칸과 의도만</dd></div><div><dt>19% → 85%</dt><dd>덧붙이는 수정에서 원래 코드가 남는 비율 (칸반 한 건 실측, 기존 코드 기준 수정)</dd></div></dl>
+      </div>
+      <p class="stack">TypeScript · LangChain · LangGraph · Zod · XState · Playwright · Hono</p>
+    </article>
+    <article class="work" id="case-5">
       <div class="work-head">
         <span class="num">05</span>
-        <h3>영어 문장 분석에서 파서와 LLM의 책임 분리</h3>
-        <p class="work-meta">영어 지문 분석 자료 생성 (구문 분석기) · 비상교육 · 결과물 정확성 · 기획자 협업 · 2026.09 ~ 진행 중</p>
+        <h3>영어 지문 분석 자료 생성 (구문 분석기)</h3>
+        <p class="work-meta">비상교육 · 결과물 정확성 · 기획자 협업 · 2026.09 ~ 진행 중</p>
       </div>
-      <p class="work-lead">규칙 파서가 문장 구조를 먼저 세우고, 모델에 남은 부분의 보완을 맡겼습니다. 모델 응답은 스키마로 검사하고 실패하면 재생성합니다. 수업 자료 12종을 생성합니다. 예시 지문 32문장 기준 약 2분과 200원 이내였고, 핵심 문법 평가는 정밀도 94.2%, 재현율 87.4%였습니다.</p>
+      <p class="work-lead">교사가 지문을 등록하면 수업 자료 12종을 자동으로 만드는 서비스에서, 고객에게 가는 결과물의 정확성을 맡았습니다.</p>
       <div class="sheet">
-
+        
         <div class="carousel" id="case-5-figs" data-carousel role="region" aria-roledescription="carousel" aria-label="영어 지문 분석 자료 생성 (구문 분석기) 그림">
           <div class="car-track" tabindex="0">
             <section class="car-slide" role="group" aria-roledescription="slide" aria-label="1 / 3 구조도">
@@ -648,15 +772,15 @@
     <path class="d-edge" d="M156,94 L200,94" marker-end="url(#ah-5l)"/><path class="d-edge" d="M340,94 L384,94" marker-end="url(#ah-5l)"/><path class="d-edge" d="M524,94 L568,94" marker-end="url(#ah-5l)"/><path class="d-edge" d="M638,126 L638,186" marker-end="url(#ah-5l)"/><path class="d-edge" d="M638,62 L638,36 L454,36 L454,62" marker-end="url(#ah-5l)"/><path class="d-edge" d="M156,218 L200,218" marker-end="url(#ah-5l)"/><path class="d-edge" d="M340,218 L384,218" marker-end="url(#ah-5l)"/>
     <g>
       <rect class="d-node" x="16" y="62" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="86" y="100" text-anchor="middle">지문 등록</text>
     </g><g>
       <rect class="d-node" x="200" y="62" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="270" y="100" text-anchor="middle">파서</text>
     </g><g>
       <rect class="d-node" x="384" y="62" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="454" y="100" text-anchor="middle">LLM</text>
     </g><g>
       <rect class="d-node hl" x="568" y="62" width="140" height="64" rx="10"/>
@@ -664,19 +788,19 @@
       <text class="d-label big" x="638" y="100" text-anchor="middle">스키마 검증</text>
     </g><g>
       <rect class="d-node" x="568" y="186" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="638" y="224" text-anchor="middle">수업 자료 12종</text>
     </g><g>
       <rect class="d-node" x="16" y="186" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="86" y="224" text-anchor="middle">기획자 티켓</text>
     </g><g>
       <rect class="d-node" x="200" y="186" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="270" y="224" text-anchor="middle">개발서버</text>
     </g><g>
       <rect class="d-node" x="384" y="186" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="454" y="224" text-anchor="middle">운영 서버</text>
     </g>
   </svg><svg class="diagram-svg brief d-port" style="max-width:330px" viewBox="0 0 330 488" role="img" aria-label="지문이 파서, LLM, 스키마 검증을 거쳐 수업 자료 12종이 되는 파이프라인과 기획자 협업 흐름">
@@ -686,15 +810,15 @@
     <path class="d-edge" d="M102,100 L102,160" marker-end="url(#ah-5p)"/><path class="d-edge" d="M102,224 L102,284" marker-end="url(#ah-5p)"/><path class="d-edge" d="M102,348 L102,408" marker-end="url(#ah-5p)"/><path class="d-edge" d="M162,440 L194,440" marker-end="url(#ah-5p)"/><path class="d-edge" d="M42,440 L16,440 L16,316 L42,316" marker-end="url(#ah-5p)"/><path class="d-edge" d="M254,100 L254,160" marker-end="url(#ah-5p)"/><path class="d-edge" d="M254,224 L254,284" marker-end="url(#ah-5p)"/>
     <g>
       <rect class="d-node" x="42" y="36" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="102" y="74" text-anchor="middle">지문 등록</text>
     </g><g>
       <rect class="d-node" x="42" y="160" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="102" y="198" text-anchor="middle">파서</text>
     </g><g>
       <rect class="d-node" x="42" y="284" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="102" y="322" text-anchor="middle">LLM</text>
     </g><g>
       <rect class="d-node hl" x="42" y="408" width="120" height="64" rx="10"/>
@@ -702,19 +826,19 @@
       <text class="d-label big" x="102" y="446" text-anchor="middle">스키마 검증</text>
     </g><g>
       <rect class="d-node" x="194" y="408" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="254" y="437" text-anchor="middle">수업 자료</text><text class="d-label big" x="254" y="457" text-anchor="middle">12종</text>
     </g><g>
       <rect class="d-node" x="194" y="36" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="254" y="74" text-anchor="middle">기획자 티켓</text>
     </g><g>
       <rect class="d-node" x="194" y="160" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="254" y="198" text-anchor="middle">개발서버</text>
     </g><g>
       <rect class="d-node" x="194" y="284" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="254" y="322" text-anchor="middle">운영 서버</text>
     </g>
   </svg></div></div>
@@ -725,19 +849,19 @@
     <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-5)"/><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-5)"/><path class="d-edge" d="M662,86 L726,86" marker-end="url(#ah-5)"/><path class="d-edge" d="M811,128 L811,180" marker-end="url(#ah-5)"/><text class="d-elabel" x="819" y="158">통과</text><path class="d-edge" d="M811,44 L811,16 L577,16 L577,44" marker-end="url(#ah-5)"/><text class="d-elabel" x="694" y="9" text-anchor="middle">재생성</text><path class="d-edge" d="M194,222 L258,222" marker-end="url(#ah-5)"/><path class="d-edge" d="M428,222 L492,222" marker-end="url(#ah-5)"/>
     <g>
       <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(164 55) scale(0.75)"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g>
       <text class="d-label" x="38" y="76">지문 등록</text>
       <text class="d-sub" x="38" y="98">교사가</text><text class="d-sub" x="38" y="114">지문 입력</text>
     </g><g>
       <rect class="d-node" x="258" y="44" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(398 55) scale(0.75)"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v4M6 17v-3h12v3"/></g>
       <text class="d-label" x="272" y="76">파서</text>
       <text class="d-sub" x="272" y="98">규칙으로</text><text class="d-sub" x="272" y="114">문장 성분 구성</text>
     </g><g>
       <rect class="d-node" x="492" y="44" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(632 55) scale(0.75)"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
       <text class="d-label" x="506" y="76">LLM</text>
       <text class="d-sub" x="506" y="98">덮이지 않은</text><text class="d-sub" x="506" y="114">부분만 보완</text>
@@ -749,25 +873,25 @@
       <text class="d-sub" x="740" y="98">JSON 규약을</text><text class="d-sub" x="740" y="114">어기면 재생성</text>
     </g><g>
       <rect class="d-node" x="726" y="180" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(866 191) scale(0.75)"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g>
       <text class="d-label" x="740" y="212">수업 자료 12종</text>
       <text class="d-sub" x="740" y="234">분석 · 직독직해 · 도식</text><text class="d-sub" x="740" y="250">어휘 · 문항 · 인쇄물</text>
     </g><g>
       <rect class="d-node" x="24" y="180" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(164 191) scale(0.75)"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g>
       <text class="d-label" x="38" y="212">기획자 티켓</text>
       <text class="d-sub" x="38" y="234">표기 선택은</text><text class="d-sub" x="38" y="250">확인 요청 문서로</text>
     </g><g>
       <rect class="d-node" x="258" y="180" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(398 191) scale(0.75)"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></g>
       <text class="d-label" x="272" y="212">개발서버</text>
       <text class="d-sub" x="272" y="234">검수</text>
     </g><g>
       <rect class="d-node" x="492" y="180" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(632 191) scale(0.75)"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></g>
       <text class="d-label" x="506" y="212">운영 서버</text>
       <text class="d-sub" x="506" y="234">검수 후 반영</text>
@@ -852,15 +976,131 @@
       </div>
       <p class="stack">Python · TypeScript · LLM 생성 파이프라인</p>
     </article>
-    <article class="work">
+    <article class="work" id="case-6">
+      <div class="work-head">
+        <span class="num">06</span>
+        <h3>조작형 콘텐츠 생성 에이전트</h3>
+        <p class="work-meta">비상교육 · 파이프라인 개발 · 2026.04 ~ 중단</p>
+      </div>
+      <p class="work-lead">기획 문서(스펙)를 넣으면 학습자가 직접 조작하는 콘텐츠(React 앱)가 나오는 파이프라인입니다.</p>
+      <div class="sheet">
+        
+        <div class="carousel" id="case-6-figs" data-carousel role="region" aria-roledescription="carousel" aria-label="조작형 콘텐츠 생성 에이전트 그림">
+          <div class="car-track" tabindex="0">
+            <section class="car-slide" role="group" aria-roledescription="slide" aria-label="1 / 1 구조도">
+              <h4 class="car-h">구조도 <small class="full-only">스펙이 LLM과 AST 게이트를 거쳐 React 앱이 되는 파이프라인</small></h4>
+              <div class="car-body v-brief"><div class="diagram"><svg class="diagram-svg brief d-land" style="max-width:724px" viewBox="0 0 724 224" role="img" aria-label="스펙이 LLM과 AST 게이트를 거쳐 React 앱이 되는 파이프라인">
+    <defs><marker id="ah-6l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    
+    <path class="d-edge" d="M156,72 L200,72" marker-end="url(#ah-6l)"/><path class="d-edge" d="M270,144 L270,104" marker-end="url(#ah-6l)"/><path class="d-edge" d="M340,72 L384,72" marker-end="url(#ah-6l)"/><path class="d-edge" d="M524,72 L568,72" marker-end="url(#ah-6l)"/><path class="d-edge" d="M454,40 L454,14 L270,14 L270,40" marker-end="url(#ah-6l)"/>
+    <g>
+      <rect class="d-node" x="16" y="40" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="86" y="78" text-anchor="middle">기획 문서</text>
+    </g><g>
+      <rect class="d-node" x="200" y="40" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="270" y="78" text-anchor="middle">LLM</text>
+    </g><g>
+      <rect class="d-node hl" x="384" y="40" width="140" height="64" rx="10"/>
+      <rect class="d-mark" x="409" y="69" width="90" height="11" rx="2"/>
+      <text class="d-label big" x="454" y="78" text-anchor="middle">AST 게이트</text>
+    </g><g>
+      <rect class="d-node" x="568" y="40" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="638" y="78" text-anchor="middle">React 앱</text>
+    </g><g>
+      <rect class="d-node store" x="200" y="144" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="270" y="182" text-anchor="middle">JSON 스키마</text>
+    </g>
+  </svg><svg class="diagram-svg brief d-port" style="max-width:322px" viewBox="0 0 322 406" role="img" aria-label="스펙이 LLM과 AST 게이트를 거쳐 React 앱이 되는 파이프라인">
+    <defs><marker id="ah-6p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    
+    <path class="d-edge" d="M102,78 L102,118" marker-end="url(#ah-6p)"/><path class="d-edge" d="M186,150 L162,150" marker-end="url(#ah-6p)"/><path class="d-edge" d="M102,182 L102,222" marker-end="url(#ah-6p)"/><path class="d-edge" d="M102,286 L102,326" marker-end="url(#ah-6p)"/><path class="d-edge" d="M42,254 L16,254 L16,150 L42,150" marker-end="url(#ah-6p)"/>
+    <g>
+      <rect class="d-node" x="42" y="14" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="102" y="52" text-anchor="middle">기획 문서</text>
+    </g><g>
+      <rect class="d-node" x="42" y="118" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="102" y="156" text-anchor="middle">LLM</text>
+    </g><g>
+      <rect class="d-node hl" x="42" y="222" width="120" height="64" rx="10"/>
+      <rect class="d-mark" x="57" y="251" width="90" height="11" rx="2"/>
+      <text class="d-label big" x="102" y="260" text-anchor="middle">AST 게이트</text>
+    </g><g>
+      <rect class="d-node" x="42" y="326" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="102" y="364" text-anchor="middle">React 앱</text>
+    </g><g>
+      <rect class="d-node store" x="186" y="118" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="246" y="156" text-anchor="middle">JSON 스키마</text>
+    </g>
+  </svg></div></div>
+              <div class="car-body v-full"><div class="diagram"><svg class="diagram-svg" viewBox="0 0 920 288" role="img" aria-label="스펙이 LLM과 AST 게이트를 거쳐 React 앱이 되는 파이프라인">
+    <defs><marker id="ah-6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    
+    <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-6)"/><path class="d-edge" d="M343,180 L343,128" marker-end="url(#ah-6)"/><text class="d-elabel" x="351" y="158">규약 강제</text><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-6)"/><path class="d-edge" d="M662,86 L726,86" marker-end="url(#ah-6)"/><text class="d-elabel" x="694" y="79" text-anchor="middle">통과</text><path class="d-edge" d="M577,44 L577,16 L343,16 L343,44" marker-end="url(#ah-6)"/><text class="d-elabel" x="460" y="9" text-anchor="middle">실패 시 재생성</text>
+    <g>
+      <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(164 55) scale(0.75)"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g>
+      <text class="d-label" x="38" y="76">기획 문서</text>
+      <text class="d-sub" x="38" y="98">스펙</text>
+    </g><g>
+      <rect class="d-node" x="258" y="44" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(398 55) scale(0.75)"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
+      <text class="d-label" x="272" y="76">LLM</text>
+      <text class="d-sub" x="272" y="98">규약에 맞는</text><text class="d-sub" x="272" y="114">JSON만 생성</text>
+    </g><g>
+      <rect class="d-node hl" x="492" y="44" width="170" height="84" rx="10"/>
+      <rect class="d-mark" x="504" y="67" width="82.125" height="10" rx="2"/>
+      <g class="d-icon" transform="translate(632 55) scale(0.75)"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
+      <text class="d-label" x="506" y="76">AST 게이트</text>
+      <text class="d-sub" x="506" y="98">필수 prop · 액션</text><text class="d-sub" x="506" y="114">셀렉터 정적 검증</text>
+    </g><g>
+      <rect class="d-node" x="726" y="44" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(866 55) scale(0.75)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></g>
+      <text class="d-label" x="740" y="76">React 앱</text>
+      <text class="d-sub" x="740" y="98">학습자가</text><text class="d-sub" x="740" y="114">직접 조작</text>
+    </g><g>
+      <rect class="d-node store" x="258" y="180" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(398 191) scale(0.75)"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+      <text class="d-label" x="272" y="212">JSON 스키마</text>
+      <text class="d-sub" x="272" y="234">콘텐츠 데이터 정본</text>
+    </g>
+  </svg></div></div>
+            </section>
+          </div>
+          <div class="car-nav" hidden>
+            
+            <div class="car-mode" role="group" aria-label="보기 방식">
+              <button type="button" class="car-m" data-mode="normal" aria-pressed="true">일반 보기</button>
+              <button type="button" class="car-m" data-mode="full" aria-pressed="false">전체 화면</button>
+            </div>
+          </div>
+          <div class="car-toast" role="status" hidden></div>
+        </div>
+        <div class="detail"><h4>의사 코드 · 규약을 지킨 JSON만 다음 단계로 <small>실제 코드가 아니라 동작 규칙을 옮긴 것</small></h4><pre class="code"><code><span class="line"><span class="kw">repeat</span>:</span><span class="line">  json = llm.generate(spec, schema)        <span class="cm">// 스키마 규약에 맞는 JSON만</span></span><span class="line"><mark><span class="kw">if</span> astGate(json).ok: <span class="kw">break</span></mark>              <span class="cm">// 필수 prop · 액션 · 셀렉터</span></span><span class="line">                                           <span class="cm">// 실패하면 재생성</span></span><span class="line"><span class="kw">return</span> render(json)                        <span class="cm">// React 앱</span></span></code></pre></div>
+        <dl class="stats"><div><dt>재생성</dt><dd>검증에 실패하면 되돌려 규약을 지킨 결과만 통과</dd></div></dl>
+      </div>
+      <p class="stack">TypeScript · Node.js · Python · LLM 파이프라인 · 잉글리시캔버스 연동</p>
+    </article>
+    <article class="work" id="case-7">
       <div class="work-head">
         <span class="num">07</span>
-        <h3>같은 QA 이슈를 두 브랜치에서 재현해 회귀를 구분</h3>
-        <p class="work-meta">Jira QA 자동 판정 봇 · 비상교육 · 설계 · 구현 · 2026.08 ~ 중단</p>
+        <h3>Jira QA 자동 판정 봇</h3>
+        <p class="work-meta">비상교육 · 설계 · 구현 · 2026.08 ~ 중단</p>
       </div>
-      <p class="work-lead">같은 Jira 이슈를 기준 브랜치와 변경 브랜치에서 각각 재현한 결과를 비교하도록 했습니다. 두 브랜치의 비교와 코멘트 기록까지 구현했습니다. 프로젝트는 중단 상태입니다.</p>
+      <p class="work-lead">QA 티켓이 리팩토링이 만든 회귀인지 원래 있던 결함인지 가리는 일을 봇이 대신합니다.</p>
       <div class="sheet">
-
+        
         <div class="carousel" id="case-7-figs" data-carousel role="region" aria-roledescription="carousel" aria-label="Jira QA 자동 판정 봇 그림">
           <div class="car-track" tabindex="0">
             <section class="car-slide" role="group" aria-roledescription="slide" aria-label="1 / 2 구조도">
@@ -872,15 +1112,15 @@
     <path class="d-edge" d="M156,68 L200,68" marker-end="url(#ah-7l)"/><path class="d-edge" d="M340,68 L384,68" marker-end="url(#ah-7l)"/><path class="d-edge" d="M524,68 L568,68" marker-end="url(#ah-7l)"/><path class="d-edge" d="M454,100 L454,160" marker-end="url(#ah-7l)"/><path class="d-edge" d="M638,100 L638,160" marker-end="url(#ah-7l)"/>
     <g>
       <rect class="d-node" x="16" y="36" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="86" y="74" text-anchor="middle">Jira 티켓</text>
     </g><g>
       <rect class="d-node" x="200" y="36" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="270" y="74" text-anchor="middle">분석</text>
     </g><g>
       <rect class="d-node" x="384" y="36" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="454" y="74" text-anchor="middle">재현</text>
     </g><g>
       <rect class="d-node hl" x="568" y="36" width="140" height="64" rx="10"/>
@@ -888,11 +1128,11 @@
       <text class="d-label big" x="638" y="74" text-anchor="middle">판정</text>
     </g><g>
       <rect class="d-node" x="384" y="160" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="454" y="198" text-anchor="middle">브랜치 2개</text>
     </g><g>
       <rect class="d-node" x="568" y="160" width="140" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="638" y="198" text-anchor="middle">Jira 코멘트</text>
     </g>
   </svg><svg class="diagram-svg brief d-port" style="max-width:304px" viewBox="0 0 304 488" role="img" aria-label="Jira 티켓이 작업 큐를 거쳐 분석, 재현, 판정되고 코멘트로 돌아오는 파이프라인">
@@ -902,15 +1142,15 @@
     <path class="d-edge" d="M76,100 L76,160" marker-end="url(#ah-7p)"/><path class="d-edge" d="M76,224 L76,284" marker-end="url(#ah-7p)"/><path class="d-edge" d="M76,348 L76,408" marker-end="url(#ah-7p)"/><path class="d-edge" d="M136,316 L168,316" marker-end="url(#ah-7p)"/><path class="d-edge" d="M136,440 L168,440" marker-end="url(#ah-7p)"/>
     <g>
       <rect class="d-node" x="16" y="36" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="76" y="74" text-anchor="middle">Jira 티켓</text>
     </g><g>
       <rect class="d-node" x="16" y="160" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="76" y="198" text-anchor="middle">분석</text>
     </g><g>
       <rect class="d-node" x="16" y="284" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="76" y="322" text-anchor="middle">재현</text>
     </g><g>
       <rect class="d-node hl" x="16" y="408" width="120" height="64" rx="10"/>
@@ -918,11 +1158,11 @@
       <text class="d-label big" x="76" y="446" text-anchor="middle">판정</text>
     </g><g>
       <rect class="d-node" x="168" y="284" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="228" y="322" text-anchor="middle">브랜치 2개</text>
     </g><g>
       <rect class="d-node" x="168" y="408" width="120" height="64" rx="10"/>
-
+      
       <text class="d-label big" x="228" y="446" text-anchor="middle">Jira 코멘트</text>
     </g>
   </svg></div></div>
@@ -933,19 +1173,19 @@
     <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-7)"/><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-7)"/><path class="d-edge" d="M662,86 L726,86" marker-end="url(#ah-7)"/><path class="d-edge" d="M577,128 L577,180" marker-end="url(#ah-7)"/><path class="d-edge" d="M811,128 L811,180" marker-end="url(#ah-7)"/>
     <g>
       <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(164 55) scale(0.75)"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g>
       <text class="d-label" x="38" y="76">Jira 티켓</text>
       <text class="d-sub" x="38" y="98">QA 티켓 접수</text>
     </g><g>
       <rect class="d-node" x="258" y="44" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(398 55) scale(0.75)"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></g>
       <text class="d-label" x="272" y="76">분석</text>
       <text class="d-sub" x="272" y="98">티켓 내용 파악</text>
     </g><g>
       <rect class="d-node" x="492" y="44" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(632 55) scale(0.75)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></g>
       <text class="d-label" x="506" y="76">재현</text>
       <text class="d-sub" x="506" y="98">Playwright</text>
@@ -957,13 +1197,13 @@
       <text class="d-sub" x="740" y="98">회귀 / 기존 결함</text>
     </g><g>
       <rect class="d-node" x="492" y="180" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(632 191) scale(0.75)"><circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="9" r="2"/><path d="M7 8v8M17 11c0 4-6 3-9 6"/></g>
       <text class="d-label" x="506" y="212">브랜치 2개</text>
       <text class="d-sub" x="506" y="234">각각 재현해</text><text class="d-sub" x="506" y="250">결과 비교</text>
     </g><g>
       <rect class="d-node" x="726" y="180" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(866 191) scale(0.75)"><path d="M4 5h16v11H9l-5 4z"/></g>
       <text class="d-label" x="740" y="212">Jira 코멘트</text>
       <text class="d-sub" x="740" y="234">판정 결과 게시</text>
@@ -983,21 +1223,21 @@
       <line class="d-life" x1="569" y1="56" x2="569" y2="444"/><rect class="d-node" x="712" y="16" width="150" height="40" rx="10"/>
       <text class="d-label" x="787" y="41" text-anchor="middle">리팩토링 브랜치</text>
       <line class="d-life" x1="787" y1="56" x2="787" y2="444"/><path class="d-edge" d="M133,92 L351,92" marker-end="url(#ah-7s)"/>
-
+      
       <text class="d-elabel" x="242" y="85" text-anchor="middle">QA 티켓</text><path class="d-edge" d="M351,138 L395,138 L395,154 L351,154" marker-end="url(#ah-7s)"/>
-
+        
         <text class="d-elabel" x="403" y="150">분석</text><path class="d-edge" d="M351,184 L569,184" marker-end="url(#ah-7s)"/>
-
+      
       <text class="d-elabel" x="460" y="177" text-anchor="middle">Playwright 재현</text><path class="d-edge dash" d="M569,230 L351,230" marker-end="url(#ah-7s)"/>
-
+      
       <text class="d-elabel" x="460" y="223" text-anchor="middle">결과</text><path class="d-edge" d="M351,276 L787,276" marker-end="url(#ah-7s)"/>
-
+      
       <text class="d-elabel" x="569" y="269" text-anchor="middle">Playwright 재현</text><path class="d-edge dash" d="M787,322 L351,322" marker-end="url(#ah-7s)"/>
-
+      
       <text class="d-elabel" x="569" y="315" text-anchor="middle">결과</text><path class="d-edge strong" d="M351,368 L395,368 L395,384 L351,384" marker-end="url(#ah-7s)"/>
         <rect class="d-mark" x="401" y="372" width="28" height="7" rx="2"/>
         <text class="d-elabel nohalo" x="403" y="380">판정</text><path class="d-edge" d="M351,414 L133,414" marker-end="url(#ah-7s)"/>
-
+      
       <text class="d-elabel" x="242" y="407" text-anchor="middle">코멘트 게시</text>
   </svg></div></div>
             </section>
@@ -1020,454 +1260,124 @@
       </div>
       <p class="stack">Python · FastAPI · Celery + Redis · Playwright · MCP · Jira REST API</p>
     </article>
-    <article class="work">
+    <article class="work" id="case-8">
       <div class="work-head">
-        <span class="num">06</span>
-        <h3>기획 스펙에서 조작 콘텐츠를 만들 때 구조와 동작 검증</h3>
-        <p class="work-meta">조작형 콘텐츠 생성 에이전트 · 비상교육 · 파이프라인 개발 · 2026.04 ~ 중단</p>
+        <span class="num">08</span>
+        <h3>디지털교과서 CMS 코어 리팩토링</h3>
+        <p class="work-meta">비상교육 · 구조 설계 · 부분 이관 · 2026.04 ~ 진행 중</p>
       </div>
-      <p class="work-lead">콘텐츠의 정본을 JSON 스키마로 두고, 생성 코드의 필수 요소를 AST로 검사해 실패한 결과는 재생성하게 했습니다. 검증과 재생성 흐름을 구현했습니다. 프로젝트는 중단 상태입니다.</p>
+      <p class="work-lead">여러 손을 거치며 화면 단위로 뒤엉킨 CMS 어드민을, 운영을 멈추지 않고 FSD 7계층 구조로 옮기고 있습니다.</p>
       <div class="sheet">
-
-        <div class="carousel" id="case-6-figs" data-carousel role="region" aria-roledescription="carousel" aria-label="조작형 콘텐츠 생성 에이전트 그림">
+        
+        <div class="carousel" id="case-8-figs" data-carousel role="region" aria-roledescription="carousel" aria-label="디지털교과서 CMS 코어 리팩토링 그림">
           <div class="car-track" tabindex="0">
             <section class="car-slide" role="group" aria-roledescription="slide" aria-label="1 / 1 구조도">
-              <h4 class="car-h">구조도 <small class="full-only">스펙이 LLM과 AST 게이트를 거쳐 React 앱이 되는 파이프라인</small></h4>
-              <div class="car-body v-brief"><div class="diagram"><svg class="diagram-svg brief d-land" style="max-width:724px" viewBox="0 0 724 224" role="img" aria-label="스펙이 LLM과 AST 게이트를 거쳐 React 앱이 되는 파이프라인">
-    <defs><marker id="ah-6l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
-
-    <path class="d-edge" d="M156,72 L200,72" marker-end="url(#ah-6l)"/><path class="d-edge" d="M270,144 L270,104" marker-end="url(#ah-6l)"/><path class="d-edge" d="M340,72 L384,72" marker-end="url(#ah-6l)"/><path class="d-edge" d="M524,72 L568,72" marker-end="url(#ah-6l)"/><path class="d-edge" d="M454,40 L454,14 L270,14 L270,40" marker-end="url(#ah-6l)"/>
+              <h4 class="car-h">구조도 <small class="full-only">선택 트리가 모듈, 화면, 함수마다 리팩토링 본과 레거시 중 하나를 고르는 구조</small></h4>
+              <div class="car-body v-brief"><div class="diagram"><svg class="diagram-svg brief d-land" style="max-width:724px" viewBox="0 0 724 302" role="img" aria-label="선택 트리가 모듈, 화면, 함수마다 리팩토링 본과 레거시 중 하나를 고르는 구조">
+    <defs><marker id="ah-8l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    
+    <path class="d-edge" d="M270,78 L270,118" marker-end="url(#ah-8l)"/><path class="d-edge" d="M156,150 L200,150" marker-end="url(#ah-8l)"/><path class="d-edge" d="M340,150 L454,150 L454,78" marker-end="url(#ah-8l)"/><path class="d-edge" d="M340,150 L454,150 L454,222" marker-end="url(#ah-8l)"/><path class="d-edge" d="M524,46 L638,46 L638,118" marker-end="url(#ah-8l)"/><path class="d-edge" d="M524,254 L638,254 L638,182" marker-end="url(#ah-8l)"/>
     <g>
-      <rect class="d-node" x="16" y="40" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="86" y="78" text-anchor="middle">기획 문서</text>
+      <rect class="d-node" x="200" y="14" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="270" y="52" text-anchor="middle">근거</text>
     </g><g>
-      <rect class="d-node" x="200" y="40" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="270" y="78" text-anchor="middle">LLM</text>
+      <rect class="d-node" x="16" y="118" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="86" y="156" text-anchor="middle">CMS 어드민</text>
     </g><g>
-      <rect class="d-node hl" x="384" y="40" width="140" height="64" rx="10"/>
-      <rect class="d-mark" x="409" y="69" width="90" height="11" rx="2"/>
-      <text class="d-label big" x="454" y="78" text-anchor="middle">AST 게이트</text>
+      <rect class="d-node hl" x="200" y="118" width="140" height="64" rx="10"/>
+      <rect class="d-mark" x="232.6" y="147" width="74.8" height="11" rx="2"/>
+      <text class="d-label big" x="270" y="156" text-anchor="middle">선택 트리</text>
     </g><g>
-      <rect class="d-node" x="568" y="40" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="638" y="78" text-anchor="middle">React 앱</text>
+      <rect class="d-node" x="384" y="14" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="454" y="52" text-anchor="middle">리팩토링 본</text>
     </g><g>
-      <rect class="d-node store" x="200" y="144" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="270" y="182" text-anchor="middle">JSON 스키마</text>
+      <rect class="d-node" x="384" y="222" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="454" y="260" text-anchor="middle">레거시</text>
+    </g><g>
+      <rect class="d-node" x="568" y="118" width="140" height="64" rx="10"/>
+      
+      <text class="d-label big" x="638" y="156" text-anchor="middle">운영 서비스</text>
     </g>
-  </svg><svg class="diagram-svg brief d-port" style="max-width:322px" viewBox="0 0 322 406" role="img" aria-label="스펙이 LLM과 AST 게이트를 거쳐 React 앱이 되는 파이프라인">
-    <defs><marker id="ah-6p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
-
-    <path class="d-edge" d="M102,78 L102,118" marker-end="url(#ah-6p)"/><path class="d-edge" d="M186,150 L162,150" marker-end="url(#ah-6p)"/><path class="d-edge" d="M102,182 L102,222" marker-end="url(#ah-6p)"/><path class="d-edge" d="M102,286 L102,326" marker-end="url(#ah-6p)"/><path class="d-edge" d="M42,254 L16,254 L16,150 L42,150" marker-end="url(#ah-6p)"/>
+  </svg><svg class="diagram-svg brief d-port" style="max-width:440px" viewBox="0 0 440 406" role="img" aria-label="선택 트리가 모듈, 화면, 함수마다 리팩토링 본과 레거시 중 하나를 고르는 구조">
+    <defs><marker id="ah-8p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    
+    <path class="d-edge" d="M136,150 L160,150" marker-end="url(#ah-8p)"/><path class="d-edge" d="M220,78 L220,118" marker-end="url(#ah-8p)"/><path class="d-edge" d="M220,182 L220,254 L136,254" marker-end="url(#ah-8p)"/><path class="d-edge" d="M220,182 L220,254 L304,254" marker-end="url(#ah-8p)"/><path class="d-edge" d="M76,286 L76,358 L160,358" marker-end="url(#ah-8p)"/><path class="d-edge" d="M364,286 L364,358 L280,358" marker-end="url(#ah-8p)"/>
     <g>
-      <rect class="d-node" x="42" y="14" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="102" y="52" text-anchor="middle">기획 문서</text>
+      <rect class="d-node" x="16" y="118" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="76" y="156" text-anchor="middle">근거</text>
     </g><g>
-      <rect class="d-node" x="42" y="118" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="102" y="156" text-anchor="middle">LLM</text>
+      <rect class="d-node" x="160" y="14" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="220" y="52" text-anchor="middle">CMS 어드민</text>
     </g><g>
-      <rect class="d-node hl" x="42" y="222" width="120" height="64" rx="10"/>
-      <rect class="d-mark" x="57" y="251" width="90" height="11" rx="2"/>
-      <text class="d-label big" x="102" y="260" text-anchor="middle">AST 게이트</text>
+      <rect class="d-node hl" x="160" y="118" width="120" height="64" rx="10"/>
+      <rect class="d-mark" x="182.6" y="147" width="74.8" height="11" rx="2"/>
+      <text class="d-label big" x="220" y="156" text-anchor="middle">선택 트리</text>
     </g><g>
-      <rect class="d-node" x="42" y="326" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="102" y="364" text-anchor="middle">React 앱</text>
+      <rect class="d-node" x="16" y="222" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="76" y="260" text-anchor="middle">리팩토링 본</text>
     </g><g>
-      <rect class="d-node store" x="186" y="118" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="246" y="156" text-anchor="middle">JSON 스키마</text>
+      <rect class="d-node" x="304" y="222" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="364" y="260" text-anchor="middle">레거시</text>
+    </g><g>
+      <rect class="d-node" x="160" y="326" width="120" height="64" rx="10"/>
+      
+      <text class="d-label big" x="220" y="364" text-anchor="middle">운영 서비스</text>
     </g>
   </svg></div></div>
-              <div class="car-body v-full"><div class="diagram"><svg class="diagram-svg" viewBox="0 0 920 288" role="img" aria-label="스펙이 LLM과 AST 게이트를 거쳐 React 앱이 되는 파이프라인">
-    <defs><marker id="ah-6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
-
-    <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-6)"/><path class="d-edge" d="M343,180 L343,128" marker-end="url(#ah-6)"/><text class="d-elabel" x="351" y="158">규약 강제</text><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-6)"/><path class="d-edge" d="M662,86 L726,86" marker-end="url(#ah-6)"/><text class="d-elabel" x="694" y="79" text-anchor="middle">통과</text><path class="d-edge" d="M577,44 L577,16 L343,16 L343,44" marker-end="url(#ah-6)"/><text class="d-elabel" x="460" y="9" text-anchor="middle">실패 시 재생성</text>
+              <div class="car-body v-full"><div class="diagram"><svg class="diagram-svg" viewBox="0 0 920 424" role="img" aria-label="선택 트리가 모듈, 화면, 함수마다 리팩토링 본과 레거시 중 하나를 고르는 구조">
+    <defs><marker id="ah-8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
+    
+    <path class="d-edge" d="M343,128 L343,180" marker-end="url(#ah-8)"/><text class="d-elabel" x="351" y="158">선택마다 근거</text><path class="d-edge" d="M194,222 L258,222" marker-end="url(#ah-8)"/><path class="d-edge" d="M428,222 L577,222 L577,128" marker-end="url(#ah-8)"/><text class="d-elabel" x="585" y="179">on</text><path class="d-edge" d="M428,222 L577,222 L577,316" marker-end="url(#ah-8)"/><text class="d-elabel" x="585" y="273">off</text><path class="d-edge" d="M662,86 L811,86 L811,180" marker-end="url(#ah-8)"/><path class="d-edge" d="M662,358 L811,358 L811,264" marker-end="url(#ah-8)"/>
     <g>
-      <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(164 55) scale(0.75)"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g>
-      <text class="d-label" x="38" y="76">기획 문서</text>
-      <text class="d-sub" x="38" y="98">스펙</text>
-    </g><g>
       <rect class="d-node" x="258" y="44" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(398 55) scale(0.75)"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
-      <text class="d-label" x="272" y="76">LLM</text>
-      <text class="d-sub" x="272" y="98">규약에 맞는</text><text class="d-sub" x="272" y="114">JSON만 생성</text>
+      
+      <g class="d-icon" transform="translate(398 55) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></g>
+      <text class="d-label" x="272" y="76">근거</text>
+      <text class="d-sub" x="272" y="98">브라우저 A/B 비교</text><text class="d-sub" x="272" y="114">입출력 동등성 테스트</text>
     </g><g>
-      <rect class="d-node hl" x="492" y="44" width="170" height="84" rx="10"/>
-      <rect class="d-mark" x="504" y="67" width="82.125" height="10" rx="2"/>
-      <g class="d-icon" transform="translate(632 55) scale(0.75)"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
-      <text class="d-label" x="506" y="76">AST 게이트</text>
-      <text class="d-sub" x="506" y="98">필수 prop · 액션</text><text class="d-sub" x="506" y="114">셀렉터 정적 검증</text>
-    </g><g>
-      <rect class="d-node" x="726" y="44" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(866 55) scale(0.75)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></g>
-      <text class="d-label" x="740" y="76">React 앱</text>
-      <text class="d-sub" x="740" y="98">학습자가</text><text class="d-sub" x="740" y="114">직접 조작</text>
-    </g><g>
-      <rect class="d-node store" x="258" y="180" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(398 191) scale(0.75)"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
-      <text class="d-label" x="272" y="212">JSON 스키마</text>
-      <text class="d-sub" x="272" y="234">콘텐츠 데이터 정본</text>
-    </g>
-  </svg></div></div>
-            </section>
-          </div>
-          <div class="car-nav" hidden>
-
-            <div class="car-mode" role="group" aria-label="보기 방식">
-              <button type="button" class="car-m" data-mode="normal" aria-pressed="true">일반 보기</button>
-              <button type="button" class="car-m" data-mode="full" aria-pressed="false">전체 화면</button>
-            </div>
-          </div>
-          <div class="car-toast" role="status" hidden></div>
-        </div>
-        <div class="detail"><h4>의사 코드 · 규약을 지킨 JSON만 다음 단계로 <small>실제 코드가 아니라 동작 규칙을 옮긴 것</small></h4><pre class="code"><code><span class="line"><span class="kw">repeat</span>:</span><span class="line">  json = llm.generate(spec, schema)        <span class="cm">// 스키마 규약에 맞는 JSON만</span></span><span class="line"><mark><span class="kw">if</span> astGate(json).ok: <span class="kw">break</span></mark>              <span class="cm">// 필수 prop · 액션 · 셀렉터</span></span><span class="line">                                           <span class="cm">// 실패하면 재생성</span></span><span class="line"><span class="kw">return</span> render(json)                        <span class="cm">// React 앱</span></span></code></pre></div>
-        <dl class="stats"><div><dt>재생성</dt><dd>검증에 실패하면 되돌려 규약을 지킨 결과만 통과</dd></div></dl>
-      </div>
-      <p class="stack">TypeScript · Node.js · Python · LLM 파이프라인 · 잉글리시캔버스 연동</p>
-    </article>
-    <article class="work">
-      <div class="work-head">
-        <span class="num">03</span>
-        <h3>로그인한 탭의 도구 호출 범위와 승인 지점 설계</h3>
-        <p class="work-meta">webmcp-gate · 개인 오픈소스 · 설계 · 구현 · 2026.11 ~ · <a href="https://github.com/hon2be/webmcp-gate">저장소</a></p>
-      </div>
-      <p class="work-lead">페이지에서 선언한 도구를 로컬 중계기로 제공하고, origin을 개별 허용하며, 위험 작업의 승인을 탭에서 받도록 했습니다. npm 패키지 3개로 배포했고 CI에서 Node 20·22·24를 확인했습니다.</p>
-      <div class="sheet">
-
-        <div class="carousel" id="case-3-figs" data-carousel role="region" aria-roledescription="carousel" aria-label="webmcp-gate 그림">
-          <div class="car-track" tabindex="0">
-            <section class="car-slide" role="group" aria-roledescription="slide" aria-label="1 / 2 구조도">
-              <h4 class="car-h"><span class="car-no">1 / 2 · </span>구조도 <small class="full-only">에이전트가 로컬 중계기와 웹소켓을 거쳐 로그인한 탭의 도구를 쓰는 구조</small></h4>
-              <div class="car-body v-brief"><div class="diagram"><svg class="diagram-svg brief d-land" style="max-width:540px" viewBox="0 0 540 240" role="img" aria-label="에이전트가 로컬 중계기와 웹소켓을 거쳐 로그인한 탭의 도구를 쓰는 구조">
-    <defs><marker id="ah-3l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
-    <rect class="d-group" x="2" y="6" width="352" height="232" rx="12"/>
-      <text class="d-glabel big" x="14" y="24">내 PC</text><rect class="d-group" x="370" y="6" width="168" height="232" rx="12"/>
-      <text class="d-glabel big" x="382" y="24">브라우저</text>
-    <path class="d-edge" d="M156,68 L200,68" marker-end="url(#ah-3l)"/><path class="d-edge" d="M340,68 L384,68" marker-end="url(#ah-3l)" marker-start="url(#ah-3l)"/><path class="d-edge dash" d="M270,160 L270,100" marker-end="url(#ah-3l)"/><path class="d-edge dash" d="M454,100 L454,160" marker-end="url(#ah-3l)"/>
-    <g>
-      <rect class="d-node" x="16" y="36" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="86" y="74" text-anchor="middle">MCP 에이전트</text>
-    </g><g>
-      <rect class="d-node" x="200" y="36" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="270" y="74" text-anchor="middle">로컬 중계기</text>
-    </g><g>
-      <rect class="d-node" x="384" y="36" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="454" y="74" text-anchor="middle">로그인한 탭</text>
-    </g><g>
-      <rect class="d-node hl" x="200" y="160" width="140" height="64" rx="10"/>
-      <rect class="d-mark" x="232.6" y="189" width="74.8" height="11" rx="2"/>
-      <text class="d-label big" x="270" y="198" text-anchor="middle">연결 코드</text>
-    </g><g>
-      <rect class="d-node" x="384" y="160" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="454" y="198" text-anchor="middle">사람 승인</text>
-    </g>
-  </svg><svg class="diagram-svg brief d-port" style="max-width:304px" viewBox="0 0 304 364" role="img" aria-label="에이전트가 로컬 중계기와 웹소켓을 거쳐 로그인한 탭의 도구를 쓰는 구조">
-    <defs><marker id="ah-3p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
-    <rect class="d-group" x="2" y="6" width="300" height="232" rx="12"/>
-      <text class="d-glabel big" x="14" y="24">내 PC</text><rect class="d-group" x="2" y="254" width="300" height="108" rx="12"/>
-      <text class="d-glabel big" x="14" y="272">브라우저</text>
-    <path class="d-edge" d="M76,100 L76,160" marker-end="url(#ah-3p)"/><path class="d-edge" d="M76,224 L76,284" marker-end="url(#ah-3p)" marker-start="url(#ah-3p)"/><path class="d-edge dash" d="M168,192 L136,192" marker-end="url(#ah-3p)"/><path class="d-edge dash" d="M136,316 L168,316" marker-end="url(#ah-3p)"/>
-    <g>
-      <rect class="d-node" x="16" y="36" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="76" y="74" text-anchor="middle">MCP 에이전트</text>
-    </g><g>
-      <rect class="d-node" x="16" y="160" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="76" y="198" text-anchor="middle">로컬 중계기</text>
-    </g><g>
-      <rect class="d-node" x="16" y="284" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="76" y="322" text-anchor="middle">로그인한 탭</text>
-    </g><g>
-      <rect class="d-node hl" x="168" y="160" width="120" height="64" rx="10"/>
-      <rect class="d-mark" x="190.6" y="189" width="74.8" height="11" rx="2"/>
-      <text class="d-label big" x="228" y="198" text-anchor="middle">연결 코드</text>
-    </g><g>
-      <rect class="d-node" x="168" y="284" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="228" y="322" text-anchor="middle">사람 승인</text>
-    </g>
-  </svg></div></div>
-              <div class="car-body v-full"><div class="diagram"><svg class="diagram-svg" viewBox="0 0 686 288" role="img" aria-label="에이전트가 로컬 중계기와 웹소켓을 거쳐 로그인한 탭의 도구를 쓰는 구조">
-    <defs><marker id="ah-3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
-    <rect class="d-group" x="10" y="10" width="432" height="268" rx="12"/>
-      <text class="d-glabel" x="22" y="29">내 PC</text><rect class="d-group" x="478" y="10" width="198" height="268" rx="12"/>
-      <text class="d-glabel" x="490" y="29">브라우저</text>
-    <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-3)"/><text class="d-elabel" x="226" y="79" text-anchor="middle">MCP · stdio</text><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-3)" marker-start="url(#ah-3)"/><text class="d-elabel" x="460" y="79" text-anchor="middle">WebSocket</text><path class="d-edge dash" d="M343,180 L343,128" marker-end="url(#ah-3)"/><path class="d-edge dash" d="M577,128 L577,180" marker-end="url(#ah-3)"/>
-    <g>
-      <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(164 55) scale(0.75)"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
-      <text class="d-label" x="38" y="76">MCP 에이전트</text>
-      <text class="d-sub" x="38" y="98">Claude Code · Codex</text><text class="d-sub" x="38" y="114">아무 MCP 클라이언트</text>
-    </g><g>
-      <rect class="d-node" x="258" y="44" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(398 55) scale(0.75)"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/></g>
-      <text class="d-label" x="272" y="76">로컬 중계기</text>
-      <text class="d-sub" x="272" y="98">127.0.0.1만 열고</text><text class="d-sub" x="272" y="114">stdio로 MCP 응답</text>
-    </g><g>
-      <rect class="d-node" x="492" y="44" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(632 55) scale(0.75)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></g>
-      <text class="d-label" x="506" y="76">로그인한 탭</text>
-      <text class="d-sub" x="506" y="98">클라이언트로</text><text class="d-sub" x="506" y="114">도구 등록</text>
+      <rect class="d-node" x="24" y="180" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(164 191) scale(0.75)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></g>
+      <text class="d-label" x="38" y="212">CMS 어드민</text>
+      <text class="d-sub" x="38" y="234">여러 손을 거친</text><text class="d-sub" x="38" y="250">화면 단위 구조</text>
     </g><g>
       <rect class="d-node hl" x="258" y="180" width="170" height="84" rx="10"/>
       <rect class="d-mark" x="270" y="203" width="68.35" height="10" rx="2"/>
-      <g class="d-icon" transform="translate(398 191) scale(0.75)"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
-      <text class="d-label" x="272" y="212">연결 코드</text>
-      <text class="d-sub" x="272" y="234">보내지 않고</text><text class="d-sub" x="272" y="250">양쪽이 아는지만 증명</text>
-    </g><g>
-      <rect class="d-node" x="492" y="180" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(632 191) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></g>
-      <text class="d-label" x="506" y="212">사람 승인</text>
-      <text class="d-sub" x="506" y="234">위험한 호출은</text><text class="d-sub" x="506" y="250">페이지에서 승인</text>
-    </g>
-  </svg></div></div>
-            </section><section class="car-slide" role="group" aria-roledescription="slide" aria-label="2 / 2 시퀀스">
-              <h4 class="car-h"><span class="car-no">2 / 2 · </span>시퀀스 <small>에이전트가 탭의 도구를 실행하는 순서</small></h4>
-              <div class="car-body v-brief"><div class="detail-body"><ol class="steps" aria-label="에이전트가 탭의 도구를 실행하는 순서"><li class=""><span class="st-n">1</span><span class="st-who">에이전트 <i aria-hidden="true">→</i> 중계기</span><span class="st-what">status 호출</span></li><li class="back"><span class="st-n">2</span><span class="st-who">중계기 <i aria-hidden="true">⇢</i> 에이전트</span><span class="st-what">연결 문자열</span></li><li class=""><span class="st-n">3</span><span class="st-who">사람 <i aria-hidden="true">→</i> 탭</span><span class="st-what">문자열 붙여넣기 · Connect</span></li><li class=""><span class="st-n">4</span><span class="st-who">탭 <i aria-hidden="true">→</i> 중계기</span><span class="st-what">연결 + 증명</span></li><li class="back hl"><span class="st-n">5</span><span class="st-who">중계기 <i aria-hidden="true">⇢</i> 탭</span><span class="st-what"><mark>상호 증명 (코드는 안 보냄)</mark></span></li><li class=""><span class="st-n">6</span><span class="st-who">에이전트 <i aria-hidden="true">→</i> 중계기</span><span class="st-what">call (삭제 등)</span></li><li class=""><span class="st-n">7</span><span class="st-who">중계기 <i aria-hidden="true">→</i> 탭</span><span class="st-what">도구 실행 요청</span></li><li class="st-cap" aria-hidden="true">위험한 호출만</li><li class="in"><span class="st-n">8</span><span class="st-who">탭 <i aria-hidden="true">→</i> 사람</span><span class="st-what">사람 승인 요청</span></li><li class="back in"><span class="st-n">9</span><span class="st-who">사람 <i aria-hidden="true">⇢</i> 탭</span><span class="st-what">승인</span></li><li class="back hl"><span class="st-n">10</span><span class="st-who">탭 <i aria-hidden="true">⇢</i> 중계기</span><span class="st-what"><mark>아직 유효한지 재확인 후 결과</mark></span></li></ol></div></div>
-              <div class="car-body v-full"><div class="detail-body"><svg class="diagram-svg" viewBox="0 0 920 544" role="img" aria-label="에이전트가 탭의 도구를 실행하는 순서">
-    <defs><marker id="ah-3s" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
-    <rect class="d-node" x="58" y="16" width="150" height="40" rx="10"/>
-      <text class="d-label" x="133" y="41" text-anchor="middle">에이전트</text>
-      <line class="d-life" x1="133" y1="56" x2="133" y2="536"/><rect class="d-node" x="276" y="16" width="150" height="40" rx="10"/>
-      <text class="d-label" x="351" y="41" text-anchor="middle">중계기</text>
-      <line class="d-life" x1="351" y1="56" x2="351" y2="536"/><rect class="d-node" x="494" y="16" width="150" height="40" rx="10"/>
-      <text class="d-label" x="569" y="41" text-anchor="middle">탭</text>
-      <line class="d-life" x1="569" y1="56" x2="569" y2="536"/><rect class="d-node" x="712" y="16" width="150" height="40" rx="10"/>
-      <text class="d-label" x="787" y="41" text-anchor="middle">사람</text>
-      <line class="d-life" x1="787" y1="56" x2="787" y2="536"/><rect class="d-group" x="24" y="374" width="872" height="100" rx="10"/>
-      <text class="d-glabel" x="36" y="389">위험한 호출만</text><path class="d-edge" d="M133,92 L351,92" marker-end="url(#ah-3s)"/>
-
-      <text class="d-elabel" x="242" y="85" text-anchor="middle">status 호출</text><path class="d-edge dash" d="M351,138 L133,138" marker-end="url(#ah-3s)"/>
-
-      <text class="d-elabel" x="242" y="131" text-anchor="middle">연결 문자열</text><path class="d-edge" d="M787,184 L569,184" marker-end="url(#ah-3s)"/>
-
-      <text class="d-elabel" x="678" y="177" text-anchor="middle">문자열 붙여넣기 · Connect</text><path class="d-edge" d="M569,230 L351,230" marker-end="url(#ah-3s)"/>
-
-      <text class="d-elabel" x="460" y="223" text-anchor="middle">연결 + 증명</text><path class="d-edge dash strong" d="M351,276 L569,276" marker-end="url(#ah-3s)"/>
-      <rect class="d-mark" x="384.2" y="264" width="151.60000000000002" height="7" rx="2"/>
-      <text class="d-elabel nohalo" x="460" y="269" text-anchor="middle">상호 증명 (코드는 안 보냄)</text><path class="d-edge" d="M133,322 L351,322" marker-end="url(#ah-3s)"/>
-
-      <text class="d-elabel" x="242" y="315" text-anchor="middle">call (삭제 등)</text><path class="d-edge" d="M351,368 L569,368" marker-end="url(#ah-3s)"/>
-
-      <text class="d-elabel" x="460" y="361" text-anchor="middle">도구 실행 요청</text><path class="d-edge" d="M569,414 L787,414" marker-end="url(#ah-3s)"/>
-
-      <text class="d-elabel" x="678" y="407" text-anchor="middle">사람 승인 요청</text><path class="d-edge dash" d="M787,460 L569,460" marker-end="url(#ah-3s)"/>
-
-      <text class="d-elabel" x="678" y="453" text-anchor="middle">승인</text><path class="d-edge dash strong" d="M569,506 L351,506" marker-end="url(#ah-3s)"/>
-      <rect class="d-mark" x="378.8" y="494" width="162.4" height="7" rx="2"/>
-      <text class="d-elabel nohalo" x="460" y="499" text-anchor="middle">아직 유효한지 재확인 후 결과</text>
-  </svg></div></div>
-            </section>
-          </div>
-          <div class="car-nav" hidden>
-            <div class="car-ctl">
-              <button type="button" class="car-btn" data-dir="-1" aria-label="이전 그림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-              <div class="car-dots"><button type="button" class="car-dot" aria-label="1번째 그림 · 구조도" aria-current="true"></button><button type="button" class="car-dot" aria-label="2번째 그림 · 시퀀스" aria-current="false"></button></div>
-              <button type="button" class="car-btn" data-dir="1" aria-label="다음 그림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            </div>
-            <div class="car-mode" role="group" aria-label="보기 방식">
-              <button type="button" class="car-m" data-mode="normal" aria-pressed="true">일반 보기</button>
-              <button type="button" class="car-m" data-mode="full" aria-pressed="false">전체 화면</button>
-            </div>
-          </div>
-          <div class="car-toast" role="status" hidden></div>
-        </div>
-
-        <dl class="stats"><div><dt>3개</dt><dd>npm 패키지 (protocol · client · server)</dd></div><div><dt>Node 20 · 22 · 24</dt><dd>CI로 세 버전에서 확인</dd></div><div><dt>코드 미전송</dt><dd>연결 코드를 보내지 않고 양쪽이 아는지만 상호 증명</dd></div><div><dt>개별 허용</dt><dd>origin은 하나씩 적고, 와일드카드와 끄는 스위치는 없음</dd></div><div><dt>A</dt><dd>Glama 도구 정의 품질 평가 (3.6/5.0)</dd></div></dl>
-      </div>
-      <p class="stack">TypeScript · Node.js · WebSocket · MCP · HMAC-SHA256</p>
-    </article>
-    <article class="work">
-      <div class="work-head">
-        <span class="num">04</span>
-        <h3>생성 코드의 변경 범위를 줄이고 공개 전에 동작 검증</h3>
-        <p class="work-meta">웹앱 생성기 (v-dynamic-generator) · 개인 프로젝트 · 비공개 저장소 · 설계 · 구현 · 2026.09 ~</p>
-      </div>
-      <p class="work-lead">계약·스텁·자동 수정은 코드로 처리하고, 모델에는 선택한 요소의 수정 의도와 남은 구현을 맡겼습니다. 공개 전에는 타입·린트·브라우저 행동을 검사합니다. 칸반에 기능을 덧붙인 한 건에서 기존 코드 유지 비율이 19%에서 85%로 바뀌었습니다. 기존 코드 기준 단일 사례 측정입니다.</p>
-      <div class="sheet">
-
-        <div class="carousel" id="case-4-figs" data-carousel role="region" aria-roledescription="carousel" aria-label="웹앱 생성기 (v-dynamic-generator) 그림">
-          <div class="car-track" tabindex="0">
-            <section class="car-slide" role="group" aria-roledescription="slide" aria-label="1 / 2 구조도">
-              <h4 class="car-h"><span class="car-no">1 / 2 · </span>구조도 <small class="full-only">요구가 앱이 되고, 모델의 답이 결정론 게이트를 지나야 공개되는 구조</small></h4>
-              <div class="car-body v-brief"><div class="diagram"><svg class="diagram-svg brief d-land" style="max-width:724px" viewBox="0 0 724 198" role="img" aria-label="요구가 앱이 되고, 모델의 답이 결정론 게이트를 지나야 공개되는 구조">
-    <defs><marker id="ah-4l" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
-
-    <path class="d-edge" d="M156,46 L200,46" marker-end="url(#ah-4l)"/><path class="d-edge" d="M340,46 L384,46" marker-end="url(#ah-4l)"/><path class="d-edge" d="M454,78 L454,118" marker-end="url(#ah-4l)"/><path class="d-edge" d="M524,150 L568,150" marker-end="url(#ah-4l)"/><path class="d-edge" d="M638,118 L638,78" marker-end="url(#ah-4l)"/><path class="d-edge dash" d="M384,150 L340,150" marker-end="url(#ah-4l)"/>
-    <g>
-      <rect class="d-node" x="16" y="14" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="86" y="52" text-anchor="middle">요구</text>
-    </g><g>
-      <rect class="d-node" x="200" y="14" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="270" y="52" text-anchor="middle">계획 · 명세</text>
-    </g><g>
-      <rect class="d-node" x="384" y="14" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="454" y="52" text-anchor="middle">코드 작성</text>
-    </g><g>
-      <rect class="d-node hl" x="384" y="118" width="140" height="64" rx="10"/>
-      <rect class="d-mark" x="400.6" y="147" width="106.8" height="11" rx="2"/>
-      <text class="d-label big" x="454" y="156" text-anchor="middle">결정론 게이트</text>
-    </g><g>
-      <rect class="d-node" x="568" y="118" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="638" y="156" text-anchor="middle">브라우저 실행</text>
-    </g><g>
-      <rect class="d-node" x="200" y="118" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="270" y="156" text-anchor="middle">실패 원장</text>
-    </g><g>
-      <rect class="d-node" x="568" y="14" width="140" height="64" rx="10"/>
-
-      <text class="d-label big" x="638" y="52" text-anchor="middle">공개 리비전</text>
-    </g>
-  </svg><svg class="diagram-svg brief d-port" style="max-width:296px" viewBox="0 0 296 406" role="img" aria-label="요구가 앱이 되고, 모델의 답이 결정론 게이트를 지나야 공개되는 구조">
-    <defs><marker id="ah-4p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
-
-    <path class="d-edge" d="M76,78 L76,118" marker-end="url(#ah-4p)"/><path class="d-edge" d="M76,182 L76,222" marker-end="url(#ah-4p)"/><path class="d-edge" d="M136,254 L160,254" marker-end="url(#ah-4p)"/><path class="d-edge" d="M220,286 L220,326" marker-end="url(#ah-4p)"/><path class="d-edge" d="M160,358 L136,358" marker-end="url(#ah-4p)"/><path class="d-edge dash" d="M220,222 L220,182" marker-end="url(#ah-4p)"/>
-    <g>
-      <rect class="d-node" x="16" y="14" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="76" y="52" text-anchor="middle">요구</text>
-    </g><g>
-      <rect class="d-node" x="16" y="118" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="76" y="156" text-anchor="middle">계획 · 명세</text>
-    </g><g>
-      <rect class="d-node" x="16" y="222" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="76" y="260" text-anchor="middle">코드 작성</text>
-    </g><g>
-      <rect class="d-node hl" x="160" y="222" width="120" height="64" rx="10"/>
-      <rect class="d-mark" x="166.6" y="251" width="106.8" height="11" rx="2"/>
-      <text class="d-label big" x="220" y="260" text-anchor="middle">결정론 게이트</text>
-    </g><g>
-      <rect class="d-node" x="160" y="326" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="220" y="364" text-anchor="middle">브라우저 실행</text>
-    </g><g>
-      <rect class="d-node" x="160" y="118" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="220" y="156" text-anchor="middle">실패 원장</text>
-    </g><g>
-      <rect class="d-node" x="16" y="326" width="120" height="64" rx="10"/>
-
-      <text class="d-label big" x="76" y="364" text-anchor="middle">공개 리비전</text>
-    </g>
-  </svg></div></div>
-              <div class="car-body v-full"><div class="diagram"><svg class="diagram-svg" viewBox="0 0 920 288" role="img" aria-label="요구가 앱이 되고, 모델의 답이 결정론 게이트를 지나야 공개되는 구조">
-    <defs><marker id="ah-4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
-
-    <path class="d-edge" d="M194,86 L258,86" marker-end="url(#ah-4)"/><path class="d-edge" d="M428,86 L492,86" marker-end="url(#ah-4)"/><path class="d-edge" d="M577,128 L577,180" marker-end="url(#ah-4)"/><path class="d-edge" d="M662,222 L726,222" marker-end="url(#ah-4)"/><path class="d-edge" d="M811,180 L811,128" marker-end="url(#ah-4)"/><path class="d-edge dash" d="M492,222 L428,222" marker-end="url(#ah-4)"/><text class="d-elabel" x="460" y="215" text-anchor="middle">실패</text>
-    <g>
-      <rect class="d-node" x="24" y="44" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(164 55) scale(0.75)"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g>
-      <text class="d-label" x="38" y="76">요구</text>
-      <text class="d-sub" x="38" y="98">대화 · 미리보기에서</text><text class="d-sub" x="38" y="114">점찍은 요소</text>
-    </g><g>
-      <rect class="d-node" x="258" y="44" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(398 55) scale(0.75)"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></g>
-      <text class="d-label" x="272" y="76">계획 · 명세</text>
-      <text class="d-sub" x="272" y="98">모델은 의도만</text><text class="d-sub" x="272" y="114">구조는 코드가 파생</text>
+      <g class="d-icon" transform="translate(398 191) scale(0.75)"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v4M6 17v-3h12v3"/></g>
+      <text class="d-label" x="272" y="212">선택 트리</text>
+      <text class="d-sub" x="272" y="234">모듈 · 화면 · 함수</text><text class="d-sub" x="272" y="250">단위로 선택</text>
     </g><g>
       <rect class="d-node" x="492" y="44" width="170" height="84" rx="10"/>
-
+      
       <g class="d-icon" transform="translate(632 55) scale(0.75)"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></g>
-      <text class="d-label" x="506" y="76">코드 작성</text>
-      <text class="d-sub" x="506" y="98">스텁의 빈칸 · 수정은</text><text class="d-sub" x="506" y="114">기존 코드를 기준으로</text>
+      <text class="d-label" x="506" y="76">리팩토링 본</text>
+      <text class="d-sub" x="506" y="98">FSD 7계층</text>
     </g><g>
-      <rect class="d-node hl" x="492" y="180" width="170" height="84" rx="10"/>
-      <rect class="d-mark" x="504" y="203" width="97.35" height="10" rx="2"/>
-      <g class="d-icon" transform="translate(632 191) scale(0.75)"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
-      <text class="d-label" x="506" y="212">결정론 게이트</text>
-      <text class="d-sub" x="506" y="234">타입 · 린트 · 계약</text><text class="d-sub" x="506" y="250">자동 수정 · 거부권</text>
+      <rect class="d-node" x="492" y="316" width="170" height="84" rx="10"/>
+      
+      <g class="d-icon" transform="translate(632 327) scale(0.75)"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g>
+      <text class="d-label" x="506" y="348">레거시</text>
+      <text class="d-sub" x="506" y="370">꺼진 환경 · 메뉴는</text><text class="d-sub" x="506" y="386">그대로 동작</text>
     </g><g>
       <rect class="d-node" x="726" y="180" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(866 191) scale(0.75)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></g>
-      <text class="d-label" x="740" y="212">브라우저 실행</text>
-      <text class="d-sub" x="740" y="234">행동 모델(XState)을</text><text class="d-sub" x="740" y="250">Playwright로 확인</text>
-    </g><g>
-      <rect class="d-node" x="258" y="180" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(398 191) scale(0.75)"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
-      <text class="d-label" x="272" y="212">실패 원장</text>
-      <text class="d-sub" x="272" y="234">실패를 가장 이른</text><text class="d-sub" x="272" y="250">결정론 자리로</text>
-    </g><g>
-      <rect class="d-node" x="726" y="44" width="170" height="84" rx="10"/>
-
-      <g class="d-icon" transform="translate(866 55) scale(0.75)"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></g>
-      <text class="d-label" x="740" y="76">공개 리비전</text>
-      <text class="d-sub" x="740" y="98">검증된 것만</text><text class="d-sub" x="740" y="114">미리보기 공개</text>
+      
+      <g class="d-icon" transform="translate(866 191) scale(0.75)"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></g>
+      <text class="d-label" x="740" y="212">운영 서비스</text>
+      <text class="d-sub" x="740" y="234">멈추지 않고 이관</text>
     </g>
-  </svg></div></div>
-            </section><section class="car-slide" role="group" aria-roledescription="slide" aria-label="2 / 2 시퀀스">
-              <h4 class="car-h"><span class="car-no">2 / 2 · </span>시퀀스 <small>점찍은 요소를 고치는 순서</small></h4>
-              <div class="car-body v-brief"><div class="detail-body"><ol class="steps" aria-label="점찍은 요소를 고치는 순서"><li class=""><span class="st-n">1</span><span class="st-who">사용자 <i aria-hidden="true">→</i> 생성기</span><span class="st-what">요청 + 점찍은 요소 ①②</span></li><li class=""><span class="st-n">2</span><span class="st-who">생성기 <i aria-hidden="true">→</i> 모델</span><span class="st-what">후보 목록 중에서만 대상 고르기</span></li><li class="back"><span class="st-n">3</span><span class="st-who">모델 <i aria-hidden="true">⇢</i> 생성기</span><span class="st-what">수정 의도</span></li><li class=""><span class="st-n">4</span><span class="st-who">생성기 <i aria-hidden="true">→</i> 모델</span><span class="st-what">현재 코드 + 지킬 요구</span></li><li class="back"><span class="st-n">5</span><span class="st-who">모델 <i aria-hidden="true">⇢</i> 생성기</span><span class="st-what">고친 코드 + 변경 명세</span></li><li class=""><span class="st-n">6</span><span class="st-who">생성기 <i aria-hidden="true">→</i> 검사</span><span class="st-what">타입 · 린트 · 행동 검사</span></li><li class="st-cap" aria-hidden="true">실패할 때만</li><li class="back hl in"><span class="st-n">7</span><span class="st-who">검사 <i aria-hidden="true">⇢</i> 생성기</span><span class="st-what"><mark>실패 진단</mark></span></li><li class="in"><span class="st-n">8</span><span class="st-who">생성기 <i aria-hidden="true">→</i> 모델</span><span class="st-what">원인 후보 파일만 다시 고치기</span></li><li class="back"><span class="st-n">9</span><span class="st-who">생성기 <i aria-hidden="true">⇢</i> 사용자</span><span class="st-what">검증된 리비전 공개</span></li></ol></div></div>
-              <div class="car-body v-full"><div class="detail-body"><svg class="diagram-svg" viewBox="0 0 920 498" role="img" aria-label="점찍은 요소를 고치는 순서">
-    <defs><marker id="ah-4s" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="d-arrow" d="M1,1 L7,4 L1,7"/></marker></defs>
-    <rect class="d-node" x="58" y="16" width="150" height="40" rx="10"/>
-      <text class="d-label" x="133" y="41" text-anchor="middle">사용자</text>
-      <line class="d-life" x1="133" y1="56" x2="133" y2="490"/><rect class="d-node" x="276" y="16" width="150" height="40" rx="10"/>
-      <text class="d-label" x="351" y="41" text-anchor="middle">생성기</text>
-      <line class="d-life" x1="351" y1="56" x2="351" y2="490"/><rect class="d-node" x="494" y="16" width="150" height="40" rx="10"/>
-      <text class="d-label" x="569" y="41" text-anchor="middle">모델</text>
-      <line class="d-life" x1="569" y1="56" x2="569" y2="490"/><rect class="d-node" x="712" y="16" width="150" height="40" rx="10"/>
-      <text class="d-label" x="787" y="41" text-anchor="middle">검사</text>
-      <line class="d-life" x1="787" y1="56" x2="787" y2="490"/><rect class="d-group" x="24" y="328" width="872" height="100" rx="10"/>
-      <text class="d-glabel" x="36" y="343">실패할 때만</text><path class="d-edge" d="M133,92 L351,92" marker-end="url(#ah-4s)"/>
-
-      <text class="d-elabel" x="242" y="85" text-anchor="middle">요청 + 점찍은 요소 ①②</text><path class="d-edge" d="M351,138 L569,138" marker-end="url(#ah-4s)"/>
-
-      <text class="d-elabel" x="460" y="131" text-anchor="middle">후보 목록 중에서만 대상 고르기</text><path class="d-edge dash" d="M569,184 L351,184" marker-end="url(#ah-4s)"/>
-
-      <text class="d-elabel" x="460" y="177" text-anchor="middle">수정 의도</text><path class="d-edge" d="M351,230 L569,230" marker-end="url(#ah-4s)"/>
-
-      <text class="d-elabel" x="460" y="223" text-anchor="middle">현재 코드 + 지킬 요구</text><path class="d-edge dash" d="M569,276 L351,276" marker-end="url(#ah-4s)"/>
-
-      <text class="d-elabel" x="460" y="269" text-anchor="middle">고친 코드 + 변경 명세</text><path class="d-edge" d="M351,322 L787,322" marker-end="url(#ah-4s)"/>
-
-      <text class="d-elabel" x="569" y="315" text-anchor="middle">타입 · 린트 · 행동 검사</text><path class="d-edge dash strong" d="M787,368 L351,368" marker-end="url(#ah-4s)"/>
-      <rect class="d-mark" x="541.2" y="356" width="55.599999999999994" height="7" rx="2"/>
-      <text class="d-elabel nohalo" x="569" y="361" text-anchor="middle">실패 진단</text><path class="d-edge" d="M351,414 L569,414" marker-end="url(#ah-4s)"/>
-
-      <text class="d-elabel" x="460" y="407" text-anchor="middle">원인 후보 파일만 다시 고치기</text><path class="d-edge dash" d="M351,460 L133,460" marker-end="url(#ah-4s)"/>
-
-      <text class="d-elabel" x="242" y="453" text-anchor="middle">검증된 리비전 공개</text>
   </svg></div></div>
             </section>
           </div>
           <div class="car-nav" hidden>
-            <div class="car-ctl">
-              <button type="button" class="car-btn" data-dir="-1" aria-label="이전 그림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-              <div class="car-dots"><button type="button" class="car-dot" aria-label="1번째 그림 · 구조도" aria-current="true"></button><button type="button" class="car-dot" aria-label="2번째 그림 · 시퀀스" aria-current="false"></button></div>
-              <button type="button" class="car-btn" data-dir="1" aria-label="다음 그림"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            </div>
+            
             <div class="car-mode" role="group" aria-label="보기 방식">
               <button type="button" class="car-m" data-mode="normal" aria-pressed="true">일반 보기</button>
               <button type="button" class="car-m" data-mode="full" aria-pressed="false">전체 화면</button>
@@ -1475,12 +1385,45 @@
           </div>
           <div class="car-toast" role="status" hidden></div>
         </div>
-
-        <dl class="stats"><div><dt>3개</dt><dd>React · Vue · Svelte에 같은 계약으로 생성</dd></div><div><dt>결정론 먼저</dt><dd>계약 · 스텁 · 자동 수정은 코드가, 모델은 빈칸과 의도만</dd></div><div><dt>19% → 85%</dt><dd>덧붙이는 수정에서 원래 코드가 남는 비율 (칸반 한 건 실측, 기존 코드 기준 수정)</dd></div></dl>
+        <div class="detail"><h4>의사 코드 · 단위마다 어느 쪽을 쓸지 고르는 규칙 <small>실제 코드가 아니라 동작 규칙을 옮긴 것</small></h4><pre class="code"><code><span class="line"><span class="kw">function</span> resolve(unit):                    <span class="cm">// 모듈 · 화면 · 함수</span></span><span class="line"><mark><span class="kw">if</span> selectionTree.isOn(unit):</mark></span><span class="line">     <span class="kw">return</span> refactored(unit)               <span class="cm">// 선택마다 A/B 비교 · 동등성 테스트로 근거</span></span><span class="line">   <span class="kw">return</span> legacy(unit)                     <span class="cm">// 꺼진 환경 · 메뉴는 그대로</span></span></code></pre></div>
+        <dl class="stats"><div><dt>7계층</dt><dd>FSD 구조로 재설계</dd></div><div><dt>on / off</dt><dd>레거시와 리팩토링 본을 전환하며 부분 이관</dd></div></dl>
       </div>
-      <p class="stack">TypeScript · LangChain · LangGraph · Zod · XState · Playwright · Hono</p>
+      <p class="stack">React 19 · TypeScript · Vite · Zustand · TanStack Query</p>
     </article></section>
-  </div>
+
+<section class="section"><h2>More</h2><ul class="cells cells-3">
+    <li><div class="cell">
+      <span class="cell-meta">2025.09 ~ 2026.08</span>
+      <span class="cell-name">AIDT 수학 조작 콘텐츠 iOS 캡처 대응</span>
+      <span class="cell-desc">iOS에서 동작하지 않던 화면 캡처 제출을, iOS와 저사양 기기는 헤드리스 렌더 서버(Puppeteer)로 우회해 해소했습니다.</span>
+    </div></li>
+    <li><div class="cell">
+      <span class="cell-meta">2024.01 ~ 2026.03</span>
+      <span class="cell-name">AI 디지털교과서(AIDT) 공통 문항 라이브러리</span>
+      <span class="cell-desc">영어 · 수학 과목의 초 · 중 · 고 전 세부 교과가 공유하는 문항 뷰어 · 플레이어 계층으로, 한 번 잘못 고치면 전 교과가 멈출 수 있는 자리였습니다.</span>
+    </div></li>
+    <li><div class="cell">
+      <span class="cell-meta">2020.09 ~ 2023.12</span>
+      <span class="cell-name">AllviA 글로벌 학습 솔루션</span>
+      <span class="cell-desc">Oxford Discover 콘텐츠 개발을 총괄하고 Math Alive를 개발 · 유지보수했으며, 콘텐츠를 띄우는 실행기와 배포까지 함께 맡았습니다.</span>
+    </div></li></ul></section>
+
+<section class="section"><h2>Side Projects</h2><ul class="cells cells-3">
+    <li><div class="cell">
+      <span class="cell-meta">2026.07 ~ 운영 중 · 기획 · 제작 · 운영</span>
+      <span class="cell-name"><a href="https://hon2be.github.io/tv/">AI독학꿀벌 (구 허니비TV)</a></span>
+      <span class="cell-desc">왕초보·시니어를 위한 AI·컴퓨터 교육 유튜브 채널을 운영하며, 영상용 UI 컴포넌트 킷은 오픈소스(github.com/hon2be/k-novice-ui-kit)로 분리했습니다.</span>
+    </div></li>
+    <li><div class="cell">
+      <span class="cell-meta">2026.04 · 오픈소스 기여</span>
+      <span class="cell-name"><a href="https://github.com/hon2be/k-skill">k-skill</a></span>
+      <span class="cell-desc">한국 실생활 데이터(공공 API 등)를 다루는 Claude 스킬 모음에 스킬과 설치 문서를 기여했습니다.</span>
+    </div></li></ul></section>
+
+  <footer>
+    <p class="closing"><em>읽어 주셔서 감사합니다. 이 일을 정말 간절히 하고 싶습니다. 부디 열린 마음으로 살펴봐 주세요.</em></p>
+    <p class="updated">최종 수정 2026-12-02</p>
+  </footer>
 </main>
 </body>
 </html>

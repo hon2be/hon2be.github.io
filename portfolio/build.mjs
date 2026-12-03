@@ -2,14 +2,17 @@
 // portfolio.json → index.html (구조도는 SVG 로 직접 그려서 넣는다)
 // 사용법: node portfolio/build.mjs   (저장소 어디서 실행해도 됨)
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join as pathJoin } from "node:path";
 import { fileURLToPath } from "node:url";
-import { portfolio as data, projects, caseHref } from "./projects.mjs";
 import { carousel } from "./components/carousel.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
+const data = JSON.parse(readFileSync(pathJoin(here, "portfolio.json"), "utf8"));
+// 사이드 프로젝트는 이력서 원본을 그대로 가져온다는 뜻 (두 군데 고치다 어긋나지 않게)
+const resume = JSON.parse(readFileSync(pathJoin(here, "../about/resume.json"), "utf8"));
+
 // css 내용 해시를 쿼리로 붙여 캐시를 무력화하는 자리
 const hash = (file) =>
   createHash("sha1").update(readFileSync(pathJoin(here, file))).digest("hex").slice(0, 8);
@@ -274,6 +277,19 @@ const pseudo = (p) => `<pre class="code"><code>${arr(p.lines).map(codeLine).join
 /* ── 블록 ──────────────────────────────────────────────── */
 const num = (i) => String(i + 1).padStart(2, "0");
 
+// 맨 위 개요 칸. 누르면 해당 사례로 간다
+const overview = (cases) => `<ul class="cells cells-3">${cases
+  .map(
+    (c, i) => `
+    <li><a class="cell link" href="#case-${i + 1}">
+      <span class="cell-num">${num(i)}</span>
+      <span class="cell-name">${t(c.name)}</span>
+      <span class="cell-desc">${t(c.tag)}</span>
+    </a></li>`
+  )
+  .join("")}</ul>`;
+
+
 /* ── 가상 화면 (HTML) ─────────────────────────────────────
    실제 사내 화면이 아니라 예시 문장으로 새로 그린 것이라는 뜻. 글자 위치가 저절로 맞게 SVG 가 아니라 HTML 로 둔다. */
 const chunk = (text, label, cls = "") =>
@@ -376,13 +392,13 @@ const figures = (c, i) => {
 };
 
 const work = (c, i) => `
-    <article class="work">
+    <article class="work" id="case-${i + 1}">
       <div class="work-head">
         <span class="num">${num(i)}</span>
-        <h3>${t(c.title)}</h3>
-        <p class="work-meta">${t(c.name)} · ${t(c.role)} · ${t(c.period)}${has(c.url) ? ` · ${link(c.url, "저장소")}` : ""}</p>
+        <h3>${t(c.name)}</h3>
+        <p class="work-meta">${t(c.role)} · ${t(c.period)}${has(c.url) ? ` · ${link(c.url, "저장소")}` : ""}</p>
       </div>
-      <p class="work-lead">${t(c.decision)} ${t(c.impact)}</p>
+      <p class="work-lead">${t(c.lead)}</p>
       <div class="sheet">
         ${figures(c, i)}
         ${
@@ -395,132 +411,78 @@ const work = (c, i) => `
       ${arr(c.stack).length ? `<p class="stack">${arr(c.stack).map(t).join(" · ")}</p>` : ""}
     </article>`;
 
-const paragraphs = (...items) => items.filter(has).map((item) => `<p>${t(item)}</p>`).join("");
-const projectMeta = (c) => [c.name, c.period, c.status].filter(has).map(t).join(" · ");
-const groups = [
-  ["work", "회사 프로젝트"],
-  ["experiment", "사내 실험 및 중단 프로젝트"],
-  ["personal", "개인 프로젝트와 오픈소스"],
-];
+const plain = (list) => `<ul class="cells cells-3">${arr(list)
+  .map(
+    (e) => `
+    <li><div class="cell">
+      <span class="cell-meta">${t([e.period, e.role].filter(has).join(" · "))}</span>
+      <span class="cell-name">${link(e.url, t(e.name))}</span>
+      ${has(e.description) ? `<span class="cell-desc">${t(e.description)}</span>` : ""}
+    </div></li>`
+  )
+  .join("")}</ul>`;
 
-const projectList = (items) => `<ul class="case-list">${items.map((c) => `
-  <li${c.legacyIndex < 0 ? "" : ` id="case-${c.legacyIndex + 1}"`}>
-    <p class="case-category">${t(c.category)}</p>
-    <h3>${link(caseHref(c), t(c.title))}</h3>
-    <p class="case-meta">${projectMeta(c)}</p>
-    ${paragraphs(c.problem, c.decision ?? c.implementation)}
-    <p class="case-outcome">${t(c.impact)}</p>
-    <a class="case-link" href="${caseHref(c)}" aria-label="${esc(c.name)} 상세 사례 보기">상세 사례 보기 <span aria-hidden="true">→</span></a>
-  </li>`).join("")}</ul>`;
-
+/* ── 문서 ──────────────────────────────────────────────── */
 const meta = data.meta ?? {};
 const p = data.profile ?? {};
-const profileLinks = `<ul class="links">${arr(p.links).map((l) => `<li>${link(l.url, t(l.text || l.label))}</li>`).join("")}</ul>`;
-const indexBody = `
-  <header>
-    <p class="name">${t(p.name)} · Engineering Case Studies</p>
-    <h1 class="headline">운영을 지키며 구조를 바꾸고, 반복 작업을 검증 가능한 흐름으로 만듭니다</h1>
-    <div class="intro">${paragraphs("CMS 이관, 공통 라이브러리, 브라우저 호환성에서 개발 도구와 자동화까지. 프로젝트마다 어떤 제약에서 무엇을 선택했고, 그 선택으로 어떤 변화가 있었는지 정리했습니다.")}</div>
-    ${profileLinks}
+
+const body = [
+  `  <header>
+    ${has(p.name) ? `<p class="name">${t(p.name)}</p>` : ""}
+    <h1 class="headline">${t(p.headline || p.name)}</h1>
+    ${
+      arr(p.intro).length
+        ? `<div class="intro">${arr(p.intro).map((x) => `<p>${t(x)}</p>`).join("")}</div>`
+        : ""
+    }
+    ${
+      arr(p.links).length
+        ? `<ul class="links">${arr(p.links)
+            .map((l) => `<li>${link(l.url, t(l.text || l.label))}</li>`)
+            .join("")}</ul>`
+        : ""
+    }
   </header>
-  <hr />
-  <div class="portfolio-index">
-    ${groups.map(([id, title]) => section(title, projectList(projects.filter((c) => c.group === id)))).join("")}
-  </div>
-  <div class="portfolio-print">
-    ${section("추가 사례", `<ul>${projects.filter((c) => !c.diagram).map((c) => `<li>${t(c.name)} · ${t(c.impact)}</li>`).join("")}</ul>`)}
-    ${section("대표 사례", projects.filter((c) => c.diagram).map((c) => work(c, c.legacyIndex)).join(""))}
-  </div>`;
 
-const alternativesTable = (items, caption) => arr(items).length ? `
-  <table class="case-alternatives">
-    <caption>${t(caption ?? "행동 검사 모델의 생성 방식 비교")}</caption>
-    <thead><tr><th scope="col">접근</th><th scope="col">구현 결과</th></tr></thead>
-    <tbody>${items.map((item) => `<tr><th scope="row">${t(item.option)}</th><td>${t(item.result)}</td></tr>`).join("")}</tbody>
-  </table>` : "";
+  <hr />`,
+  section("Overview", overview(arr(data.cases))),
+  section("Selected Work", arr(data.cases).map(work).join("")),
+  section("More", plain(data.more)),
+  // 위에 사례로 이미 풀어 쓴 프로젝트는 여기서 뺀다는 뜻 (두 번 나오지 않게)
+  section("Side Projects", plain(arr(resume.sideExperiences).filter((e) => !arr(data.cases).some((c) => c.name === e.name)))),
+  `  <footer>
+    ${has(data.closing) ? `<p class="closing"><em>${t(data.closing)}</em></p>` : ""}
+    ${has(meta.updated) ? `<p class="updated">최종 수정 ${esc(meta.updated)}</p>` : ""}
+  </footer>`,
+]
+  .filter(has)
+  .join("\n\n");
 
-const caseSections = (c) => {
-  const evidence = [...arr(c.evidence)];
-  if (c.url) evidence.unshift({ url: c.url, text: c.group === "personal" && c.url.includes("github.com") ? "공개 저장소" : "관련 서비스" });
-
-  return [
-    ["problem", "배경과 문제", paragraphs(c.problem, c.investigation)],
-    ["decision", "판단과 선택", paragraphs(c.decision) + alternativesTable(c.alternatives, c.alternativesCaption) + paragraphs(c.tradeOff)],
-    ["implementation", "구현과 기여", paragraphs(c.implementation) + (c.diagram
-      ? `<div class="sheet">${figures(c, c.legacyIndex)}</div>` : "") + (c.pseudo
-      ? `<details class="case-code"><summary>의사 코드 · ${t(c.pseudo.title)}</summary>${pseudo(c.pseudo)}</details>` : "")],
-    ["impact", "결과와 근거", paragraphs(c.impact, c.evidenceNote) + (evidence.length
-      ? `<ul>${evidence.map((item) => `<li>${link(item.url, t(item.text))}</li>`).join("")}</ul>` : "")],
-    ["reflection", "회고", paragraphs(c.learning)],
-  ].filter(([, , content]) => has(content));
-};
-
-const detailBody = (c) => {
-  const sections = caseSections(c);
-  const related = projects.find((item) => item.slug === c.related);
-  return `
-    <nav class="case-nav" aria-label="상위 페이지"><a href="../">← 전체 사례</a><a href="/about/">이력서</a></nav>
-    <header class="case-header">
-      <p class="case-category">${t(c.category)} · ${t(groups.find(([id]) => id === c.group)[1])}</p>
-      <h1>${t(c.title)}</h1>
-      <p class="case-meta">${projectMeta(c)} · ${t(c.role)}</p>
-      <p class="case-summary">${t(c.impact)}</p>
-      ${c.url ? `<p>${link(c.url, "프로젝트 링크")}</p>` : ""}
-    </header>
-    <div class="case-layout">
-      <nav class="case-toc" aria-label="이 사례의 목차"><ul>${sections.map(([id, title]) => `<li><a href="#${id}">${title}</a></li>`).join("")}</ul></nav>
-      <article class="case-article">
-        ${sections.map(([id, title, content]) => `<section id="${id}" aria-labelledby="${id}-title"><h2 id="${id}-title">${title}</h2>${content}</section>`).join("")}
-        ${arr(c.stack).length ? `<p class="stack">${c.stack.map(t).join(" · ")}</p>` : ""}
-        <footer class="case-footer">
-          ${related ? `<p>관련 사례 · ${link(caseHref(related), t(related.title))}</p>` : ""}
-          <a href="../">전체 사례</a> · <a href="/about/">이력서</a>
-        </footer>
-      </article>
-    </div>`;
-};
-
-const page = ({ title, description, url, body, depth = "" }) => `<!doctype html>
+const html = `<!DOCTYPE html>
 <html lang="${esc(meta.lang || "ko")}">
 <head>
-<meta charset="utf-8" />
+<meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}" />
-<link rel="canonical" href="${esc(url)}" />
-<meta property="og:type" content="${depth ? "article" : "website"}" />
-<meta property="og:title" content="${esc(title)}" />
-<meta property="og:description" content="${esc(description)}" />
-<meta property="og:url" content="${esc(url)}" />
-<link rel="stylesheet" href="${depth}../about/style.css?v=${hash("../about/style.css")}" />
-<link rel="stylesheet" href="${depth}style.css?v=${hash("style.css")}" />
-<link rel="stylesheet" href="${depth}components/carousel.css?v=${hash("components/carousel.css")}" />
-<script src="${depth}components/carousel.js?v=${hash("components/carousel.js")}" defer></script>
+<title>${esc(meta.title || p.name || "포트폴리오")}</title>
+<meta name="description" content="${esc(meta.description || "")}" />
+${meta.url ? `<link rel="canonical" href="${esc(meta.url)}" />` : ""}
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="${esc(meta.title || p.name || "포트폴리오")}" />
+<meta property="og:description" content="${esc(meta.description || "")}" />
+${meta.url ? `<meta property="og:url" content="${esc(meta.url)}" />` : ""}
+<link rel="stylesheet" href="../about/style.css?v=${hash("../about/style.css")}" />
+<link rel="stylesheet" href="./style.css?v=${hash("style.css")}" />
+<link rel="stylesheet" href="./components/carousel.css?v=${hash("components/carousel.css")}" />
+<script src="./components/carousel.js?v=${hash("components/carousel.js")}" defer></script>
 </head>
 <body>
-${depth ? "" : '<a class="pdf-btn" href="./portfolio.pdf" download="현가람_포트폴리오.pdf">PDF 다운로드</a>'}
-<main${depth ? ' class="case-page"' : ""}>
+<a class="pdf-btn" href="./portfolio.pdf" download="현가람_포트폴리오.pdf">PDF 다운로드</a>
+<main>
 ${body}
 </main>
 </body>
 </html>
 `;
 
-const writePage = (file, options) => writeFileSync(file, page(options).replace(/[ \t]+$/gm, ""));
-
-writePage(pathJoin(here, "index.html"), {
-  title: meta.title, description: "현가람의 프론트엔드 아키텍처, 브라우저 엔지니어링, 개발 생산성 기술 사례집.",
-  url: meta.url, body: indexBody,
-});
-for (const project of projects) {
-  const folder = pathJoin(here, project.slug);
-  mkdirSync(folder, { recursive: true });
-  writePage(pathJoin(folder, "index.html"), {
-    title: `${project.title} | 현가람`,
-    description: project.decision ?? project.impact,
-    url: new URL(caseHref(project), meta.url).href,
-    body: detailBody(project),
-    depth: "../",
-  });
-}
-console.log(`portfolio/index.html과 상세 사례 ${projects.length}개 생성 완료`);
+writeFileSync(pathJoin(here, "index.html"), html);
+console.log("portfolio/index.html 생성 완료");

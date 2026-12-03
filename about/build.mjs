@@ -7,9 +7,8 @@ import { createHash } from "node:crypto";
 import { dirname, join as pathJoin } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { resume as data, projectFor, caseHref } from "../portfolio/projects.mjs";
-
 const here = dirname(fileURLToPath(import.meta.url));
+const data = JSON.parse(readFileSync(pathJoin(here, "resume.json"), "utf8"));
 const printData = JSON.parse(readFileSync(pathJoin(here, "resume.print.json"), "utf8"));
 
 // style.css 내용 해시를 쿼리로 붙여 브라우저 캐시를 무력화한다
@@ -50,43 +49,40 @@ const link = (url, label) =>
     ? `<a href="${esc(url)}">${label}</a>`
     : label;
 
+const points = (list) =>
+  arr(list).length
+    ? `<ul class="points">${arr(list).map((p) => `<li>${t(p)}</li>`).join("")}</ul>`
+    : "";
+
 const section = (title, body) =>
   has(body) ? `<section class="section"><h2>${esc(title)}</h2>${body}</section>` : "";
 
 /* ── 블록 ──────────────────────────────────────────────── */
-const project = (p, print) => {
-  const c = projectFor(p.name);
-  if (!c) return `<div class="project"><h4>${link(p.url, t(p.name))}</h4><p class="project-desc">${t(p.description)}</p></div>`;
+const project = (p) => `
+      <div class="project">
+        <h4>${link(p.url, t(p.name))}</h4>
+        ${has(p.period) ? `<p class="project-meta">${t(p.period)}</p>` : ""}
+        ${has(p.description) ? `<p class="project-desc">${t(p.description)}</p>` : ""}
+        ${points(p.highlights)}
+        ${arr(p.stack).length ? `<p class="stack">${join(p.stack)}</p>` : ""}
+      </div>`;
 
-  if (print) return `<div class="project"><h4>${t(c.title)}</h4><p class="project-meta">${t(c.period)}</p><p class="project-desc">${t(p.description)}</p></div>`;
-
-  return `<div class="project">
-    <h4>${t(c.title)}</h4>
-    <p class="project-meta">${join([p.name, c.period, c.role])}</p>
-    ${c.problem ? `<p class="project-desc">${t(c.problem)}</p>` : ""}
-    <p class="project-desc">${t(c.decision ?? c.implementation)}</p>
-    <p class="project-desc"><strong>결과</strong> ${t(c.impact)}</p>
-    <p class="project-meta"><a href="${caseHref(c)}" aria-label="${esc(c.name)} 상세 사례 보기">상세 사례 보기 →</a></p>
-    ${c.stack.length ? `<p class="stack">${join(c.stack)}</p>` : ""}
-  </div>`;
-};
-
-const experience = (e, print) => `
+const experience = (e) => `
     <article class="entry">
       <h3>${link(e.url, t(e.company))}${
         has(e.team) ? ` <span class="team">${t(e.team)}</span>` : ""
       }</h3>
       <p class="entry-meta">${join([e.period, e.position])}</p>
       ${has(e.summary) ? `<p class="entry-summary">${t(e.summary)}</p>` : ""}
-      ${arr(e.projects).map((item) => project(item, print)).join("")}
+      ${arr(e.projects).map(project).join("")}
     </article>`;
 
-const side = (s, print, c = projectFor(s.name)) => `
+const side = (s) => `
     <article class="entry">
-      <h3>${c ? t(c.title) : link(s.url, t(s.name))}</h3>
-      <p class="entry-meta">${join(print ? [s.period] : [s.name, s.period, s.role])}</p>
+      <h3>${link(s.url, t(s.name))}</h3>
+      <p class="entry-meta">${join([s.period, s.role])}</p>
       ${has(s.description) ? `<p class="entry-summary">${t(s.description)}</p>` : ""}
-      ${!print && c ? `<p class="project-meta"><a href="${caseHref(c)}" aria-label="${esc(s.name)} 상세 사례 보기">상세 사례 보기 →</a></p>` : ""}
+      ${points(s.highlights)}
     </article>`;
 
 const education = (e) => `
@@ -111,7 +107,7 @@ const meta = data.meta ?? {};
 const p = data.profile ?? {};
 
 // 한 판의 본문. 화면용과 인쇄용이 같은 틀을 쓴다는 뜻
-const render = (d, print = false) => {
+const render = (d) => {
   const pr = d.profile ?? {};
   const m = d.meta ?? {};
   return [
@@ -133,8 +129,8 @@ const render = (d, print = false) => {
   </header>
 
   <hr />`,
-  section("Work Experience", arr(d.experiences).map((e) => experience(e, print)).join("")),
-  section("Personal Projects", arr(d.sideExperiences).map((item) => side(item, print)).join("")),
+  section("Work Experience", arr(d.experiences).map(experience).join("")),
+  section("Personal Projects", arr(d.sideExperiences).map(side).join("")),
   section("Skills", skills(d.skills)),
   section("Education", arr(d.education).map(education).join("")),
   `  <footer>
@@ -146,7 +142,7 @@ const render = (d, print = false) => {
   .join("\n\n");
 };
 
-const printBody = render(printData, true);
+const printBody = render(printData);
 todoCount = 0; // 같은 TODO 를 두 번 세지 않게 화면판 기준으로만 센다는 뜻
 const body = render(data);
 
@@ -176,5 +172,5 @@ ${printBody}
 </html>
 `;
 
-writeFileSync(pathJoin(here, "index.html"), html.replace(/[ \t]+$/gm, ""));
+writeFileSync(pathJoin(here, "index.html"), html);
 console.log(`about/index.html 생성 완료 · 남은 TODO ${todoCount}개`);
