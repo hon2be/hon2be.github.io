@@ -371,3 +371,19 @@ ul.points > li:last-child { margin-bottom: 0; }
   .print-sheet .entry > .entry-meta, .print-sheet .project > .project-meta { margin-left: 0.7rem; }
   .print-sheet .entry > .entry-meta::after, .print-sheet .project > .project-meta::after { content: ""; display: block; margin-bottom: 0.3rem; }
 }
+
+/* Keep the employer timeline and give project outcomes the space below each title. */
+.project > .project-meta,
+.project > .stack { display: none; }
+
+.project { margin-top: 1.2rem; }
+.project > h4 { font-weight: 700; }
+.project > .project-desc { margin: 0.25rem 0 0.35rem; }
+.project > .points { margin-top: 0.35rem; }
+
+@media print {
+  .print-sheet .project { margin-top: 0.65rem; padding-left: 0; border-left: 0; }
+  .print-sheet .project > h4 { display: block; }
+  .print-sheet .project > .project-meta { display: none; }
+  .print-sheet .project > .project-desc { margin: 0.15rem 0 0.25rem; }
+}
