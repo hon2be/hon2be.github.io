@@ -406,7 +406,16 @@ const work = (c, i) => `
             ? `<div class="detail"><h4>의사 코드 · ${t(c.pseudo.title)} <small>실제 코드가 아니라 동작 규칙을 옮긴 것</small></h4>${pseudo(c.pseudo)}</div>`
             : ""
         }
-        ${stats(c.stats)}
+        ${c.caseNotes ? arr(c.caseNotes)
+          .map(
+            (note) =>
+              `<div class="detail"><h4>${t(note.label)}</h4><p>${t(note.text)}</p>${
+                arr(note.links).length
+                  ? `<p>${arr(note.links).map((item) => link(item.url, t(item.label))).join(" · ")}</p>`
+                  : ""
+              }</div>`,
+          )
+          .join("") + "\n        " : ""}${stats(c.stats)}
       </div>
       ${arr(c.stack).length ? `<p class="stack">${arr(c.stack).map(t).join(" · ")}</p>` : ""}
     </article>`;
