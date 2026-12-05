@@ -414,7 +414,7 @@
         <h3>webmcp-gate</h3>
         <p class="work-meta">개인 오픈소스 · 설계 · 구현 · 2026.11 ~ · <a href="https://github.com/hon2be/webmcp-gate">저장소</a></p>
       </div>
-      <p class="work-lead">로그인한 웹앱 탭의 도구를 Claude Code · Codex 같은 MCP 에이전트가 쓰게 합니다. 이때 위험한 작업은 에이전트가 아니라 사람이 페이지에서 승인하고, 브라우저 확장은 필요 없습니다. 또한 특정 서비스에 묶이지 않는 범용 구현으로 다시 설계했습니다.</p>
+      <p class="work-lead">이미 로그인된 웹앱에서 Claude Code와 Codex가 작업할 수 있도록, 앱이 등록한 도구만 로컬 MCP 중계기를 통해 호출하는 오픈소스를 만들었습니다.</p>
       <div class="sheet">
         
         <div class="carousel" id="case-3-figs" data-carousel role="region" aria-roledescription="carousel" aria-label="webmcp-gate 그림">
@@ -566,6 +566,7 @@
           <div class="car-toast" role="status" hidden></div>
         </div>
         
+        <div class="detail"><h4>문제와 선택</h4><p>로그인 세션을 활용하면서 에이전트가 실행할 수 있는 동작의 범위를 앱 개발자가 정할 수 있어야 했습니다. 브라우저 전체를 제어하는 CDP 방식도 검토했고, 앱이 명시적으로 등록한 도구를 탭 안에서 실행하는 구조를 선택했습니다.</p></div><div class="detail"><h4>구현과 검증</h4><p>상호 HMAC으로 페어링 코드를 검증하고, 변경 작업은 탭에서 사용자 승인을 받은 뒤 호출 유효성을 다시 확인합니다. 저장소에 승인 흐름을 재현할 수 있는 예제를 제공하고, Node.js 20·22·24에서 CI를 실행합니다.</p></div><div class="detail"><h4>후속 설계</h4><p>로컬 WSS와 탭별 1회용 페어링, 허용된 작업물과 메시지만 전달하는 탭 간 협업을 설계했습니다.</p><p><a href="https://github.com/hon2be/webmcp-gate/pull/12">WSS 설계 PR</a> · <a href="https://github.com/hon2be/webmcp-gate/pull/13">페어링과 탭 간 프로토콜 설계 PR</a></p></div>
         <dl class="stats"><div><dt>3개</dt><dd>npm 패키지 (protocol · client · server)</dd></div><div><dt>Node 20 · 22 · 24</dt><dd>CI로 세 버전에서 확인</dd></div><div><dt>코드 미전송</dt><dd>연결 코드를 보내지 않고 양쪽이 아는지만 상호 증명</dd></div><div><dt>개별 허용</dt><dd>origin은 하나씩 적고, 와일드카드와 끄는 스위치는 없음</dd></div><div><dt>A</dt><dd>Glama 도구 정의 품질 평가 (3.6/5.0)</dd></div></dl>
       </div>
       <p class="stack">TypeScript · Node.js · WebSocket · MCP · HMAC-SHA256</p>
